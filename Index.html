@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#c0392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tabi">
+<meta name="description" content="Aprenda japonês offline — feito pro voo pro Japão">
+<title>旅 · Tabi — A Jornada</title>
+<style>
+  :root {
+    --washi: #f4e9d0;
+    --washi-dark: #e8d9b5;
+    --ink: #1a1612;
+    --ink-soft: #4a4238;
+    --ink-dim: #8a7f70;
+    --torii: #c0392b;
+    --torii-deep: #8b1e14;
+    --gold: #d4a84a;
+    --matcha: #6ba06b;
+    --matcha-deep: #3d7a3d;
+    --sakura: #f5c6cb;
+    --paper: #fbf5e6;
+    --indigo: #394867;
+    --shadow: 0 4px 12px rgba(26, 22, 18, 0.08);
+    --shadow-lg: 0 8px 24px rgba(26, 22, 18, 0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--washi); color: var(--ink);
+    user-select: none; -webkit-user-select: none;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(212, 168, 74, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 85%, rgba(192, 57, 43, 0.06) 0%, transparent 40%),
+      repeating-linear-gradient(45deg, transparent 0px, transparent 40px, rgba(26,22,18,0.015) 40px, rgba(26,22,18,0.015) 41px);
+    pointer-events: none; z-index: 0;
+  }
+  .jp { font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", "Noto Serif JP", serif; font-weight: 400; }
+  .serif { font-family: "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+  #app {
+    position: relative; z-index: 1;
+    height: 100dvh; max-width: 520px; margin: 0 auto;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    display: flex; flex-direction: column;
+  }
+
+.btn {
+background: var(–ink); color: var(–washi);
+border: none; padding: 16px 28px; border-radius: 12px;
+font-size: 16px; font-weight: 600; letter-spacing: 0.5px;
+cursor: pointer; transition: transform 0.1s, box-shadow 0.2s;
+box-shadow: var(–shadow);
+display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary {
+background: var(–torii); color: var(–paper);
+box-shadow: 0 4px 0 var(–torii-deep), var(–shadow);
+}
+.btn-primary:active { box-shadow: 0 1px 0 var(–torii-deep); transform: translateY(3px); }
+.btn-ghost { background: transparent; color: var(–ink-soft); box-shadow: none; border: 1px solid var(–ink-dim); }
+.btn-boss { background: var(–indigo); color: var(–paper); box-shadow: 0 4px 0 #1c2438, var(–shadow); }
+.btn-boss:active { box-shadow: 0 1px 0 #1c2438; transform: translateY(3px); }
+
+/* Mascot */
+.mascot { position: relative; display: inline-block; }
+.mascot svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(26,22,18,0.15)); }
+.mascot-speech {
+background: var(–paper); border: 2px solid var(–ink);
+border-radius: 16px; padding: 14px 18px; position: relative;
+font-size: 15px; line-height: 1.45; color: var(–ink);
+box-shadow: 4px 4px 0 var(–ink); max-width: 280px;
+}
+.mascot-speech::after {
+content: “”; position: absolute; left: -10px; top: 24px;
+width: 18px; height: 18px; background: var(–paper);
+border-left: 2px solid var(–ink); border-bottom: 2px solid var(–ink);
+transform: rotate(45deg);
+}
+
+/* Screens */
+.screen { flex: 1; display: none; flex-direction: column; overflow-y: auto; padding: 20px; animation: fadeUp 0.4s ease; }
+.screen.active { display: flex; }
+
+#introScreen { justify-content: center; align-items: center; text-align: center; }
+.intro-logo { font-size: 100px; color: var(–torii); line-height: 1; margin-bottom: 8px; text-shadow: 3px 3px 0 var(–ink); }
+.intro-title { font-size: 32px; color: var(–ink); letter-spacing: 3px; margin-bottom: 6px; }
+.intro-sub { font-size: 14px; color: var(–ink-dim); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 36px; }
+.intro-mascot-area { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 40px; }
+.intro-mascot-area .mascot { width: 110px; height: 110px; }
+
+/* Map */
+.map-header {
+display: flex; align-items: center; justify-content: space-between;
+padding-bottom: 20px; border-bottom: 1px dashed var(–ink-dim);
+margin-bottom: 16px;
+}
+.map-header h1 { font-size: 22px; letter-spacing: 1px; }
+.map-header .stats { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(–ink-soft); }
+.map-header .stat-box {
+display: flex; align-items: center; gap: 4px; padding: 6px 10px;
+background: var(–paper); border-radius: 8px; border: 1px solid var(–washi-dark);
+}
+
+.chapter-header {
+font-size: 13px; color: var(–ink-dim); letter-spacing: 3px;
+text-transform: uppercase; margin: 20px 0 10px; padding-left: 4px;
+display: flex; align-items: center; gap: 8px;
+}
+.chapter-header::before, .chapter-header::after {
+content: “”; flex: 1; height: 1px; background: var(–ink-dim); opacity: 0.3;
+}
+
+.lesson-node {
+background: var(–paper); border: 2px solid var(–ink);
+border-radius: 18px; padding: 16px; margin-bottom: 10px;
+display: flex; align-items: center; gap: 14px;
+cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+box-shadow: 4px 4px 0 var(–ink); position: relative;
+}
+.lesson-node:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(–ink); }
+.lesson-node.locked {
+opacity: 0.45; cursor: not-allowed;
+background: var(–washi-dark);
+box-shadow: 2px 2px 0 var(–ink-dim); border-color: var(–ink-dim);
+}
+.lesson-node.locked:active { transform: none; box-shadow: 2px 2px 0 var(–ink-dim); }
+.lesson-node.completed { background: linear-gradient(135deg, #fff7e0 0%, var(–paper) 100%); }
+.lesson-node.boss {
+background: linear-gradient(135deg, var(–indigo) 0%, #263450 100%);
+color: var(–paper);
+border-color: var(–ink);
+box-shadow: 4px 4px 0 var(–ink);
+}
+.lesson-node.boss.locked { background: var(–washi-dark); color: var(–ink-dim); }
+.lesson-node.boss .lesson-node-kanji { color: var(–gold); }
+.lesson-node.boss .lesson-node-info p { color: rgba(255,255,255,0.7); }
+.lesson-node.boss.locked .lesson-node-kanji { color: var(–ink-dim); }
+.lesson-node.boss.locked .lesson-node-info p { color: var(–ink-dim); }
+.lesson-node-kanji { font-size: 38px; color: var(–torii); line-height: 1; min-width: 52px; text-align: center; }
+.lesson-node.locked .lesson-node-kanji { color: var(–ink-dim); }
+.lesson-node-info { flex: 1; min-width: 0; }
+.lesson-node-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+.lesson-node-info p { font-size: 12px; color: var(–ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lesson-node-stars { display: flex; gap: 2px; margin-top: 4px; font-size: 12px; color: var(–gold); }
+.lesson-node-status { font-size: 22px; flex-shrink: 0; }
+
+/* Lesson */
+#lessonScreen { padding: 0; }
+.lesson-top {
+padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+border-bottom: 1px solid var(–washi-dark);
+}
+.lesson-close {
+background: transparent; border: none; font-size: 22px; color: var(–ink-soft);
+cursor: pointer; padding: 4px 8px;
+}
+.lesson-progress {
+flex: 1; height: 10px; background: var(–washi-dark);
+border-radius: 99px; overflow: hidden; border: 1px solid var(–ink);
+}
+.lesson-progress-fill {
+height: 100%; background: linear-gradient(90deg, var(–matcha) 0%, var(–matcha-deep) 100%);
+width: 0%; transition: width 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.lesson-progress-fill.boss { background: linear-gradient(90deg, var(–indigo) 0%, #1c2438 100%); }
+.lesson-combo { font-size: 13px; font-weight: 700; color: var(–torii); min-width: 50px; text-align: right; }
+.lesson-combo.hide { opacity: 0; }
+.lesson-hearts { display: flex; gap: 2px; font-size: 14px; }
+
+.lesson-body { flex: 1; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+
+.teach-card {
+background: var(–paper); border: 2px solid var(–ink);
+border-radius: 20px; padding: 20px 18px; text-align: center;
+box-shadow: 6px 6px 0 var(–ink); margin: auto 0;
+animation: cardPop 0.4s ease;
+}
+.teach-hero { font-size: 110px; line-height: 1.1; color: var(–ink); margin-bottom: 8px; }
+.teach-hero.phrase { font-size: 36px; color: var(–torii); margin-bottom: 12px; }
+.teach-hero.small { font-size: 60px; }
+.teach-romaji { font-size: 26px; color: var(–torii); letter-spacing: 2px; font-style: italic; margin-bottom: 8px; }
+.teach-pt { font-size: 17px; color: var(–ink-soft); font-weight: 500; margin-bottom: 16px; }
+.teach-mnemonic {
+background: var(–washi); border: 2px dashed var(–gold);
+border-radius: 12px; padding: 12px 14px; text-align: left; margin-top: 14px;
+}
+.teach-mnemonic-label { font-size: 11px; color: var(–gold); letter-spacing: 2px; font-weight: 700; margin-bottom: 4px; }
+.teach-mnemonic-text { font-size: 13px; line-height: 1.5; color: var(–ink); }
+.teach-audio {
+background: var(–matcha); color: white; border: none;
+padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
+cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+margin-top: 10px; box-shadow: var(–shadow);
+}
+.teach-audio:active { transform: scale(0.95); }
+
+.quiz-prompt { text-align: center; margin: auto 0 20px; }
+.quiz-prompt-label {
+font-size: 12px; letter-spacing: 3px; color: var(–ink-dim);
+text-transform: uppercase; margin-bottom: 10px;
+}
+.quiz-prompt-hero { font-size: 100px; color: var(–ink); line-height: 1.1; }
+.quiz-prompt-hero.small { font-size: 30px; color: var(–torii); padding: 0 8px; line-height: 1.4; }
+.quiz-prompt-hero.romaji { font-size: 42px; color: var(–torii); font-style: italic; letter-spacing: 2px; }
+.quiz-prompt-hero.correct { color: var(–matcha-deep); transition: color 0.3s; }
+.quiz-prompt-hero.wrong { color: var(–torii); animation: shake 0.4s; }
+
+.quiz-options { display: grid; gap: 10px; padding-bottom: 14px; }
+.quiz-options.grid2 { grid-template-columns: 1fr 1fr; }
+.quiz-options.grid1 { grid-template-columns: 1fr; }
+.quiz-opt {
+background: var(–paper); border: 2px solid var(–ink);
+color: var(–ink); padding: 16px 12px; border-radius: 14px;
+font-size: 18px; font-weight: 600; cursor: pointer;
+transition: transform 0.1s, background 0.2s;
+box-shadow: 3px 3px 0 var(–ink); min-height: 60px;
+word-break: break-word; line-height: 1.3;
+}
+.quiz-opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(–ink); }
+.quiz-opt.correct { background: var(–matcha); color: white; border-color: var(–matcha-deep); box-shadow: 3px 3px 0 var(–matcha-deep); }
+.quiz-opt.wrong { background: var(–torii); color: white; border-color: var(–torii-deep); box-shadow: 3px 3px 0 var(–torii-deep); }
+.quiz-opt.disabled { pointer-events: none; }
+.quiz-opt.dim { opacity: 0.5; }
+
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0; }
+.match-cell {
+background: var(–paper); border: 2px solid var(–ink);
+border-radius: 12px; padding: 14px 10px; text-align: center;
+font-size: 18px; min-height: 56px;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; transition: all 0.15s;
+box-shadow: 2px 2px 0 var(–ink);
+}
+.match-cell.jp { font-family: “Hiragino Mincho ProN”, “Yu Mincho”, serif; font-size: 28px; color: var(–torii); }
+.match-cell.selected { background: var(–gold); color: white; }
+.match-cell.matched { background: var(–matcha); color: white; opacity: 0.7; pointer-events: none; }
+.match-cell.wrong-match { background: var(–torii); color: white; }
+.match-cell:active:not(.matched) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(–ink); }
+
+.lesson-mascot-hint {
+padding: 10px 14px; background: var(–washi-dark);
+border-top: 2px dashed var(–ink-dim);
+display: flex; align-items: center; gap: 10px;
+font-size: 13px; color: var(–ink-soft); line-height: 1.4;
+min-height: 56px; animation: fadeUp 0.3s ease;
+}
+.lesson-mascot-hint .mascot { width: 38px; height: 38px; flex-shrink: 0; }
+
+#completeScreen { justify-content: center; align-items: center; text-align: center; }
+.complete-seal {
+width: 140px; height: 140px; background: var(–torii);
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+font-size: 70px; color: var(–paper); margin-bottom: 18px;
+box-shadow: var(–shadow-lg);
+animation: sealStamp 0.8s cubic-bezier(0.33, 1.2, 0.68, 1);
+position: relative;
+}
+.complete-seal.boss { background: var(–indigo); }
+.complete-seal::before {
+content: “”; position: absolute; inset: 10px;
+border: 2px dashed rgba(255,255,255,0.5); border-radius: 50%;
+}
+.complete-title { font-size: 26px; letter-spacing: 1px; margin-bottom: 6px; }
+.complete-sub { font-size: 13px; color: var(–ink-dim); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
+.complete-stats { display: flex; gap: 10px; margin-bottom: 24px; width: 100%; max-width: 360px; }
+.complete-stat { flex: 1; background: var(–paper); border: 2px solid var(–ink); border-radius: 12px; padding: 12px 8px; box-shadow: 3px 3px 0 var(–ink); }
+.complete-stat-value { font-size: 24px; font-weight: 700; color: var(–torii); margin-bottom: 2px; }
+.complete-stat-label { font-size: 11px; color: var(–ink-soft); letter-spacing: 1px; text-transform: uppercase; }
+.complete-next {
+background: var(–washi-dark); border: 2px dashed var(–ink-dim);
+border-radius: 12px; padding: 12px 14px; font-size: 13px;
+color: var(–ink-soft); margin-bottom: 18px; max-width: 360px; line-height: 1.4;
+}
+
+.toast {
+position: fixed; top: 22%; left: 50%;
+transform: translateX(-50%) translateY(-20px);
+background: var(–ink); color: var(–washi);
+padding: 10px 22px; border-radius: 99px;
+font-size: 15px; font-weight: 700;
+opacity: 0; transition: all 0.3s;
+pointer-events: none; z-index: 100;
+box-shadow: var(–shadow-lg);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(–matcha-deep); }
+.toast.error { background: var(–torii-deep); }
+.toast.boss { background: var(–indigo); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardPop { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes sealStamp { 0% { transform: scale(3) rotate(-15deg); opacity: 0; } 50% { transform: scale(0.9) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes bobble { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.mascot-bobble { animation: bobble 2s ease-in-out infinite; }
+
+@media (max-height: 700px) {
+.teach-hero { font-size: 80px; }
+.quiz-prompt-hero { font-size: 74px; }
+.intro-logo { font-size: 80px; }
+.complete-seal { width: 110px; height: 110px; font-size: 55px; }
+}
+
+/* Share / Install / Author */
+.author-footer { text-align: center; font-size: 11px; color: var(–ink-dim); letter-spacing: 1.2px; padding: 10px 0 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.author-footer .torii-mini { color: var(–torii); }
+.author-footer a { color: var(–ink-soft); text-decoration: none; font-weight: 600; }
+.intro-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-mini { background: transparent; border: 1.5px solid var(–ink-dim); color: var(–ink-soft); padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
+.btn-mini:active { transform: scale(0.95); background: var(–washi-dark); }
+.header-icon-btn { background: transparent; border: none; color: var(–torii); font-size: 20px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+.header-icon-btn:active { transform: scale(0.9); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(26, 22, 18, 0.65); display: none; align-items: center; justify-content: center; z-index: 200; animation: fadeIn 0.2s ease; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal-card { background: var(–paper); border: 2px solid var(–ink); border-radius: 18px; padding: 22px 20px; max-width: 360px; width: 100%; box-shadow: 6px 6px 0 var(–ink); animation: cardPop 0.3s ease; }
+.modal-card h3 { font-size: 18px; margin-bottom: 10px; text-align: center; }
+.modal-card p { font-size: 14px; color: var(–ink-soft); line-height: 1.5; margin-bottom: 10px; }
+.modal-steps { background: var(–washi); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.modal-steps div { font-size: 13px; color: var(–ink); padding: 4px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.modal-steps div::before { content: attr(data-num); font-weight: 700; color: var(–torii); flex-shrink: 0; }
+.modal-close { background: var(–ink); color: var(–washi); border: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+.modal-close:active { transform: scale(0.97); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== Resources HUD ===== */
+.res-hud { display: flex; gap: 6px; align-items: center; }
+.res-chip {
+display: inline-flex; align-items: center; gap: 4px;
+padding: 5px 10px; border-radius: 99px;
+background: var(–paper); border: 1.5px solid var(–washi-dark);
+font-size: 13px; font-weight: 700; color: var(–ink);
+box-shadow: 1px 1px 0 var(–ink-dim);
+}
+.res-chip.tama { color: var(–gold); }
+.res-chip.hint { color: var(–matcha-deep); }
+.res-chip.xpboost { background: linear-gradient(90deg, #ffd700 0%, #ff6b35 100%); color: white; border-color: var(–torii-deep); }
+.res-chip-icon { font-size: 14px; }
+
+/* Intro resources bar */
+.intro-hud {
+display: flex; gap: 8px; justify-content: center;
+margin-bottom: 20px;
+}
+
+/* Hint button during quiz */
+.hint-bar { display: flex; justify-content: center; margin-bottom: 12px; }
+.hint-btn {
+background: var(–gold); color: white; border: 2px solid var(–ink);
+padding: 8px 14px; border-radius: 99px;
+font-size: 13px; font-weight: 700;
+cursor: pointer; box-shadow: 2px 2px 0 var(–ink);
+display: inline-flex; align-items: center; gap: 6px;
+}
+.hint-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(–ink); }
+.hint-btn:disabled {
+background: var(–washi-dark); color: var(–ink-dim);
+cursor: not-allowed; box-shadow: 1px 1px 0 var(–ink-dim);
+border-color: var(–ink-dim);
+}
+.hint-btn.used { display: none; }
+
+/* Omikuji button */
+.omikuji-btn {
+background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+color: white; border: 2px solid var(–ink);
+padding: 10px 18px; border-radius: 12px;
+font-size: 13px; font-weight: 700; letter-spacing: 1px;
+cursor: pointer; box-shadow: 3px 3px 0 var(–ink);
+display: inline-flex; align-items: center; gap: 8px;
+}
+.omikuji-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(–ink); }
+.omikuji-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.omikuji-btn .jp { font-size: 18px; }
+
+/* Omikuji modal */
+.omikuji-box {
+background: linear-gradient(180deg, #c0392b 0%, #8b1e14 100%);
+color: var(–washi); padding: 24px 20px;
+border-radius: 16px; text-align: center;
+border: 3px solid var(–ink);
+box-shadow: 6px 6px 0 var(–ink);
+position: relative;
+}
+.omikuji-box::before {
+content: “おみくじ”; position: absolute; top: 8px; left: 50%;
+transform: translateX(-50%); font-size: 10px; letter-spacing: 4px;
+color: var(–gold); font-family: serif;
+}
+.omikuji-result {
+font-size: 80px; line-height: 1; margin: 20px 0 8px;
+color: var(–gold); text-shadow: 2px 2px 0 var(–ink);
+animation: zoomIn 0.6s ease;
+}
+.omikuji-label { font-size: 14px; letter-spacing: 3px; margin-bottom: 8px; font-weight: 700; }
+.omikuji-reward { font-size: 22px; font-weight: 700; color: var(–gold); }
+.omikuji-detail { font-size: 12px; color: var(–washi); margin-top: 8px; opacity: 0.85; line-height: 1.4; }
+
+.omikuji-drawing {
+font-size: 60px; animation: shuffle 1.5s ease infinite; margin: 20px 0;
+}
+
+@keyframes zoomIn {
+0% { transform: scale(0.3); opacity: 0; }
+60% { transform: scale(1.15); }
+100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shuffle {
+0%, 100% { transform: rotate(-8deg) translateY(0); }
+50% { transform: rotate(8deg) translateY(-6px); }
+}
+
+/* Perfect badge */
+.perfect-badge {
+display: inline-block; padding: 3px 8px;
+background: var(–gold); color: white;
+border-radius: 4px; font-size: 11px; font-weight: 700;
+letter-spacing: 1px; margin-top: 4px;
+}
+
+/* Scenario card (contextual learning) */
+.scenario-card {
+background: linear-gradient(135deg, #fff7e0 0%, var(–paper) 100%);
+border: 2px solid var(–ink);
+border-radius: 14px; padding: 14px 16px;
+margin-bottom: 14px;
+box-shadow: 3px 3px 0 var(–ink);
+display: flex; gap: 12px; align-items: flex-start;
+animation: cardPop 0.4s ease;
+}
+.scenario-emoji { font-size: 36px; line-height: 1; flex-shrink: 0; }
+.scenario-text {
+font-size: 13px; line-height: 1.5; color: var(–ink);
+padding-top: 2px;
+}
+.scenario-label {
+font-size: 10px; letter-spacing: 2px; color: var(–torii);
+text-transform: uppercase; font-weight: 700; margin-bottom: 4px;
+}
+.scenario-quiz {
+background: var(–paper); border: 2px solid var(–ink);
+border-radius: 14px; padding: 12px 14px;
+margin-bottom: 14px; box-shadow: 2px 2px 0 var(–ink);
+display: flex; gap: 10px; align-items: flex-start;
+}
+.scenario-quiz .scenario-emoji { font-size: 26px; }
+.scenario-quiz-text { font-size: 12px; line-height: 1.4; color: var(–ink-soft); padding-top: 2px; }
+
+/* SRS button */
+.srs-button {
+background: linear-gradient(135deg, var(–matcha) 0%, var(–matcha-deep) 100%);
+color: white; border: 2px solid var(–ink);
+padding: 14px 16px; border-radius: 16px;
+margin-bottom: 14px;
+box-shadow: 4px 4px 0 var(–ink);
+display: flex; gap: 12px; align-items: center;
+cursor: pointer; position: relative;
+width: 100%; text-align: left;
+}
+.srs-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(–ink); }
+.srs-button.empty { background: var(–washi-dark); color: var(–ink-dim); cursor: default; }
+.srs-button.empty:active { transform: none; box-shadow: 4px 4px 0 var(–ink); }
+.srs-kanji { font-size: 32px; line-height: 1; min-width: 44px; text-align: center; }
+.srs-body { flex: 1; }
+.srs-title { font-size: 15px; font-weight: 700; }
+.srs-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+.srs-badge {
+background: white; color: var(–matcha-deep);
+font-size: 16px; font-weight: 800;
+padding: 4px 12px; border-radius: 99px;
+border: 2px solid var(–ink);
+}
+.srs-review-info {
+font-size: 11px; color: var(–ink-dim);
+background: var(–washi); padding: 6px 10px;
+border-radius: 8px; margin-top: 8px;
+text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<div id="app">
+
+  <div class="screen" id="introScreen">
+    <div class="intro-logo jp">旅</div>
+    <div class="intro-title serif">Tabi</div>
+    <div class="intro-sub">A jornada do japonês zero</div>
+    <div class="intro-mascot-area">
+      <div class="mascot mascot-bobble" id="introMascot"></div>
+      <div class="mascot-speech">
+        こんにちは! Sou o <b>Neko-sensei</b>. São <b>35+ lições</b>, com chefões, palavras reais e frases pra sobreviver no Japão. Bora?
+      </div>
+    </div>
+    <div class="intro-hud" id="introHud"></div>
+    <button class="btn btn-primary" onclick="goToMap()">COMEÇAR JORNADA →</button>
+    <div style="height: 10px"></div>
+    <button class="omikuji-btn" onclick="tryOmikuji()"><span class="jp">御神籤</span> OMIKUJI · 80 <span class="jp">玉</span></button>
+    <div class="intro-actions">
+      <button class="btn-mini" onclick="shareApp()">↗ Compartilhar</button>
+      <button class="btn-mini" onclick="showInstallModal()">⬇ Instalar como app</button>
+      <button class="btn-mini" onclick="resetProgress()">↻ Resetar</button>
+    </div>
+    <div style="height: 16px"></div>
+    <div style="font-size: 11px; color: var(--ink-dim); letter-spacing: 2px;">OFFLINE · ~10H DE CONTEÚDO</div>
+    <div class="author-footer">
+      <span>Feito por</span>
+      <span class="torii-mini jp">⛩</span>
+      <a>@adv.brunomelo</a>
+    </div>
+  </div>
+
+  <div class="screen" id="mapScreen">
+    <div class="map-header">
+      <div>
+        <h1 class="serif">Sua Jornada</h1>
+        <div style="font-size: 12px; color: var(--ink-dim); letter-spacing: 2px; margin-top: 2px;">道 · MICHI</div>
+      </div>
+      <div class="stats">
+        <div class="res-chip tama"><span class="res-chip-icon jp">玉</span><span id="statTamas">0</span></div>
+        <div class="res-chip hint"><span class="res-chip-icon">💡</span><span id="statHints">3</span></div>
+        <button class="header-icon-btn" onclick="shareApp()" title="Compartilhar">↗</button>
+      </div>
+    </div>
+    <div id="lessonList"></div>
+    <div style="text-align: center; margin: 20px 0 10px;">
+      <button class="omikuji-btn" onclick="tryOmikuji()"><span class="jp">御神籤</span> OMIKUJI · 80 <span class="jp">玉</span></button>
+    </div>
+    <div style="text-align: center; margin: 8px 0; display: flex; justify-content: center; gap: 16px; font-size: 12px; color: var(--ink-dim);">
+      <span>★ <span id="statXP">0</span> XP</span>
+      <span>·</span>
+      <span><span class="jp" style="color: var(--torii)">印</span> <span id="statStamps">0</span></span>
+      <span>·</span>
+      <span><span class="jp" style="color: var(--gold)">完</span> <span id="statPerfects">0</span></span>
+    </div>
+    <div style="text-align: center; margin: 16px 0 8px;">
+      <div style="font-size: 11px; color: var(--ink-dim); letter-spacing: 3px;">頑張って · GANBATTE</div>
+    </div>
+    <div class="author-footer">
+      <span>Feito por</span>
+      <span class="torii-mini jp">⛩</span>
+      <a>@adv.brunomelo</a>
+    </div>
+  </div>
+
+  <div class="screen" id="lessonScreen">
+    <div class="lesson-top">
+      <button class="lesson-close" onclick="exitLesson()">×</button>
+      <div class="lesson-progress"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+      <span class="lesson-hearts" id="lessonHearts" style="display:none"></span>
+      <span class="lesson-combo hide" id="lessonCombo">×1</span>
+    </div>
+    <div class="lesson-body" id="lessonBody"></div>
+    <div class="lesson-mascot-hint" id="lessonHint" style="display:none">
+      <div class="mascot" id="lessonMascot"></div>
+      <span id="lessonHintText"></span>
+    </div>
+  </div>
+
+  <div class="screen" id="completeScreen">
+    <div class="complete-seal jp" id="completeSeal">印</div>
+    <div class="complete-title serif" id="completeTitle">Lição completa!</div>
+    <div class="complete-sub" id="completeSub">よくできました · YOKU DEKIMASHITA</div>
+    <div class="complete-stats">
+      <div class="complete-stat"><div class="complete-stat-value" id="completeXP">0</div><div class="complete-stat-label">XP</div></div>
+      <div class="complete-stat"><div class="complete-stat-value" id="completeAcc">0%</div><div class="complete-stat-label">Acerto</div></div>
+      <div class="complete-stat"><div class="complete-stat-value" id="completeStars">★</div><div class="complete-stat-label">Estrelas</div></div>
+    </div>
+    <div class="complete-next" id="completeNext"></div>
+    <button class="btn btn-primary" onclick="goToMap()">CONTINUAR →</button>
+    <div style="height: 8px"></div>
+    <button class="btn-mini" onclick="shareApp()">↗ Compartilhar com amigos</button>
+    <div class="author-footer" style="margin-top: 20px;">
+      <span>Feito por</span>
+      <span class="torii-mini jp">⛩</span>
+      <a>@adv.brunomelo</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-overlay" id="installModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">📱 Instalar como app</h3>
+      <p id="modalDesc">Instale o Tabi na tela inicial do seu celular — vira um ícone como qualquer outro app, abre em tela cheia, funciona offline.</p>
+      <div class="modal-steps" id="modalSteps"></div>
+      <button class="modal-close" onclick="closeModal()">ENTENDI</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="omikujiModal">
+    <div class="modal-card" style="background: var(--paper); padding: 0; overflow: hidden;">
+      <div class="omikuji-box" id="omikujiBox">
+        <div id="omikujiContent"></div>
+      </div>
+      <div style="padding: 16px 20px;">
+        <button class="modal-close" id="omikujiClose" onclick="closeOmikuji()" style="display:none">PEGAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal-card">
+      <h3 id="shareTitle">↗ Compartilhar</h3>
+      <p id="shareDesc"></p>
+      <div id="shareActions" style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;"></div>
+      <textarea id="shareText" readonly style="width: 100%; min-height: 80px; padding: 10px; font-size: 13px; border: 1.5px solid var(--ink-dim); border-radius: 10px; background: var(--washi); color: var(--ink); font-family: inherit; resize: none; display: none;"></textarea>
+      <button class="modal-close" onclick="closeShareModal()">FECHAR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ MASCOT ============
+const MS = {
+  neutral: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="30" ry="6" fill="#1a1612" opacity=".15"/><path d="M25 55Q25 85 50 85 75 85 75 55 75 40 50 40 25 40 25 55z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><circle cx="50" cy="38" r="25" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><path d="M30 22L36 10 42 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M58 22L64 10 70 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M33 19L36 13 39 19z" fill="#f5c6cb"/><path d="M61 19L64 13 67 19z" fill="#f5c6cb"/><circle cx="42" cy="38" r="2.5" fill="#1a1612"/><circle cx="58" cy="38" r="2.5" fill="#1a1612"/><path d="M48 44Q50 46 52 44" stroke="#1a1612" stroke-width="1.5" fill="none"/><path d="M47 48Q50 50 53 48" stroke="#1a1612" stroke-width="1.5" fill="none"/><line x1="28" y1="42" x2="38" y2="42" stroke="#1a1612" stroke-width="1"/><line x1="62" y1="42" x2="72" y2="42" stroke="#1a1612" stroke-width="1"/><ellipse cx="73" cy="52" rx="6" ry="8" fill="#fbf5e6" stroke="#1a1612" stroke-width="2" transform="rotate(-20 73 52)"/><path d="M35 55Q50 62 65 55" stroke="#c0392b" stroke-width="3" fill="none"/><circle cx="50" cy="60" r="3" fill="#d4a84a" stroke="#1a1612" stroke-width="1"/></svg>`,
+  happy: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="30" ry="6" fill="#1a1612" opacity=".15"/><path d="M25 55Q25 85 50 85 75 85 75 55 75 40 50 40 25 40 25 55z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><circle cx="50" cy="38" r="25" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><path d="M30 22L36 10 42 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M58 22L64 10 70 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M33 19L36 13 39 19z" fill="#f5c6cb"/><path d="M61 19L64 13 67 19z" fill="#f5c6cb"/><path d="M38 37Q42 33 46 37" stroke="#1a1612" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M54 37Q58 33 62 37" stroke="#1a1612" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="44" r="3" fill="#f5c6cb" opacity=".7"/><circle cx="68" cy="44" r="3" fill="#f5c6cb" opacity=".7"/><path d="M44 46Q50 52 56 46" stroke="#1a1612" stroke-width="2" fill="#c0392b" stroke-linecap="round"/><line x1="28" y1="42" x2="38" y2="42" stroke="#1a1612" stroke-width="1"/><line x1="62" y1="42" x2="72" y2="42" stroke="#1a1612" stroke-width="1"/><ellipse cx="73" cy="48" rx="6" ry="8" fill="#fbf5e6" stroke="#1a1612" stroke-width="2" transform="rotate(-45 73 48)"/><path d="M35 55Q50 62 65 55" stroke="#c0392b" stroke-width="3" fill="none"/><circle cx="50" cy="60" r="3" fill="#d4a84a" stroke="#1a1612" stroke-width="1"/><text x="78" y="20" font-size="12" fill="#d4a84a">✦</text><text x="15" y="25" font-size="8" fill="#d4a84a">✦</text></svg>`,
+  thinking: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="85" rx="30" ry="6" fill="#1a1612" opacity=".15"/><path d="M25 55Q25 85 50 85 75 85 75 55 75 40 50 40 25 40 25 55z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><circle cx="50" cy="38" r="25" fill="#fbf5e6" stroke="#1a1612" stroke-width="2.5"/><path d="M30 22L36 10 42 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M58 22L64 10 70 22z" fill="#fbf5e6" stroke="#1a1612" stroke-width="2"/><path d="M33 19L36 13 39 19z" fill="#f5c6cb"/><path d="M61 19L64 13 67 19z" fill="#f5c6cb"/><circle cx="42" cy="38" r="2.5" fill="#1a1612"/><circle cx="58" cy="38" r="2.5" fill="#1a1612"/><path d="M47 48Q50 47 53 48" stroke="#1a1612" stroke-width="1.5" fill="none"/><line x1="28" y1="42" x2="38" y2="42" stroke="#1a1612" stroke-width="1"/><line x1="62" y1="42" x2="72" y2="42" stroke="#1a1612" stroke-width="1"/><text x="76" y="22" font-size="18" fill="#c0392b" font-weight="bold">?</text><ellipse cx="73" cy="52" rx="6" ry="8" fill="#fbf5e6" stroke="#1a1612" stroke-width="2" transform="rotate(-20 73 52)"/><path d="M35 55Q50 62 65 55" stroke="#c0392b" stroke-width="3" fill="none"/><circle cx="50" cy="60" r="3" fill="#d4a84a" stroke="#1a1612" stroke-width="1"/></svg>`
+};
+function setMascot(el, m='neutral') { if (el) el.innerHTML = MS[m] || MS.neutral; }
+
+// ============ DATA ============
+// Structure: { id, chapter, kanji, title, subtitle, intro, type: 'phrase'|'kana'|'word'|'boss', items, bossPool? }
+const LESSONS = [
+  // === SOBREVIVÊNCIA (6) ===
+  { id: 1, chapter: "Sobrevivência", kanji: "挨", title: "Cumprimentos", subtitle: "As palavras-chave do primeiro contato", type: "phrase",
+    intro: "As 5 palavras mais importantes. Só com essas você já abre portas no Japão inteiro.",
+    items: [
+      { jp: "こんにちは", romaji: "konnichiwa", pt: "Olá / Boa tarde", mnemonic: "Imagine um COELHO DOIDO (konnichi) surfando numa onda (wa). Olá!",
+        scenario: { emoji: "🏬", situation: "Você entra numa loja em Shibuya. A atendente sorri e te olha. Você cumprimenta:" } },
+      { jp: "ありがとう", romaji: "arigatou", pt: "Obrigado", mnemonic: "ALLIGATOR educado: 'ari-ga-tô'. Jacaré japonês agradecendo.",
+        scenario: { emoji: "🍣", situation: "O chef te entrega o prato direto no balcão do sushi. Você agradece:" } },
+      { jp: "すみません", romaji: "sumimasen", pt: "Com licença / Desculpa", mnemonic: "SUMIr + MASEN. A palavra-canivete: chama atenção, pede desculpa, agradece. A mais útil do japonês.",
+        scenario: { emoji: "🚃", situation: "Metrô lotado, você precisa descer mas tem alguém na porta. Você diz:" } },
+      { jp: "はい", romaji: "hai", pt: "Sim", mnemonic: "'HI!' em inglês soa igual. Acene com a cabeça: 'hai!'",
+        scenario: { emoji: "🏨", situation: "A recepção do hotel pergunta: 'Melo-san desu ka?' (você é o Melo?). Responde:" } },
+      { jp: "お願いします", romaji: "onegaishimasu", pt: "Por favor", mnemonic: "'Oh-neguinho-shi-mass'. Finaliza qualquer pedido com isso e você vira automaticamente educado.",
+        scenario: { emoji: "☕", situation: "Você pede um café no Starbucks e quer ser educado. Termina com:" } }
+    ]},
+  { id: 2, chapter: "Sobrevivência", kanji: "礼", title: "Cortesia", subtitle: "Frases que fazem você parecer fluente", type: "phrase",
+    intro: "Essas frases mostram respeito — os japoneses VALORIZAM isso mais que gramática perfeita.",
+    items: [
+      { jp: "ごめんなさい", romaji: "gomen nasai", pt: "Desculpa (grave)", mnemonic: "'Gomm-en-nasai'. Pra pisar no pé de alguém. Mais forte que sumimasen.",
+        scenario: { emoji: "👟", situation: "Você pisou sem querer no pé de alguém no Shinkansen. Pede desculpa formal:" } },
+      { jp: "大丈夫です", romaji: "daijoubu desu", pt: "Tudo bem / Tô bem", mnemonic: "'Dai-jô-bu'. O 'tá tranquilo' do Japão. Serve pra tudo: 'você tá bem?' 'daijoubu'. 'Posso passar?' 'daijoubu'.",
+        scenario: { emoji: "💧", situation: "Um senhor derruba a água dele na sua mesa e pede desculpas várias vezes. Você tranquiliza:" } },
+      { jp: "いいですね", romaji: "ii desu ne", pt: "Que legal! / Massa!", mnemonic: "'Ii' (bom) + 'desu ne' (né). 'Tá bom, né!' Concorda com qualquer coisa.",
+        scenario: { emoji: "🗼", situation: "Seu amigo japonês sugere subir a Tokyo Tower amanhã. Você concorda animado:" } },
+      { jp: "よろしく", romaji: "yoroshiku", pt: "Prazer / Conto com você", mnemonic: "'Yo-roshi-ku'. Ao conhecer alguém OU ao pedir favor importante.",
+        scenario: { emoji: "🤝", situation: "Conheceu o colega do seu amigo japonês. Ao final da apresentação, diz:" } },
+      { jp: "またね", romaji: "mata ne", pt: "Até mais!", mnemonic: "'Mata' (depois) + 'ne' (né). 'Até mais, né!' Despedida casual.",
+        scenario: { emoji: "👋", situation: "Despedida casual de um colega de conversa na estação. Você diz:" } }
+    ]},
+  { id: 3, chapter: "Sobrevivência", kanji: "問", title: "Perguntas Essenciais", subtitle: "Onde? O quê? Quanto? Quem? Quando?", type: "phrase",
+    intro: "As 5 perguntas básicas. Combine com a coisa e pronto — 'toire doko?' já funciona.",
+    items: [
+      { jp: "どこ", romaji: "doko", pt: "Onde", mnemonic: "'Do-ko' = 'Do-cá?' Aponta e pergunta: 'toire doko?' (banheiro onde?)",
+        scenario: { emoji: "🚻", situation: "Tá apertado pra ir ao banheiro. Pra atendente do conbini, pergunta:" } },
+      { jp: "なに", romaji: "nani", pt: "O quê", mnemonic: "'NANI?!' virou meme. 'O QUÊ?!' de surpresa total.",
+        scenario: { emoji: "👀", situation: "Ouviu uma palavra estranha na conversa. Você pergunta o significado:" } },
+      { jp: "いくら", romaji: "ikura", pt: "Quanto custa", mnemonic: "'I-ku-ra'. Pergunta básica de compra. Aponta e 'ikura?'",
+        scenario: { emoji: "🍡", situation: "Viu um dango delicioso no mercado de rua. Aponta e pergunta:" } },
+      { jp: "だれ", romaji: "dare", pt: "Quem", mnemonic: "'Da-re' = 'Daqui é quem?' Lembra 'darling'.",
+        scenario: { emoji: "📸", situation: "Seu amigo te mostra uma foto antiga da família dele. Pergunta quem é:" } },
+      { jp: "いつ", romaji: "itsu", pt: "Quando", mnemonic: "'I-tsu'. Parece 'é-tsu?'. 'Itsu desu ka?' = Quando é?",
+        scenario: { emoji: "🎌", situation: "Você quer saber quando começa o festival. Pergunta:" } }
+    ]},
+  { id: 4, chapter: "Sobrevivência", kanji: "食", title: "Restaurante", subtitle: "Comer sem passar vergonha", type: "phrase",
+    intro: "Em izakaya, ramen-ya e sushi bar você vai usar isso TODO DIA.",
+    items: [
+      { jp: "水ください", romaji: "mizu kudasai", pt: "Água, por favor", mnemonic: "'Mi-zu ku-da-sai'. 'Me-zumbi kudasai' - o zumbi pede água.",
+        scenario: { emoji: "🍜", situation: "No ramen-ya, tá com muita sede. Chama a atendente e pede:" } },
+      { jp: "メニュー", romaji: "menyuu", pt: "Cardápio", mnemonic: "'Me-nyuu'. Katakana de 'menu' em inglês. Prolonga o 'u'.",
+        scenario: { emoji: "🏮", situation: "Sentou no izakaya e precisa ver o que tem. Pede:" } },
+      { jp: "おいしい", romaji: "oishii", pt: "Delicioso", mnemonic: "'Oishi-iiii!' com os olhos fechados de prazer. A palavra mais fácil de decorar.",
+        scenario: { emoji: "🍥", situation: "Provou o sushi e tá fenomenal. Elogia em voz alta pro chef:" } },
+      { jp: "お会計", romaji: "okaikei", pt: "A conta", mnemonic: "'O-kai-kei' = 'Ô, cai a chave' — fim do rolê, paga e sai. Use: 'okaikei onegaishimasu'.",
+        scenario: { emoji: "💴", situation: "Terminou o jantar. Chama o garçom pra pagar:" } },
+      { jp: "ちょっと", romaji: "chotto", pt: "Um pouquinho / Espera", mnemonic: "'Chotto'. 'Chotto matte' = espera aí. Universal pra 'um pouco'.",
+        scenario: { emoji: "⏳", situation: "Alguém falou rápido demais. Pede pra esperar um instante:" } }
+    ]},
+  { id: 5, chapter: "Sobrevivência", kanji: "駅", title: "Transporte", subtitle: "Shinkansen, metrô, táxi", type: "phrase",
+    intro: "No transporte o 'eki' é sua palavra-rei. Tokyo-eki, Shinjuku-eki, tudo é eki.",
+    items: [
+      { jp: "えき", romaji: "eki", pt: "Estação", mnemonic: "'E-ki'. Eki = estação. Tokyo-eki, Osaka-eki. Todo lugar grande tem uma eki.",
+        scenario: { emoji: "🚆", situation: "Procurando onde fica a estação de Shinjuku. Pra perguntar, usa a palavra:" } },
+      { jp: "きっぷ", romaji: "kippu", pt: "Bilhete / Passagem", mnemonic: "'Ki-ppu'. Bilhetinho fininho. 'Kippu kudasai' = passagem por favor.",
+        scenario: { emoji: "🎫", situation: "Na máquina de passagem, não entende nada. Pede ajuda pra comprar:" } },
+      { jp: "バス", romaji: "basu", pt: "Ônibus", mnemonic: "Katakana de 'bus' com sotaque japonês. 'Basu-tei' = ponto de ônibus.",
+        scenario: { emoji: "🚌", situation: "Te perguntam como você vai pro hotel. Você responde que vai de:" } },
+      { jp: "タクシー", romaji: "takushi", pt: "Táxi", mnemonic: "Katakana de 'taxi'. Prolonga: 'ta-ku-shíi'.",
+        scenario: { emoji: "🚕", situation: "Chovendo forte, precisa parar um pra não molhar:" } },
+      { jp: "までお願い", romaji: "made onegai", pt: "Até ... por favor", mnemonic: "'Tokyo-eki MADE onegai' = até a estação de Tokyo, por favor. Fórmula: destino + made + onegai.",
+        scenario: { emoji: "🚕", situation: "Entra no táxi. Diz o destino usando essa estrutura (destino + made + onegai):" } }
+    ]},
+  { id: 6, chapter: "Sobrevivência", kanji: "助", title: "Emergência", subtitle: "Quando a situação apertar", type: "phrase",
+    intro: "Torço pra você nunca precisar. Mas saber disso dá segurança.",
+    items: [
+      { jp: "助けて", romaji: "tasukete", pt: "Me ajuda!", mnemonic: "'Tas-ke-te'. GRITE se precisar. Universal pra socorro.",
+        scenario: { emoji: "🆘", situation: "Você está passando mal na rua. Grita pra pedir socorro:" } },
+      { jp: "病院", romaji: "byouin", pt: "Hospital", mnemonic: "'Byo-in'. 'Bio-in'. Vai pro bio (médico).",
+        scenario: { emoji: "🏥", situation: "Precisa ser levado pra um lugar específico — fala a palavra:" } },
+      { jp: "警察", romaji: "keisatsu", pt: "Polícia", mnemonic: "'Kei-satsu'. Imagine 'Kei! Satisfez!' de um policial carimbando.",
+        scenario: { emoji: "🚨", situation: "Seu passaporte foi roubado. Pede pra chamar:" } },
+      { jp: "急いで", romaji: "isoide", pt: "Tô com pressa", mnemonic: "'Iso-i-de'. 'Isso aí, de pressa!' Usa no táxi.",
+        scenario: { emoji: "⏰", situation: "Tá atrasado pro voo. No táxi, pede pressa:" } },
+      { jp: "やばい", romaji: "yabai", pt: "Perigo / Deu ruim", mnemonic: "'Ya-bai'. Gíria universal. 'Yabai!' = 'fudeu!' ou 'incrível!' dependendo do tom.",
+        scenario: { emoji: "😱", situation: "Reagindo a algo meio tenso que acabou de rolar. Comenta:" } }
+    ]},
+
+  // === HIRAGANA (10 lições) ===
+  { id: 7, chapter: "Hiragana", kanji: "あ", title: "Vogais (あいうえお)", subtitle: "A base de TUDO", type: "kana",
+    intro: "Todo hiragana é construído em cima destas 5 vogais. Ordem: A, I, U, E, O (não é AEIOU!).",
+    items: [
+      { jp: "あ", romaji: "a", mnemonic: "Parece um 'A' com uma perninha cruzada. Pessoa sentada gritando 'AAAAH!'." },
+      { jp: "い", romaji: "i", mnemonic: "Dois traços em pé = duas letras 'I' lado a lado." },
+      { jp: "う", romaji: "u", mnemonic: "Uma boca aberta de lado dizendo 'UUUH' — ou uma gaivota vista de cima." },
+      { jp: "え", romaji: "e", mnemonic: "Tem um 'E' disfarçado. Patinho olhando pro lado dizendo 'É!'." },
+      { jp: "お", romaji: "o", mnemonic: "Um 'O' com cachecol e gravatinha. Personagem chique dizendo 'Ôôô!'." }
+    ]},
+  { id: 8, chapter: "Hiragana", kanji: "か", title: "Linha K (かきくけこ)", subtitle: "KA KI KU KE KO", type: "kana",
+    intro: "Agora adicione 'K' na frente de cada vogal. Depois dessa lição você já lê palavras reais.",
+    items: [
+      { jp: "か", romaji: "ka", mnemonic: "Canguru (KAngaroo) saltitando com cauda." },
+      { jp: "き", romaji: "ki", mnemonic: "Parece uma KEY (chave). KI = KEY." },
+      { jp: "く", romaji: "ku", mnemonic: "Bico de passarinho dizendo 'KU-KU'." },
+      { jp: "け", romaji: "ke", mnemonic: "Um 'K' com perninha extra. KE como em 'KEbab'." },
+      { jp: "こ", romaji: "ko", mnemonic: "Dois riscos simples. Duas 'COalas' empilhadas." }
+    ]},
+  { id: 9, chapter: "Hiragana", kanji: "さ", title: "Linha S (さしすせそ)", subtitle: "SA SHI SU SE SO", type: "kana",
+    intro: "Atenção: si vira SHI (é regra de todo japonês).",
+    items: [
+      { jp: "さ", romaji: "sa", mnemonic: "Parece uma SAcola de compras com alça." },
+      { jp: "し", romaji: "shi", mnemonic: "Um anzol. Ou dedo fazendo SHHH na boca." },
+      { jp: "す", romaji: "su", mnemonic: "Super-Sonic correndo com cauda enrolada." },
+      { jp: "せ", romaji: "se", mnemonic: "3 traços = SEis-feira... sexta. SE-xta." },
+      { jp: "そ", romaji: "so", mnemonic: "Zig-zag de alguém cantando 'dó ré MI fá SOL'." }
+    ]},
+  { id: 10, chapter: "Hiragana", kanji: "た", title: "Linha T (たちつてと)", subtitle: "TA CHI TSU TE TO", type: "kana",
+    intro: "Atenção: ti vira CHI e tu vira TSU (exceções importantes).",
+    items: [
+      { jp: "た", romaji: "ta", mnemonic: "Parece um 'T' com cruz. Imagine 'TÁ aqui!' apontando." },
+      { jp: "ち", romaji: "chi", mnemonic: "Parece um '5' de cabeça pra baixo. CHI-lique." },
+      { jp: "つ", romaji: "tsu", mnemonic: "Uma onda deitada = TSUnami." },
+      { jp: "て", romaji: "te", mnemonic: "Mão aberta mostrando dedos. 'TÊ na mão'." },
+      { jp: "と", romaji: "to", mnemonic: "Prego saindo do dedão do pé (TOE + prego)." }
+    ]},
+  { id: 11, chapter: "Hiragana", kanji: "な", title: "Linha N (なにぬねの)", subtitle: "NA NI NU NE NO", type: "kana",
+    intro: "Linha do NÃO. Muita palavra útil mora aqui (natsu=verão, neko=gato).",
+    items: [
+      { jp: "な", romaji: "na", mnemonic: "Uma cruz com traços. 'Não não não!' balançando a cabeça." },
+      { jp: "に", romaji: "ni", mnemonic: "Joelho dobrado (KNEE = ni)." },
+      { jp: "ぬ", romaji: "nu", mnemonic: "Um noodle (macarrão) enrolado." },
+      { jp: "ね", romaji: "ne", mnemonic: "NEko (gato) com rabo enrolado." },
+      { jp: "の", romaji: "no", mnemonic: "Sinal de NO ENTRY (círculo riscado). NO." }
+    ]},
+  { id: 12, chapter: "Hiragana", kanji: "は", title: "Linha H (はひふへほ)", subtitle: "HA HI FU HE HO", type: "kana",
+    intro: "Atenção: hu vira FU. E は sozinho pode virar 'wa' quando é partícula — mas isso é pra depois.",
+    items: [
+      { jp: "は", romaji: "ha", mnemonic: "'HAHA' rindo. Parece duas pernas abertas de quem ri alto." },
+      { jp: "ひ", romaji: "hi", mnemonic: "Um sorriso rasgado 'hee hee'." },
+      { jp: "ふ", romaji: "fu", mnemonic: "Monte FUji com neve. Ou uma fumaça." },
+      { jp: "へ", romaji: "he", mnemonic: "Um chapéu simples. Acento circunflexo = HE." },
+      { jp: "ほ", romaji: "ho", mnemonic: "Parece は mas com traço a mais. HO HO HO Papai Noel." }
+    ]},
+  { id: 13, chapter: "Hiragana", kanji: "ま", title: "Linha M (まみむめも)", subtitle: "MA MI MU ME MO", type: "kana",
+    intro: "Linha da MÃE. Muitas palavras super úteis (matte=espera, mizu=água, mori=floresta).",
+    items: [
+      { jp: "ま", romaji: "ma", mnemonic: "Tem um círculo = olho da MAmãe te observando." },
+      { jp: "み", romaji: "mi", mnemonic: "Parece o número '21'. ME (21 anos) de idade." },
+      { jp: "む", romaji: "mu", mnemonic: "Vaca com chifre dizendo MUUU." },
+      { jp: "め", romaji: "me", mnemonic: "Um olho (ME = me em inglês). Olha o rabicho." },
+      { jp: "も", romaji: "mo", mnemonic: "Anzol de pesca. MOre fish." }
+    ]},
+  { id: 14, chapter: "Hiragana", kanji: "や", title: "Linha Y (やゆよ)", subtitle: "YA YU YO — só 3!", type: "kana",
+    intro: "Linha curtinha: só 3 caracteres. Respiro antes da reta final.",
+    items: [
+      { jp: "や", romaji: "ya", mnemonic: "YAcht (iate) com vela inclinada." },
+      { jp: "ゆ", romaji: "yu", mnemonic: "U-turn. Curva de 'U'." },
+      { jp: "よ", romaji: "yo", mnemonic: "'YO!' apontando dedo pra cima." }
+    ]},
+  { id: 15, chapter: "Hiragana", kanji: "ら", title: "Linha R (らりるれろ)", subtitle: "RA RI RU RE RO", type: "kana",
+    intro: "R japonês é meio 'L' meio 'R' — som entre os dois. Relaxa e fala natural.",
+    items: [
+      { jp: "ら", romaji: "ra", mnemonic: "RAposa (raccoon) com orelhas." },
+      { jp: "り", romaji: "ri", mnemonic: "Duas plantas (RIver reeds) lado a lado." },
+      { jp: "る", romaji: "ru", mnemonic: "RUlo (loop/espiral) de cabelo." },
+      { jp: "れ", romaji: "re", mnemonic: "Uma perna andando. REta." },
+      { jp: "ろ", romaji: "ro", mnemonic: "ROad (estrada) serpenteando." }
+    ]},
+  { id: 16, chapter: "Hiragana", kanji: "わ", title: "WA WO N (わをん)", subtitle: "Os 3 últimos!", type: "kana",
+    intro: "RETA FINAL do hiragana! Depois disso você tem o alfabeto INTEIRO.",
+    items: [
+      { jp: "わ", romaji: "wa", mnemonic: "WAsp (vespa) com ferrão." },
+      { jp: "を", romaji: "wo", mnemonic: "'WOW!' boca aberta com língua. Quase só usado como partícula." },
+      { jp: "ん", romaji: "n", mnemonic: "Um 'n' enrolado. Único caractere que termina palavra com consoante." }
+    ]},
+
+  // === BOSS HIRAGANA ===
+  { id: 17, chapter: "Desafio", kanji: "鬼", title: "BOSS: Maratona Hiragana", subtitle: "20 perguntas · 3 vidas · todos os 46", type: "boss",
+    intro: "Chegou a hora da verdade. 20 caracteres aleatórios de TODO o hiragana. 3 vidas. Se errar 4, tem que recomeçar. Bora?",
+    bossPool: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16], // ids das lições
+    bossCount: 20 },
+
+  // === HIRAGANA APLICADO (3) ===
+  { id: 18, chapter: "Palavras", kanji: "語", title: "Primeiras Palavras", subtitle: "Você já LÊ japonês", type: "word",
+    intro: "Hora de ver as letras virarem palavras reais. Você vai ler essas nas placas de Tokyo.",
+    items: [
+      { jp: "かき", romaji: "kaki", pt: "Caqui (fruta)", mnemonic: "A fruta caqui é literalmente palavra japonesa. KA + KI." },
+      { jp: "こい", romaji: "koi", pt: "Carpa / amor", mnemonic: "Peixinhos coloridos de jardim japonês. Também significa 'amor'." },
+      { jp: "いえ", romaji: "ie", pt: "Casa", mnemonic: "'Ie ni kaeru' = voltar pra casa. I + E." },
+      { jp: "あお", romaji: "ao", pt: "Azul", mnemonic: "'Aoi sora' = céu azul. Cor básica." },
+      { jp: "えき", romaji: "eki", pt: "Estação", mnemonic: "Tokyo-EKI, Shinjuku-EKI. A palavra-rei do transporte." }
+    ]},
+  { id: 19, chapter: "Palavras", kanji: "言", title: "Palavras do Dia-a-Dia 1", subtitle: "Com S, T, N", type: "word",
+    intro: "Palavras que você ESCUTA toda hora no Japão.",
+    items: [
+      { jp: "すし", romaji: "sushi", pt: "Sushi", mnemonic: "SU + SHI. A palavra globalizada. Você já sabia!" },
+      { jp: "つき", romaji: "tsuki", pt: "Lua", mnemonic: "TSU + KI. 'Tsuki ga kirei' = a lua tá linda. Frase clássica de paquera." },
+      { jp: "ねこ", romaji: "neko", pt: "Gato", mnemonic: "NE + KO. Maneki-NEKO é o gato da sorte. NEKO é gato." },
+      { jp: "なつ", romaji: "natsu", pt: "Verão", mnemonic: "NA + TSU. Natsu-matsuri = festival de verão." },
+      { jp: "いち", romaji: "ichi", pt: "Um (1)", mnemonic: "I + CHI. Primeiro número. ICHI-ni-san." }
+    ]},
+  { id: 20, chapter: "Palavras", kanji: "単", title: "Palavras do Dia-a-Dia 2", subtitle: "Com H, M, R", type: "word",
+    intro: "Mais 5 palavras úteis pra viagem.",
+    items: [
+      { jp: "はな", romaji: "hana", pt: "Flor", mnemonic: "HA + NA. Hanami = ver flores (sakura)." },
+      { jp: "ひと", romaji: "hito", pt: "Pessoa", mnemonic: "HI + TO. 'Ano hito' = aquela pessoa." },
+      { jp: "みず", romaji: "mizu", pt: "Água", mnemonic: "MI + ZU (com dakuten, mas já conhece). 'Mizu kudasai'." },
+      { jp: "もり", romaji: "mori", pt: "Floresta", mnemonic: "MO + RI. Mori-san é sobrenome super comum." },
+      { jp: "さくら", romaji: "sakura", pt: "Cerejeira", mnemonic: "SA + KU + RA. A flor símbolo do Japão." }
+    ]},
+
+  // === DAKUTEN (3) ===
+  { id: 21, chapter: "Sons G/Z", kanji: "濁", title: "Dakuten: G e Z", subtitle: "K → G, S → Z, SH → J", type: "kana",
+    intro: "Truque mágico: coloca 2 aspinhas (ﾞ) num caractere da linha K e vira G. Na S, vira Z. Olha só:",
+    items: [
+      { jp: "が", romaji: "ga", mnemonic: "か (ka) + ﾞ = ga. 'Ga!' de engasgo." },
+      { jp: "ぎ", romaji: "gi", mnemonic: "き (ki) + ﾞ = gi. Como 'Gui'." },
+      { jp: "ざ", romaji: "za", mnemonic: "さ (sa) + ﾞ = za. Pizza." },
+      { jp: "じ", romaji: "ji", mnemonic: "し (shi) + ﾞ = ji. Regra especial: SHI+ﾞ vira JI, não ZI. Tipo em 'Fuji'." },
+      { jp: "ぞ", romaji: "zo", mnemonic: "そ (so) + ﾞ = zo. 'Zo' de zumbi." }
+    ]},
+  { id: 22, chapter: "Sons D/B", kanji: "点", title: "Dakuten: D e B", subtitle: "T → D, H → B", type: "kana",
+    intro: "Mesma lógica. T vira D. H vira B.",
+    items: [
+      { jp: "だ", romaji: "da", mnemonic: "た (ta) + ﾞ = da. 'Daí'." },
+      { jp: "で", romaji: "de", mnemonic: "て (te) + ﾞ = de. 'De'." },
+      { jp: "ど", romaji: "do", mnemonic: "と (to) + ﾞ = do. 'Doko' = onde (já viu!)." },
+      { jp: "ば", romaji: "ba", mnemonic: "は (ha) + ﾞ = ba. 'Baka!' (bobo)." },
+      { jp: "べ", romaji: "be", mnemonic: "へ (he) + ﾞ = be. 'Beto'." }
+    ]},
+  { id: 23, chapter: "Sons P", kanji: "半", title: "Handakuten: P", subtitle: "H → P com bolinha (°)", type: "kana",
+    intro: "Aqui é bolinha (ﾟ), não aspas. Só na linha H. E só vira P.",
+    items: [
+      { jp: "ぱ", romaji: "pa", mnemonic: "は (ha) + ﾟ = pa. 'Papai'." },
+      { jp: "ぴ", romaji: "pi", mnemonic: "ひ (hi) + ﾟ = pi. 'Pipoca'." },
+      { jp: "ぷ", romaji: "pu", mnemonic: "ふ (fu) + ﾟ = pu. 'Puro'." },
+      { jp: "ぺ", romaji: "pe", mnemonic: "へ (he) + ﾟ = pe. 'Pentelho'." },
+      { jp: "ぽ", romaji: "po", mnemonic: "ほ (ho) + ﾟ = po. 'Pokémon' começa assim." }
+    ]},
+
+  // === KATAKANA (10) ===
+  { id: 24, chapter: "Katakana", kanji: "ア", title: "Katakana Vogais (アイウエオ)", subtitle: "Mesma coisa, outra cara", type: "kana",
+    intro: "BOA NOTÍCIA: o som é IGUAL ao hiragana. Muda só o desenho — mais angular, pra palavras estrangeiras (seu nome, McDonald's, internet).",
+    items: [
+      { jp: "ア", romaji: "a", mnemonic: "Parece um 'A' mais quadrado, sem a perninha." },
+      { jp: "イ", romaji: "i", mnemonic: "Um 'I' estreito com um traço. Pessoa em pé." },
+      { jp: "ウ", romaji: "u", mnemonic: "U com chapéu. 'U' gordinho." },
+      { jp: "エ", romaji: "e", mnemonic: "Um 'E' deitado. Tipo um 'I' maiúsculo." },
+      { jp: "オ", romaji: "o", mnemonic: "Uma cruz com perninha. Parece uma flor-de-lis." }
+    ]},
+  { id: 25, chapter: "Katakana", kanji: "カ", title: "Katakana Linha K (カキクケコ)", subtitle: "KA KI KU KE KO", type: "kana",
+    intro: "A KA (カ) parece quase o hiragana か mas mais reto. Lembra: KATANA começa com KA.",
+    items: [
+      { jp: "カ", romaji: "ka", mnemonic: "Lâmina curva. KA-tana." },
+      { jp: "キ", romaji: "ki", mnemonic: "Três traços. KEY minimalista." },
+      { jp: "ク", romaji: "ku", mnemonic: "Bico aberto de pássaro (KU-KU)." },
+      { jp: "ケ", romaji: "ke", mnemonic: "K angular com perna." },
+      { jp: "コ", romaji: "ko", mnemonic: "Uma caixa em L. COm canto." }
+    ]},
+  { id: 26, chapter: "Katakana", kanji: "サ", title: "Katakana Linha S (サシスセソ)", subtitle: "Cuidado: シ e ン parecem iguais!", type: "kana",
+    intro: "ATENÇÃO: シ (shi) e ン (n) são parecidíssimos. シ tem traços SUBINDO da esquerda, ン desce da direita.",
+    items: [
+      { jp: "サ", romaji: "sa", mnemonic: "Três traços com base. SAlto." },
+      { jp: "シ", romaji: "shi", mnemonic: "3 marquinhas SUBINDO (pense em 'SHI → Shi sobe')." },
+      { jp: "ス", romaji: "su", mnemonic: "Um 'X' com cauda. SUper-herói." },
+      { jp: "セ", romaji: "se", mnemonic: "Letra Z deitada. SE." },
+      { jp: "ソ", romaji: "so", mnemonic: "Gota + pingo. Cuidado: parece ン (n)." }
+    ]},
+  { id: 27, chapter: "Katakana", kanji: "タ", title: "Katakana Linha T (タチツテト)", subtitle: "TA CHI TSU TE TO", type: "kana",
+    intro: "ツ (tsu) e シ (shi) são facilmente confundidos. Traços de ツ descem, de シ sobem.",
+    items: [
+      { jp: "タ", romaji: "ta", mnemonic: "Parece um 'ク' com um traço extra. TAco." },
+      { jp: "チ", romaji: "chi", mnemonic: "Mão apontando pra cima." },
+      { jp: "ツ", romaji: "tsu", mnemonic: "3 pingos DESCENDO. TSU-nami caindo." },
+      { jp: "テ", romaji: "te", mnemonic: "Um 'T' com barra. TE literal." },
+      { jp: "ト", romaji: "to", mnemonic: "Linha + ponto. Mínimo." }
+    ]},
+  { id: 28, chapter: "Katakana", kanji: "ナ", title: "Katakana Linha N (ナニヌネノ)", subtitle: "NA NI NU NE NO", type: "kana",
+    intro: "ニ (ni) é literalmente duas linhas — NI significa 2 em japonês!",
+    items: [
+      { jp: "ナ", romaji: "na", mnemonic: "Um '+' deitado. Cruz simples." },
+      { jp: "ニ", romaji: "ni", mnemonic: "DUAS linhas horizontais. NI = 2 em japonês, literal!" },
+      { jp: "ヌ", romaji: "nu", mnemonic: "Cruz com perna. NUdle." },
+      { jp: "ネ", romaji: "ne", mnemonic: "NEko angular com orelha." },
+      { jp: "ノ", romaji: "no", mnemonic: "Um único traço diagonal. Mínimo. NO." }
+    ]},
+  { id: 29, chapter: "Katakana", kanji: "ハ", title: "Katakana Linha H (ハヒフヘホ)", subtitle: "HA HI FU HE HO", type: "kana",
+    intro: "ヘ (he) é IGUAL ao hiragana へ. Uma das poucas letras iguais nos dois alfabetos.",
+    items: [
+      { jp: "ハ", romaji: "ha", mnemonic: "Duas pernas abertas 'HA HA'." },
+      { jp: "ヒ", romaji: "hi", mnemonic: "Letra 'L' com ponta. HIpertrofia." },
+      { jp: "フ", romaji: "fu", mnemonic: "Ponto-e-vírgula. FUji simplificado." },
+      { jp: "ヘ", romaji: "he", mnemonic: "Igual ao hiragana! Chapéu." },
+      { jp: "ホ", romaji: "ho", mnemonic: "Cruz com 2 pernas. HO HO HO." }
+    ]},
+  { id: 30, chapter: "Katakana", kanji: "マ", title: "Katakana Linha M (マミムメモ)", subtitle: "MA MI MU ME MO", type: "kana",
+    intro: "ミ (mi) é 3 traços horizontais. Lembra ニ (ni, 2 traços)? É 1 a mais.",
+    items: [
+      { jp: "マ", romaji: "ma", mnemonic: "M + A. Quase um 'Mario' estilizado." },
+      { jp: "ミ", romaji: "mi", mnemonic: "3 traços horizontais (1 a mais que ニ)." },
+      { jp: "ム", romaji: "mu", mnemonic: "'MU' inclinado. Vaca angular." },
+      { jp: "メ", romaji: "me", mnemonic: "Um 'X'. Olho (ME)." },
+      { jp: "モ", romaji: "mo", mnemonic: "'7' invertido com barra." }
+    ]},
+  { id: 31, chapter: "Katakana", kanji: "ヤ", title: "Katakana YA YU YO (ヤユヨ)", subtitle: "Só 3!", type: "kana",
+    intro: "Lembra o hiragana 3-curto? Aqui também.",
+    items: [
+      { jp: "ヤ", romaji: "ya", mnemonic: "'Y' com perninha. YAcht." },
+      { jp: "ユ", romaji: "yu", mnemonic: "U fechado. U-turn angular." },
+      { jp: "ヨ", romaji: "yo", mnemonic: "'E' sem a linha do meio. YO!" }
+    ]},
+  { id: 32, chapter: "Katakana", kanji: "ラ", title: "Katakana Linha R (ラリルレロ)", subtitle: "RA RI RU RE RO", type: "kana",
+    intro: "ロ (ro) é quadrado perfeito — fácil de lembrar.",
+    items: [
+      { jp: "ラ", romaji: "ra", mnemonic: "'5' simplificado. RApidamente." },
+      { jp: "リ", romaji: "ri", mnemonic: "Duas linhas verticais." },
+      { jp: "ル", romaji: "ru", mnemonic: "2 traços com gancho. RUlo." },
+      { jp: "レ", romaji: "re", mnemonic: "'L' espelhado." },
+      { jp: "ロ", romaji: "ro", mnemonic: "Quadrado perfeito. ROund, mas quadrado." }
+    ]},
+  { id: 33, chapter: "Katakana", kanji: "ワ", title: "Katakana WA WO N (ワヲン)", subtitle: "Os 3 finais", type: "kana",
+    intro: "Você tá a 3 caracteres de DOMINAR o alfabeto inteiro.",
+    items: [
+      { jp: "ワ", romaji: "wa", mnemonic: "Quadrado aberto no fundo. WAsp angular." },
+      { jp: "ヲ", romaji: "wo", mnemonic: "Pouquíssimo usado. Raro." },
+      { jp: "ン", romaji: "n", mnemonic: "Traços DESCENDO pra direita (oposto do シ que sobe)." }
+    ]},
+
+  // === BOSS KATAKANA ===
+  { id: 34, chapter: "Desafio", kanji: "龍", title: "BOSS: Dragão Katakana", subtitle: "20 perguntas · 3 vidas", type: "boss",
+    intro: "Teste se você ABSORVEU o katakana. Todos os 46 caracteres no pool. Vamos ver.",
+    bossPool: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33], bossCount: 20 },
+
+  // === NÚMEROS (2) ===
+  { id: 35, chapter: "Números", kanji: "一", title: "Números 1-10", subtitle: "ICHI NI SAN... ", type: "phrase",
+    intro: "Fundamental pra compras e perguntar preços. Os kanji também — eles aparecem em TUDO.",
+    items: [
+      { jp: "いち", romaji: "ichi", pt: "1", mnemonic: "ICHI. 'I-tchi!' Espirro do número 1." },
+      { jp: "に", romaji: "ni", pt: "2", mnemonic: "NI. Dois. Curto e grosso." },
+      { jp: "さん", romaji: "san", pt: "3", mnemonic: "SAN. Também significa 'senhor/senhora' depois do nome." },
+      { jp: "よん", romaji: "yon", pt: "4", mnemonic: "YON. Lembra 'YOUng forever'." },
+      { jp: "ご", romaji: "go", pt: "5", mnemonic: "GO! 5, BORA!" },
+      { jp: "ろく", romaji: "roku", pt: "6", mnemonic: "ROKU. Rocky Balboa lutou 6 filmes." },
+      { jp: "なな", romaji: "nana", pt: "7", mnemonic: "NANA. Nana-nana BATMAN." },
+      { jp: "はち", romaji: "hachi", pt: "8", mnemonic: "HACHI. O cachorro famoso esperou 8 anos." },
+      { jp: "きゅう", romaji: "kyuu", pt: "9", mnemonic: "KYUU. Como 'QUE UUH?' surpreso." },
+      { jp: "じゅう", romaji: "juu", pt: "10", mnemonic: "JUU. 'JUUU HIGH FIVE!'" }
+    ]},
+  { id: 36, chapter: "Números", kanji: "万", title: "Dezenas e Preços", subtitle: "Pra perguntar 'ikura?'", type: "phrase",
+    intro: "Combinações simples. Depois pergunte 'ikura desu ka?' e você entende a resposta.",
+    items: [
+      { jp: "じゅういち", romaji: "juu-ichi", pt: "11 (10+1)", mnemonic: "Literal: JUU (10) + ICHI (1) = 11. 12 = JUU-NI, 13 = JUU-SAN, e assim vai." },
+      { jp: "にじゅう", romaji: "ni-juu", pt: "20 (2x10)", mnemonic: "NI (2) x JUU (10) = 20. 30 = SAN-JUU. Lógico." },
+      { jp: "ひゃく", romaji: "hyaku", pt: "100", mnemonic: "HYA-KU. 200 = NI-HYAKU." },
+      { jp: "せん", romaji: "sen", pt: "1000", mnemonic: "SEN. 2000 = NI-SEN. Mil ienes é uma nota básica." },
+      { jp: "えん", romaji: "en", pt: "Iene (¥)", mnemonic: "EN. A moeda. '1000 en' = 1000 ienes ≈ R$35." }
+    ]},
+
+  // === BOSS FINAL ===
+  { id: 37, chapter: "Desafio", kanji: "極", title: "BOSS FINAL: Tudo Misturado", subtitle: "25 perguntas · 3 vidas · sobreviva", type: "boss",
+    intro: "O desafio definitivo. Hiragana + Katakana + Sobrevivência + Números. Tudo junto. 25 perguntas. Se passar, você tá pronto pro Japão.",
+    bossPool: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36], bossCount: 25 }
+];
+
+// ============ STATE ============
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+let state = {
+  screen: 'intro', xp: 0, tamas: 30, hints: 3, perfects: 0, xpBoost: 0, progress: {}, srs: {},
+  lesson: null, phaseIndex: 0, phases: [],
+  session: { correct: 0, total: 0, combo: 0, maxCombo: 0, xpGained: 0, tamasGained: 0, hearts: 3, isBoss: false, hintUsed: false, allCorrect: true }
+};
+
+function loadState() {
+  const saved = store.get('tabi_state_v5');
+  if (saved) {
+    state.xp = saved.xp || 0;
+    state.tamas = saved.tamas != null ? saved.tamas : 30;
+    state.hints = saved.hints != null ? saved.hints : 3;
+    state.perfects = saved.perfects || 0;
+    state.xpBoost = saved.xpBoost || 0;
+    state.progress = saved.progress || {};
+    state.srs = saved.srs || {};
+  }
+  // migrate v3 data if exists
+  const oldV3 = store.get('tabi_state_v3');
+  if (oldV3 && !saved) {
+    state.xp = oldV3.xp || 0;
+    state.progress = oldV3.progress || {};
+  }
+}
+function saveState() {
+  store.set('tabi_state_v5', {
+    xp: state.xp, tamas: state.tamas, hints: state.hints,
+    perfects: state.perfects, xpBoost: state.xpBoost,
+    progress: state.progress, srs: state.srs
+  });
+}
+function resetProgress() {
+  if (confirm('Apagar todo progresso? Não dá pra desfazer.')) {
+    store.del('tabi_state_v5');
+    store.del('tabi_state_v3');
+    state.xp = 0; state.tamas = 30; state.hints = 3; state.perfects = 0; state.xpBoost = 0; state.progress = {}; state.srs = {};
+    toast('Progresso apagado', 'error');
+    if (state.screen === 'map') renderMap();
+    renderIntroHud();
+  }
+}
+
+function renderIntroHud() {
+  const el = document.getElementById('introHud');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="res-chip tama"><span class="res-chip-icon jp">玉</span><span>${state.tamas}</span></div>
+    <div class="res-chip hint"><span class="res-chip-icon">💡</span><span>${state.hints}</span></div>
+    ${state.xpBoost > 0 ? `<div class="res-chip xpboost"><span>⚡</span><span>2× XP ${state.xpBoost}</span></div>` : ''}
+  `;
+}
+
+// =================== SRS ENGINE (Spaced Repetition - SM-2 simplificado) ===================
+// Níveis: 0 (recém-errado) até 6 (dominado). Intervalos crescentes.
+const SRS_INTERVALS_MS = [
+  10 * 60 * 1000,        // nível 0 → 10 min
+  60 * 60 * 1000,        // nível 1 → 1 hora
+  24 * 60 * 60 * 1000,   // nível 2 → 1 dia
+  3 * 24 * 3600 * 1000,  // nível 3 → 3 dias
+  7 * 24 * 3600 * 1000,  // nível 4 → 7 dias
+  14 * 24 * 3600 * 1000, // nível 5 → 14 dias
+  30 * 24 * 3600 * 1000  // nível 6 → 30 dias (dominado)
+];
+
+function srsItemKey(item) { return item.jp; }
+
+// Constrói mapa de jp → item completo (pra reconstruir items durante SRS)
+function srsBuildItemMap() {
+  const map = {};
+  LESSONS.forEach(l => {
+    if (l.items) l.items.forEach(it => { map[it.jp] = { ...it, _lessonId: l.id, _lessonType: l.type }; });
+  });
+  return map;
+}
+
+// Adiciona item ao SRS se novo. Level 1 = já viu uma vez
+function srsAddItem(item, level = 1) {
+  const key = srsItemKey(item);
+  if (state.srs[key]) return; // já está
+  state.srs[key] = {
+    level: level,
+    nextReview: Date.now() + SRS_INTERVALS_MS[level]
+  };
+}
+
+function srsPromote(item) {
+  const key = srsItemKey(item);
+  const entry = state.srs[key] || { level: 0, nextReview: Date.now() };
+  entry.level = Math.min(6, entry.level + 1);
+  entry.nextReview = Date.now() + SRS_INTERVALS_MS[entry.level];
+  state.srs[key] = entry;
+  return entry;
+}
+
+function srsDemote(item) {
+  const key = srsItemKey(item);
+  const entry = state.srs[key] || { level: 0, nextReview: Date.now() };
+  entry.level = 0;
+  entry.nextReview = Date.now() + SRS_INTERVALS_MS[0];
+  state.srs[key] = entry;
+  return entry;
+}
+
+function srsDueItems() {
+  const now = Date.now();
+  const itemMap = srsBuildItemMap();
+  const due = [];
+  Object.keys(state.srs).forEach(key => {
+    if (state.srs[key].nextReview <= now && itemMap[key]) {
+      due.push({ item: itemMap[key], entry: state.srs[key] });
+    }
+  });
+  // Ordena por mais atrasado primeiro
+  return due.sort((a, b) => a.entry.nextReview - b.entry.nextReview);
+}
+
+function srsTotalCount() { return Object.keys(state.srs).length; }
+
+function srsFormatInterval(ms) {
+  const min = Math.round(ms / 60000);
+  const hours = Math.round(ms / 3600000);
+  const days = Math.round(ms / 86400000);
+  if (days >= 1) return days === 1 ? '1 dia' : days + ' dias';
+  if (hours >= 1) return hours === 1 ? '1 hora' : hours + ' horas';
+  return min + ' min';
+}
+
+function shuffle(a) { const r = [...a]; for (let i = r.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; u.rate = 0.75; u.pitch = 1;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+
+function toast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.className = 'toast ' + type, 1400);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  state.screen = id.replace('Screen', '');
+}
+
+// ============ FLOW ============
+function init() {
+  loadState();
+  setMascot(document.getElementById('introMascot'), 'happy');
+  renderIntroHud();
+  showScreen('introScreen');
+}
+
+function goToMap() { renderMap(); showScreen('mapScreen'); }
+
+function renderMap() {
+  document.getElementById('statXP').textContent = state.xp;
+  document.getElementById('statTamas').textContent = state.tamas;
+  document.getElementById('statHints').textContent = state.hints;
+  document.getElementById('statPerfects').textContent = state.perfects;
+  const stamps = Object.values(state.progress).filter(p => p.completed).length;
+  document.getElementById('statStamps').textContent = stamps;
+
+  const list = document.getElementById('lessonList');
+  list.innerHTML = '';
+
+  // SRS button (no topo)
+  const dueCount = srsDueItems().length;
+  const srsTotal = srsTotalCount();
+  const srsBtn = document.createElement('button');
+  if (srsTotal === 0) {
+    srsBtn.className = 'srs-button empty';
+    srsBtn.innerHTML = `
+      <div class="srs-kanji jp">脳</div>
+      <div class="srs-body">
+        <div class="srs-title">Revisão Inteligente</div>
+        <div class="srs-sub">Complete uma lição pra liberar</div>
+      </div>
+    `;
+  } else if (dueCount === 0) {
+    srsBtn.className = 'srs-button empty';
+    srsBtn.innerHTML = `
+      <div class="srs-kanji jp">脳</div>
+      <div class="srs-body">
+        <div class="srs-title">Revisão Inteligente ✓</div>
+        <div class="srs-sub">Tudo em dia! Volte mais tarde. (${srsTotal} itens no total)</div>
+      </div>
+    `;
+  } else {
+    srsBtn.className = 'srs-button';
+    srsBtn.innerHTML = `
+      <div class="srs-kanji jp">脳</div>
+      <div class="srs-body">
+        <div class="srs-title">🧠 Revisão Inteligente</div>
+        <div class="srs-sub">Hora de revisar · fixação de longo prazo</div>
+      </div>
+      <div class="srs-badge">${dueCount}</div>
+    `;
+    srsBtn.onclick = () => startSrsSession();
+  }
+  list.appendChild(srsBtn);
+
+  let currentChapter = null;
+  LESSONS.forEach((lesson, i) => {
+    if (lesson.chapter !== currentChapter) {
+      currentChapter = lesson.chapter;
+      const h = document.createElement('div');
+      h.className = 'chapter-header';
+      h.textContent = currentChapter;
+      list.appendChild(h);
+    }
+
+    const prog = state.progress[lesson.id] || {};
+    const prevDone = i === 0 || (state.progress[LESSONS[i-1].id] && state.progress[LESSONS[i-1].id].completed);
+    const locked = !prevDone && !prog.completed;
+
+    const node = document.createElement('div');
+    node.className = 'lesson-node' + (locked ? ' locked' : '') + (prog.completed ? ' completed' : '') + (lesson.type === 'boss' ? ' boss' : '');
+    const statusIcon = locked ? '🔒' : prog.completed ? (lesson.type === 'boss' ? '👑' : '✓') : '→';
+    node.innerHTML = `
+      <div class="lesson-node-kanji jp">${locked ? '鍵' : lesson.kanji}</div>
+      <div class="lesson-node-info">
+        <h3>${lesson.title}</h3>
+        <p>${lesson.subtitle}</p>
+        ${prog.completed ? `<div class="lesson-node-stars">${'★'.repeat(prog.stars || 1)}${'☆'.repeat(3-(prog.stars||1))} ${prog.completed && lesson.type !== 'boss' ? '<span style="color:var(--ink-dim); margin-left: 4px;">· toque pra revisar</span>' : ''}</div>` : ''}
+      </div>
+      <div class="lesson-node-status">${statusIcon}</div>
+    `;
+    if (!locked) node.onclick = () => startLesson(lesson.id);
+    list.appendChild(node);
+  });
+}
+
+// ============ LESSON ENGINE ============
+function startLesson(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const isReview = state.progress[lessonId]?.completed && lesson.type !== 'boss';
+  state.lesson = lesson;
+  state.phaseIndex = 0;
+  state.session = { correct: 0, total: 0, combo: 0, maxCombo: 0, xpGained: 0, tamasGained: 0, hearts: 3, isBoss: lesson.type === 'boss', isReview, hintUsed: false, allCorrect: true };
+
+  const phases = [];
+
+  if (lesson.type === 'boss') {
+    // Boss: intro + N quiz from pool
+    phases.push({ type: 'boss-intro' });
+    const pool = [];
+    lesson.bossPool.forEach(lid => {
+      const l = LESSONS.find(x => x.id === lid);
+      if (l && l.items) pool.push(...l.items);
+    });
+    const count = lesson.bossCount;
+    for (let i = 0; i < count; i++) {
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const mode = Math.random() < 0.6 ? 'recognize' : 'recall';
+      phases.push({ type: 'quiz', item, mode });
+    }
+  } else if (isReview) {
+    // Review: skip teach, just quiz + match
+    lesson.items.forEach(item => phases.push({ type: 'quiz', item, mode: 'recognize' }));
+    lesson.items.forEach(item => phases.push({ type: 'quiz', item, mode: 'recall' }));
+    phases.push({ type: 'match' });
+  } else {
+    // Normal: intro → teach → quiz → match
+    phases.push({ type: 'intro' });
+    lesson.items.forEach(item => phases.push({ type: 'teach', item }));
+    lesson.items.forEach(item => phases.push({ type: 'quiz', item, mode: 'recognize' }));
+    lesson.items.forEach(item => phases.push({ type: 'quiz', item, mode: 'recall' }));
+    phases.push({ type: 'match' });
+  }
+
+  state.phases = phases;
+
+  document.getElementById('lessonProgressFill').className = 'lesson-progress-fill' + (state.session.isBoss ? ' boss' : '');
+
+  showScreen('lessonScreen');
+  updateHearts();
+  renderPhase();
+}
+
+// Sessão de revisão SRS — mistura items due de múltiplas lições
+function startSrsSession() {
+  const due = srsDueItems();
+  if (due.length === 0) {
+    toast('Nada pra revisar agora', 'success');
+    return;
+  }
+
+  // Lição "virtual" pra SRS
+  state.lesson = {
+    id: 'srs',
+    kanji: '脳',
+    title: 'Revisão Inteligente',
+    subtitle: `${due.length} itens pra revisar`,
+    type: 'srs',
+    intro: `Você tem ${due.length} itens pra revisar agora. Cada acerto distancia a próxima revisão; cada erro volta pro começo. Isso é ciência cognitiva (Ebbinghaus + SM-2).`,
+    items: due.map(d => d.item)
+  };
+  state.phaseIndex = 0;
+  state.session = {
+    correct: 0, total: 0, combo: 0, maxCombo: 0, xpGained: 0, tamasGained: 0,
+    hearts: 3, isBoss: false, isReview: false, isSrs: true,
+    hintUsed: false, allCorrect: true, srsPromoted: 0, srsDemoted: 0
+  };
+
+  // Fases: intro + quiz alternando recognize/recall
+  const phases = [{ type: 'srs-intro' }];
+  due.slice(0, 20).forEach((d, i) => {
+    // Alterna modo pra forçar recall variado
+    const mode = i % 2 === 0 ? 'recognize' : 'recall';
+    phases.push({ type: 'quiz', item: d.item, mode });
+  });
+  state.phases = phases;
+
+  document.getElementById('lessonProgressFill').className = 'lesson-progress-fill';
+  showScreen('lessonScreen');
+  updateHearts();
+  renderPhase();
+}
+
+function updateHearts() {
+  const el = document.getElementById('lessonHearts');
+  if (state.session.isBoss) {
+    el.style.display = 'flex';
+    el.innerHTML = '❤️'.repeat(state.session.hearts) + '🖤'.repeat(3 - state.session.hearts);
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function renderPhase() {
+  const pct = (state.phaseIndex / state.phases.length) * 100;
+  document.getElementById('lessonProgressFill').style.width = pct + '%';
+
+  const combo = state.session.combo;
+  const cb = document.getElementById('lessonCombo');
+  if (combo >= 2) { cb.textContent = '×' + combo + ' 🔥'; cb.classList.remove('hide'); } else cb.classList.add('hide');
+
+  const phase = state.phases[state.phaseIndex];
+  if (!phase) return finishLesson();
+
+  const body = document.getElementById('lessonBody');
+  body.innerHTML = '';
+
+  if (phase.type === 'intro') renderIntroPhase(body);
+  else if (phase.type === 'boss-intro') renderBossIntroPhase(body);
+  else if (phase.type === 'srs-intro') renderSrsIntroPhase(body);
+  else if (phase.type === 'teach') renderTeachPhase(body, phase.item);
+  else if (phase.type === 'quiz') renderQuizPhase(body, phase.item, phase.mode);
+  else if (phase.type === 'match') renderMatchPhase(body);
+}
+
+function showMascotHint(text, mood='neutral') {
+  const hint = document.getElementById('lessonHint');
+  setMascot(document.getElementById('lessonMascot'), mood);
+  document.getElementById('lessonHintText').innerHTML = text;
+  hint.style.display = 'flex';
+}
+function hideMascotHint() { document.getElementById('lessonHint').style.display = 'none'; }
+function nextPhase() { state.phaseIndex++; renderPhase(); }
+
+function renderIntroPhase(body) {
+  hideMascotHint();
+  const l = state.lesson;
+  const header = state.session.isReview ? '<div style="font-size: 11px; color: var(--matcha-deep); letter-spacing: 3px; margin-bottom: 8px;">◉ MODO REVISÃO</div>' : '';
+  body.innerHTML = `
+    <div style="margin: auto 0; text-align: center; animation: cardPop 0.4s ease;">
+      ${header}
+      <div class="jp" style="font-size: 70px; color: var(--torii); text-shadow: 3px 3px 0 var(--ink); margin-bottom: 12px;">${l.kanji}</div>
+      <h2 class="serif" style="font-size: 24px; margin-bottom: 6px;">${l.title}</h2>
+      <div style="font-size: 12px; color: var(--ink-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px;">${l.subtitle}</div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; margin: 0 auto 24px; max-width: 360px;">
+        <div class="mascot mascot-bobble" style="width: 60px; height: 60px; flex-shrink: 0;" id="ipm"></div>
+        <div class="mascot-speech" style="text-align: left; font-size: 13px; flex: 1;">${l.intro}</div>
+      </div>
+      <button class="btn btn-primary" onclick="nextPhase()">BORA! →</button>
+    </div>
+  `;
+  setMascot(document.getElementById('ipm'), 'neutral');
+}
+
+function renderBossIntroPhase(body) {
+  hideMascotHint();
+  const l = state.lesson;
+  body.innerHTML = `
+    <div style="margin: auto 0; text-align: center; animation: cardPop 0.4s ease;">
+      <div style="font-size: 11px; color: var(--indigo); letter-spacing: 4px; margin-bottom: 8px;">⚔ BOSS FIGHT ⚔</div>
+      <div class="jp" style="font-size: 90px; color: var(--indigo); text-shadow: 3px 3px 0 var(--ink); margin-bottom: 12px;">${l.kanji}</div>
+      <h2 class="serif" style="font-size: 26px; margin-bottom: 6px;">${l.title}</h2>
+      <div style="font-size: 12px; color: var(--ink-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px;">${l.subtitle}</div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; margin: 0 auto 20px; max-width: 360px;">
+        <div class="mascot mascot-bobble" style="width: 60px; height: 60px; flex-shrink: 0;" id="bim"></div>
+        <div class="mascot-speech" style="text-align: left; font-size: 13px; flex: 1;">${l.intro}</div>
+      </div>
+      <div style="font-size: 14px; color: var(--ink-soft); margin-bottom: 20px;">❤️ ❤️ ❤️ · 3 vidas</div>
+      <button class="btn btn-boss" onclick="nextPhase()">ENFRENTAR →</button>
+    </div>
+  `;
+  setMascot(document.getElementById('bim'), 'thinking');
+}
+
+function renderSrsIntroPhase(body) {
+  hideMascotHint();
+  const l = state.lesson;
+  body.innerHTML = `
+    <div style="margin: auto 0; text-align: center; animation: cardPop 0.4s ease;">
+      <div style="font-size: 11px; color: var(--matcha-deep); letter-spacing: 4px; margin-bottom: 8px;">🧠 REVISÃO INTELIGENTE</div>
+      <div class="jp" style="font-size: 90px; color: var(--matcha-deep); text-shadow: 3px 3px 0 var(--ink); margin-bottom: 12px;">${l.kanji}</div>
+      <h2 class="serif" style="font-size: 24px; margin-bottom: 6px;">${l.title}</h2>
+      <div style="font-size: 12px; color: var(--ink-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;">${l.subtitle}</div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; margin: 0 auto 16px; max-width: 360px;">
+        <div class="mascot mascot-bobble" style="width: 60px; height: 60px; flex-shrink: 0;" id="sim"></div>
+        <div class="mascot-speech" style="text-align: left; font-size: 13px; flex: 1;">${l.intro}</div>
+      </div>
+      <div style="background: var(--washi-dark); border-radius: 10px; padding: 10px 14px; max-width: 360px; margin: 0 auto 20px; font-size: 12px; color: var(--ink-soft); text-align: left; line-height: 1.5;">
+        <b>Como funciona:</b><br>
+        ✓ Acerto: próxima revisão fica mais distante (1h → 1d → 7d → 30d)<br>
+        ✗ Erro: volta pro começo, revisa em 10min
+      </div>
+      <button class="btn btn-primary" onclick="nextPhase()">COMEÇAR →</button>
+    </div>
+  `;
+  setMascot(document.getElementById('sim'), 'neutral');
+}
+
+function renderTeachPhase(body, item) {
+  hideMascotHint();
+  const l = state.lesson;
+  const isPhrase = l.type === 'phrase';
+  const isWord = l.type === 'word';
+  const heroClass = isPhrase ? 'phrase' : (isWord ? 'small' : '');
+  const scenarioHtml = item.scenario ? `
+    <div class="scenario-card">
+      <div class="scenario-emoji">${item.scenario.emoji}</div>
+      <div>
+        <div class="scenario-label">CENA</div>
+        <div class="scenario-text">${item.scenario.situation}</div>
+      </div>
+    </div>` : '';
+  body.innerHTML = `
+    ${scenarioHtml}
+    <div class="teach-card">
+      <div class="teach-hero jp ${heroClass}">${item.jp}</div>
+      <div class="teach-romaji">${item.romaji}</div>
+      ${item.pt ? `<div class="teach-pt">${item.pt}</div>` : ''}
+      <button class="teach-audio" onclick="speak('${item.jp}')">🔊 Ouvir</button>
+      <div class="teach-mnemonic">
+        <div class="teach-mnemonic-label">💡 MACETE</div>
+        <div class="teach-mnemonic-text">${item.mnemonic}</div>
+      </div>
+    </div>
+    <div style="padding: 18px 0 8px;">
+      <button class="btn btn-primary" style="width: 100%;" onclick="nextPhase()">ENTENDI →</button>
+    </div>
+  `;
+  setTimeout(() => speak(item.jp), 400);
+}
+
+function renderQuizPhase(body, item, mode) {
+  hideMascotHint();
+  const l = state.lesson;
+  const isBoss = state.session.isBoss;
+  // determine format
+  const hasPt = !!item.pt;
+  const isKana = !hasPt || (item.pt === null);
+
+  let promptText, promptClass, correctAnswer, options, label;
+
+  if (mode === 'recognize') {
+    promptText = item.jp;
+    promptClass = (hasPt && item.jp.length > 2) ? 'small' : '';
+    label = hasPt ? 'O que significa?' : 'Qual o som?';
+    correctAnswer = hasPt ? item.pt : item.romaji;
+    // pool wrongs
+    let pool;
+    if (isBoss) {
+      const allPool = [];
+      l.bossPool.forEach(lid => { const ll = LESSONS.find(x => x.id === lid); if (ll?.items) allPool.push(...ll.items); });
+      pool = allPool.filter(i => i !== item && (hasPt ? !!i.pt : !i.pt));
+    } else {
+      pool = l.items.filter(i => i !== item);
+    }
+    const wrongs = shuffle(pool).slice(0, 3).map(i => hasPt ? i.pt : i.romaji);
+    options = shuffle([correctAnswer, ...wrongs]);
+  } else {
+    promptText = hasPt ? item.pt : item.romaji;
+    promptClass = 'romaji';
+    label = 'Como se escreve?';
+    correctAnswer = item.jp;
+    let pool;
+    if (isBoss) {
+      const allPool = [];
+      l.bossPool.forEach(lid => { const ll = LESSONS.find(x => x.id === lid); if (ll?.items) allPool.push(...ll.items); });
+      pool = allPool.filter(i => i !== item);
+    } else {
+      pool = l.items.filter(i => i !== item);
+    }
+    const wrongs = shuffle(pool).slice(0, 3).map(i => i.jp);
+    options = shuffle([correctAnswer, ...wrongs]);
+  }
+
+  const optStyle = mode === 'recall' ? 'font-family: \'Hiragino Mincho ProN\', \'Yu Mincho\', serif; font-size: 28px;' : '';
+
+  body.innerHTML = `
+    ${item.scenario ? `
+    <div class="scenario-quiz">
+      <div class="scenario-emoji">${item.scenario.emoji}</div>
+      <div class="scenario-quiz-text">${item.scenario.situation}</div>
+    </div>` : ''}
+    <div class="quiz-prompt">
+      <div class="quiz-prompt-label">${label}</div>
+      <div class="quiz-prompt-hero jp ${promptClass}" id="qh">${promptText}</div>
+      ${mode === 'recognize' && !hasPt ? `<button class="teach-audio" style="margin-top: 8px;" onclick="speak('${item.jp}')">🔊</button>` : ''}
+    </div>
+    <div class="hint-bar">
+      <button class="hint-btn" id="hintBtn" onclick="useHint()" ${state.hints <= 0 ? 'disabled' : ''}>
+        💡 Dica (${state.hints}) · elimina 2 erradas
+      </button>
+    </div>
+    <div class="quiz-options ${mode === 'recall' ? 'grid2' : 'grid1'}">
+      ${options.map(opt => `<button class="quiz-opt" style="${optStyle}" data-val="${opt.replace(/"/g, '&quot;')}">${opt}</button>`).join('')}
+    </div>
+  `;
+  document.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.onclick = () => handleAnswer(btn, btn.dataset.val === correctAnswer, correctAnswer, item);
+  });
+  state._currentCorrect = correctAnswer;
+  state.session.total++;
+  if (mode === 'recognize') setTimeout(() => speak(item.jp), 300);
+}
+
+function useHint() {
+  if (state.hints <= 0) return;
+  const correct = state._currentCorrect;
+  const wrongs = [...document.querySelectorAll('.quiz-opt')].filter(b =>
+    b.dataset.val !== correct && !b.classList.contains('dim')
+  );
+  if (wrongs.length < 2) return;
+  const shuffled = shuffle(wrongs);
+  shuffled.slice(0, 2).forEach(b => { b.classList.add('dim', 'disabled'); });
+  state.hints--;
+  state.session.hintUsed = true;
+  saveState();
+  document.getElementById('hintBtn').classList.add('used');
+  toast('-1 💡', 'error');
+}
+
+function handleAnswer(btn, isCorrect, correctAnswer, item) {
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.classList.add('disabled');
+    if (b.dataset.val === correctAnswer) b.classList.add('correct');
+    else if (b !== btn) b.classList.add('dim');
+  });
+  const hero = document.getElementById('qh');
+  if (isCorrect) {
+    state.session.correct++;
+    state.session.combo++;
+    state.session.maxCombo = Math.max(state.session.maxCombo, state.session.combo);
+    const mult = Math.min(3, 1 + Math.floor(state.session.combo / 3));
+    let gained = (state.session.isBoss ? 15 : 10) * mult;
+    // XP boost do daikichi
+    if (state.xpBoost > 0) {
+      gained *= 2;
+      state.xpBoost--;
+    }
+    state.session.xpGained += gained;
+    state.xp += gained;
+    // Tamas: 2 por acerto + combo extras
+    const tamasGained = 2 + (mult - 1);
+    state.tamas += tamasGained;
+    state.session.tamasGained += tamasGained;
+    // SRS: promover o item se estamos em sessão SRS
+    let srsFeedback = '';
+    if (state.session.isSrs && item) {
+      const entry = srsPromote(item);
+      srsFeedback = ' · próxima revisão: ' + srsFormatInterval(SRS_INTERVALS_MS[entry.level]);
+    }
+    // Recuperar dica a cada 5 acertos seguidos
+    if (state.session.combo > 0 && state.session.combo % 5 === 0) {
+      state.hints++;
+      toast('+1 💡 (combo 5!)', 'success');
+    } else {
+      toast('+' + gained + ' XP · +' + tamasGained + ' 玉' + (mult > 1 ? ' ×' + mult : '') + (state.xpBoost > 0 ? ' ⚡' : ''), state.session.isBoss ? 'boss' : 'success');
+    }
+    hero.classList.add('correct');
+    const praises = ['素晴らしい!', 'Sugoi!', 'よし!', 'Excelente!', 'いいね!'];
+    const mascotMsg = praises[Math.floor(Math.random() * praises.length)] + srsFeedback;
+    showMascotHint(mascotMsg, 'happy');
+    setTimeout(nextPhase, state.session.isSrs ? 1100 : 800);
+  } else {
+    btn.classList.add('wrong');
+    state.session.combo = 0;
+    state.session.allCorrect = false;
+    if (state.session.isBoss) {
+      state.session.hearts--;
+      updateHearts();
+      if (state.session.hearts <= 0) {
+        hero.classList.add('wrong');
+        showMascotHint('Você perdeu todas as vidas! Respira e tenta de novo — você vai conseguir.', 'thinking');
+        setTimeout(() => { exitLessonNoConfirm(); toast('Boss: derrotado 💀', 'error'); }, 2400);
+        return;
+      }
+    }
+    // SRS: demover o item
+    if (state.session.isSrs && item) {
+      srsDemote(item);
+    }
+    hero.classList.add('wrong');
+    const hint = item.mnemonic
+      ? `Você ainda não sabe essa — era <b>${correctAnswer}</b>.<br><span style="font-size:12px; color: var(--ink-dim);">💡 ${item.mnemonic.split('.')[0]}.</span>`
+      : `Era <b>${correctAnswer}</b>. Seu cérebro tá forjando conexão agora.`;
+    showMascotHint(hint, 'thinking');
+    setTimeout(nextPhase, 2500);
+  }
+  saveState();
+}
+
+function renderMatchPhase(body) {
+  hideMascotHint();
+  const l = state.lesson;
+  const items = l.items;
+  const isPhrase = l.type === 'phrase';
+  body.innerHTML = `
+    <div style="text-align: center; margin-bottom: 14px;">
+      <div style="font-size: 11px; color: var(--ink-dim); letter-spacing: 3px;">DESAFIO FINAL</div>
+      <div style="font-size: 17px; font-weight: 700; margin-top: 2px;">Combine os pares</div>
+    </div>
+    <div class="match-grid" id="mg"></div>
+  `;
+  const grid = document.getElementById('mg');
+  // Limit to 5 items for matching (if lesson has more, take first 5)
+  const matchItems = items.slice(0, 5);
+  const left = matchItems.map((it, i) => ({ id: i, val: it.jp, type: 'jp' }));
+  const right = matchItems.map((it, i) => ({ id: i, val: it.pt || it.romaji, type: 'tr' }));
+  const shuffledRight = shuffle(right);
+  const cells = [];
+  matchItems.forEach((_, i) => { cells.push(left[i]); cells.push(shuffledRight[i]); });
+  cells.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'match-cell ' + (c.type === 'jp' ? 'jp' : '');
+    el.textContent = c.val;
+    el.dataset.id = c.id; el.dataset.type = c.type;
+    el.onclick = () => handleMatchTap(el);
+    grid.appendChild(el);
+  });
+  state._ms = null; state._md = 0; state._mn = matchItems.length;
+}
+function handleMatchTap(el) {
+  if (el.classList.contains('matched')) return;
+  const prev = state._ms;
+  if (!prev) {
+    el.classList.add('selected'); state._ms = el;
+    if (el.dataset.type === 'jp') speak(el.textContent);
+    return;
+  }
+  if (prev === el) { el.classList.remove('selected'); state._ms = null; return; }
+  if (prev.dataset.id === el.dataset.id && prev.dataset.type !== el.dataset.type) {
+    prev.classList.remove('selected');
+    prev.classList.add('matched'); el.classList.add('matched');
+    state._ms = null; state._md++;
+    state.xp += 10; state.session.xpGained += 10;
+    toast('+10 XP', 'success');
+    if (state._md === state._mn) {
+      showMascotHint('完璧! Lição completa!', 'happy');
+      setTimeout(nextPhase, 1000);
+    }
+  } else {
+    prev.classList.remove('selected');
+    el.classList.add('wrong-match');
+    setTimeout(() => el.classList.remove('wrong-match'), 500);
+    state._ms = null; state.session.combo = 0;
+  }
+}
+
+function finishLesson() {
+  const l = state.lesson;
+  const accuracy = state.session.total > 0 ? Math.round((state.session.correct / state.session.total) * 100) : 100;
+  const stars = accuracy >= 90 ? 3 : accuracy >= 70 ? 2 : 1;
+  const isPerfect = state.session.allCorrect && !state.session.hintUsed && state.session.total > 0 && !state.session.isReview && !state.session.isSrs;
+  const isSrs = state.session.isSrs;
+
+  // Bônus de conclusão
+  let bonusTamas = 0;
+  let bonusHints = 0;
+  let perfectAwarded = false;
+
+  if (isSrs) {
+    // SRS: bônus por revisão (baseado em acertos)
+    bonusTamas += state.session.correct * 3;
+  } else if (!state.session.isReview) {
+    // Completar lição
+    bonusTamas += l.type === 'boss' ? 150 : 30;
+    if (stars === 3) bonusTamas += 50;
+    if (accuracy >= 90) bonusHints += 1;
+    if (l.type === 'boss') bonusHints += 2;
+    if (isPerfect) {
+      bonusTamas += 20;
+      state.perfects++;
+      perfectAwarded = true;
+    }
+  } else {
+    // Review dá menos
+    bonusTamas += 10;
+  }
+
+  state.tamas += bonusTamas;
+  state.hints += bonusHints;
+  state.session.tamasGained += bonusTamas;
+
+  // Adicionar items ao SRS quando lição normal completa (não boss, não review, não SRS)
+  if (!state.session.isReview && !isSrs && l.type !== 'boss' && l.items) {
+    l.items.forEach(item => srsAddItem(item, 1));
+  }
+
+  // Salvar progress apenas pra lições normais (não SRS)
+  if (!isSrs) {
+    const prev = state.progress[l.id] || {};
+    state.progress[l.id] = {
+      completed: true,
+      stars: Math.max(prev.stars || 0, stars),
+      bestAccuracy: Math.max(prev.bestAccuracy || 0, accuracy),
+      isBoss: l.type === 'boss',
+      perfects: (prev.perfects || 0) + (perfectAwarded ? 1 : 0)
+    };
+  }
+  saveState();
+
+  document.getElementById('completeXP').textContent = '+' + state.session.xpGained;
+  document.getElementById('completeAcc').textContent = accuracy + '%';
+  document.getElementById('completeStars').textContent = isSrs ? '🧠' : ('★'.repeat(stars) + '☆'.repeat(3-stars));
+  document.getElementById('completeTitle').textContent = isSrs ? 'Revisão feita!' : (l.title + ' ✓');
+  const seal = document.getElementById('completeSeal');
+  seal.className = 'complete-seal jp' + (l.type === 'boss' ? ' boss' : '');
+  seal.textContent = isSrs ? '脳' : (l.type === 'boss' ? '勝' : '印');
+  document.getElementById('completeSub').textContent = isSrs ? '記憶が強化されました · MEMÓRIA FORTALECIDA' : (l.type === 'boss' ? '勝利 · VITÓRIA' : 'よくできました · YOKU DEKIMASHITA');
+
+  // Bônus detalhados
+  let bonusHtml = `<div style="margin: 12px 0; padding: 10px 14px; background: var(--washi-dark); border-radius: 10px; font-size: 13px; line-height: 1.8;">`;
+  if (isSrs) {
+    // Stats SRS
+    const dueRemaining = srsDueItems().length;
+    bonusHtml += `<div><span class="jp" style="color: var(--matcha-deep); font-weight: 700;">✓</span> ${state.session.correct} acertos · ${state.session.total - state.session.correct} erros</div>`;
+    bonusHtml += `<div><span class="jp" style="color: var(--gold); font-weight: 700;">玉</span> +${state.session.tamasGained} tamas</div>`;
+    bonusHtml += `<div style="color: var(--matcha-deep); font-weight: 600;">🧠 Próxima leva: ${dueRemaining > 0 ? dueRemaining + ' ainda pendentes' : 'volta mais tarde'}</div>`;
+  } else {
+    bonusHtml += `<div><span class="jp" style="color: var(--gold); font-weight: 700;">玉</span> +${state.session.tamasGained} tamas</div>`;
+    if (bonusHints > 0) bonusHtml += `<div>💡 +${bonusHints} dica${bonusHints>1?'s':''} recuperada${bonusHints>1?'s':''}</div>`;
+    if (perfectAwarded) bonusHtml += `<div style="color: var(--torii); font-weight: 700;">⚡ PERFEITO! (sem dicas + 100%)</div>`;
+  }
+  if (state.xpBoost > 0) bonusHtml += `<div style="color: var(--torii);">⚡ XP boost ativo: ${state.xpBoost} questões</div>`;
+  bonusHtml += `</div>`;
+
+  const next = isSrs ? null : LESSONS[LESSONS.findIndex(x => x.id === l.id) + 1];
+  const nx = document.getElementById('completeNext');
+  let nextHtml = bonusHtml;
+  if (isSrs) {
+    nextHtml += `<b>🧠 Ebbinghaus agradece.</b> Seu cérebro tá consolidando AGORA durante as próximas horas. O verdadeiro aprendizado acontece no intervalo entre revisões.`;
+  } else if (next) {
+    nextHtml += `<b>Próximo:</b> ${next.title}<br><span style="font-size: 12px;">${next.subtitle}</span>`;
+  } else {
+    nextHtml += `<b>Você concluiu TUDO!</b> Sério, parabéns. Agora é replay, revisão e... usar no Japão. 🇯🇵`;
+  }
+  nx.innerHTML = nextHtml;
+  showScreen('completeScreen');
+}
+
+function exitLesson() {
+  if (confirm('Sair? Progresso desta sessão será perdido.')) exitLessonNoConfirm();
+}
+function exitLessonNoConfirm() { goToMap(); }
+
+// ============ PWA / SHARE / INSTALL ============
+
+// Detect platform
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isAndroid = /Android/.test(navigator.userAgent);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+// Store beforeinstallprompt event
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+// Generate app icon dynamically (kanji 旅 em círculo vermelho)
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // Background circle (torii red)
+  ctx.fillStyle = '#c0392b';
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fill();
+  // Kanji 旅
+  ctx.fillStyle = '#f4e9d0';
+  ctx.font = `bold ${Math.round(size * 0.62)}px "Hiragino Mincho ProN", "Yu Mincho", serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('旅', size/2, size/2 + size * 0.02);
+  return canvas.toDataURL('image/png');
+}
+
+// Setup PWA manifest + apple-touch-icon dinamicamente
+function setupPWA() {
+  try {
+    const icon192 = generateIcon(192);
+    const icon512 = generateIcon(512);
+
+    // Apple touch icon (iOS)
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = icon192;
+    document.head.appendChild(appleIcon);
+
+    // Manifest via blob
+    const manifest = {
+      name: 'Tabi - Aprenda Japonês',
+      short_name: 'Tabi',
+      description: 'Aprenda japonês offline, feito pro voo pro Japão',
+      start_url: '.',
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#f4e9d0',
+      theme_color: '#c0392b',
+      icons: [
+        { src: icon192, sizes: '192x192', type: 'image/png' },
+        { src: icon512, sizes: '512x512', type: 'image/png' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(blob);
+    document.head.appendChild(manifestLink);
+  } catch (e) {
+    console.warn('PWA setup failed:', e);
+  }
+}
+
+// ===== OMIKUJI (御神籤 / sorte japonesa) =====
+// Distribuição balanceada pra criar excitação sem arruinar economia
+const OMIKUJI_POOL = [
+  { roll: 'daikichi', jp: '大吉', label: 'GRANDE SORTE!', tamas: 250, boost: 15, weight: 7, color: '#ffd700',
+    detail: 'Sorte máxima! +250 玉 e próximas 15 questões dão 2× XP ⚡' },
+  { roll: 'kichi', jp: '吉', label: 'Sorte', tamas: 120, boost: 0, weight: 20, color: '#f5c6cb',
+    detail: '+120 玉. Nada mal!' },
+  { roll: 'chuukichi', jp: '中吉', label: 'Sorte média', tamas: 70, boost: 0, weight: 30, color: '#a8dadc',
+    detail: '+70 玉. Vai crescendo.' },
+  { roll: 'shoukichi', jp: '小吉', label: 'Sorte pequena', tamas: 40, boost: 0, weight: 28, color: '#b8d8b8',
+    detail: '+40 玉. Melhor que nada.' },
+  { roll: 'suekichi', jp: '末吉', label: 'Sorte final', tamas: 20, boost: 0, weight: 10, color: '#e0bbb0',
+    detail: '+20 玉. Hmm.' },
+  { roll: 'kyou', jp: '凶', label: 'Azar', tamas: 0, boost: 0, weight: 5, color: '#6c7a89',
+    detail: 'Os deuses do omikuji estão de mau humor. Tenta de novo? 🥲' }
+];
+// EV = 7*250 + 20*120 + 30*70 + 28*40 + 10*20 + 5*0 = 1750+2400+2100+1120+200 = 7570 / 100 = 75.7 tamas
+// Custo: 80. ROI: -5% (equilibrado, mas daikichi cria emoção)
+
+function drawOmikuji() {
+  const totalWeight = OMIKUJI_POOL.reduce((s, o) => s + o.weight, 0);
+  let r = Math.random() * totalWeight;
+  for (const o of OMIKUJI_POOL) {
+    r -= o.weight;
+    if (r <= 0) return o;
+  }
+  return OMIKUJI_POOL[OMIKUJI_POOL.length - 1];
+}
+
+function tryOmikuji() {
+  if (state.tamas < 80) {
+    toast('Precisa de 80 玉 (tem ' + state.tamas + ')', 'error');
+    return;
+  }
+  state.tamas -= 80;
+  saveState();
+
+  // Animação de shuffle
+  const modal = document.getElementById('omikujiModal');
+  const content = document.getElementById('omikujiContent');
+  const closeBtn = document.getElementById('omikujiClose');
+  modal.classList.add('show');
+  closeBtn.style.display = 'none';
+  content.innerHTML = `
+    <div class="omikuji-drawing">🎴</div>
+    <div style="font-size: 14px; letter-spacing: 3px; color: var(--washi); opacity: 0.8;">sorteando...</div>
+    <div style="font-size: 11px; color: var(--washi); opacity: 0.6; margin-top: 8px;">-80 <span class="jp">玉</span></div>
+  `;
+
+  setTimeout(() => {
+    const result = drawOmikuji();
+    state.tamas += result.tamas;
+    if (result.boost > 0) state.xpBoost += result.boost;
+    saveState();
+
+    content.innerHTML = `
+      <div class="omikuji-result jp">${result.jp}</div>
+      <div class="omikuji-label">${result.label}</div>
+      <div class="omikuji-reward">${result.tamas > 0 ? '+' + result.tamas + ' 玉' : '— —'}</div>
+      ${result.boost > 0 ? `<div class="omikuji-reward" style="font-size: 14px; margin-top: 4px;">⚡ 2× XP · ${result.boost} questões</div>` : ''}
+      <div class="omikuji-detail">${result.detail}</div>
+    `;
+    closeBtn.style.display = 'block';
+
+    // Atualizar HUDs visíveis
+    if (state.screen === 'intro') renderIntroHud();
+    if (state.screen === 'map') renderMap();
+
+    if (result.roll === 'daikichi') toast('🎰 DAIKICHI!!! 🎰', 'success');
+  }, 1500);
+}
+
+function closeOmikuji() {
+  document.getElementById('omikujiModal').classList.remove('show');
+}
+
+// Fechar omikuji clicando fora
+document.getElementById('omikujiModal').addEventListener('click', (e) => {
+  if (e.target.id === 'omikujiModal') closeOmikuji();
+});
+
+// Share app (robusto - funciona em qualquer contexto)
+const SHARE_TEXT = '旅 Tabi - Aprenda japonês pro voo pro Japão. Funciona offline no celular, tem mnemônicos em PT-BR e até boss fights. Testa:';
+
+function getShareUrl() {
+  const url = window.location.href;
+  // URL não compartilháveis: blob:, file:, about:, data:, claude.ai interno
+  const isBad = url.startsWith('blob:') || url.startsWith('file:') ||
+                url.startsWith('about:') || url.startsWith('data:');
+  return { url, isBad };
+}
+
+async function shareApp() {
+  const { url, isBad } = getShareUrl();
+
+  if (isBad) {
+    // URL interna/local - mostra modal de ajuda pra hospedar
+    openShareModal({ mode: 'hostFirst' });
+    return;
+  }
+
+  // Tentar Web Share nativo (celular)
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Tabi · Aprenda Japonês',
+        text: SHARE_TEXT,
+        url: url
+      });
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return; // usuário cancelou, ok
+      // senão cai pro modal
+    }
+  }
+
+  // Fallback: abre modal com opções (WhatsApp, copiar, etc.)
+  openShareModal({ mode: 'ready', url: url });
+}
+
+function openShareModal({ mode, url }) {
+  const modal = document.getElementById('shareModal');
+  const title = document.getElementById('shareTitle');
+  const desc = document.getElementById('shareDesc');
+  const actions = document.getElementById('shareActions');
+  const textEl = document.getElementById('shareText');
+
+  actions.innerHTML = '';
+  textEl.style.display = 'none';
+
+  if (mode === 'hostFirst') {
+    title.innerHTML = '↗ Como compartilhar';
+    desc.innerHTML = 'Você está testando o app dentro do Claude — aqui a URL não é pública. Pra mandar pros amigos, tem 2 jeitos rápidos:';
+    actions.innerHTML = `
+      <div style="background: var(--washi); border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5;">
+        <b>Opção 1 — Mandar o arquivo direto no WhatsApp:</b><br>
+        Baixa o <code>tabi-v5.1.html</code>, abre o WhatsApp → 📎 → <b>Documento</b> → seleciona. Seus amigos baixam e abrem no navegador.
+      </div>
+      <div style="background: var(--washi); border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5;">
+        <b>Opção 2 — Hospedar e mandar só o link (recomendado):</b><br>
+        1. Baixa o arquivo<br>
+        2. Renomeia pra <code>index.html</code><br>
+        3. Vai em <b>netlify.com/drop</b> (não precisa cadastro)<br>
+        4. Arrasta o arquivo lá<br>
+        5. Copia o link que aparece e manda no zap
+      </div>
+      <button class="btn-mini" style="margin-top: 4px;" onclick="copyShareText()">📋 Copiar mensagem pronta pro grupo</button>
+    `;
+    textEl.value = SHARE_TEXT + '\n[cole aqui o link do Netlify depois de hospedar]';
+    textEl.style.display = 'block';
+  } else {
+    // mode === 'ready' - URL real, oferece ações diretas
+    const fullMsg = SHARE_TEXT + '\n' + url;
+    title.innerHTML = '↗ Compartilhar';
+    desc.textContent = 'Escolha como quer mandar:';
+    const waHref = 'https://wa.me/?text=' + encodeURIComponent(fullMsg);
+    actions.innerHTML = `
+      <a href="${waHref}" target="_blank" rel="noopener" class="btn" style="background: #25D366; text-decoration: none;">📱 Abrir WhatsApp</a>
+      <button class="btn btn-ghost" onclick="copyShareText()">📋 Copiar link + mensagem</button>
+    `;
+    textEl.value = fullMsg;
+    textEl.style.display = 'block';
+  }
+
+  modal.classList.add('show');
+}
+
+function closeShareModal() {
+  document.getElementById('shareModal').classList.remove('show');
+}
+
+async function copyShareText() {
+  const textEl = document.getElementById('shareText');
+  const txt = textEl.value;
+
+  // Tenta clipboard API moderna
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast('Copiado!', 'success');
+      return;
+    } catch (e) {}
+  }
+
+  // Fallback: selecionar o textarea pro usuário copiar manualmente
+  try {
+    textEl.select();
+    textEl.setSelectionRange(0, 99999);
+    const ok = document.execCommand('copy');
+    if (ok) { toast('Copiado!', 'success'); return; }
+  } catch (e) {}
+
+  // Ultimo recurso: só deixa selecionado
+  textEl.select();
+  toast('Selecione e copie manualmente', '');
+}
+
+// Fechar share modal clicando fora
+document.getElementById('shareModal').addEventListener('click', (e) => {
+  if (e.target.id === 'shareModal') closeShareModal();
+});
+
+// Show install modal
+function showInstallModal() {
+  const modal = document.getElementById('installModal');
+  const stepsEl = document.getElementById('modalSteps');
+  const titleEl = document.getElementById('modalTitle');
+  const descEl = document.getElementById('modalDesc');
+
+  if (isStandalone) {
+    titleEl.textContent = '✓ Já instalado!';
+    descEl.textContent = 'Você já está usando o Tabi em modo app. Aproveita!';
+    stepsEl.innerHTML = '';
+  } else if (isIOS) {
+    titleEl.textContent = '📱 Instalar no iPhone';
+    descEl.textContent = 'O Safari não instala automaticamente — mas você faz isso em 3 toques:';
+    stepsEl.innerHTML = `
+      <div data-num="1.">Toca no botão <b>Compartilhar</b> (quadrado com seta pra cima ↑) lá embaixo do Safari.</div>
+      <div data-num="2.">Rola e toca em <b>"Adicionar à Tela de Início"</b>.</div>
+      <div data-num="3.">Toca em <b>Adicionar</b>. Pronto, o ícone do Tabi aparece na tela inicial.</div>
+    `;
+  } else if (isAndroid && deferredInstallPrompt) {
+    // Tem prompt disponível, dispara direto
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+    return;
+  } else if (isAndroid) {
+    titleEl.textContent = '📱 Instalar no Android';
+    descEl.textContent = 'No Chrome, você tem duas formas:';
+    stepsEl.innerHTML = `
+      <div data-num="A)">Procura o botão <b>"Instalar app"</b> que aparece automático aqui na tela. Se apareceu, toca.</div>
+      <div data-num="B)">Ou toca no menu <b>⋮</b> (canto superior direito) → <b>"Instalar app"</b> ou <b>"Adicionar à tela inicial"</b>.</div>
+      <div data-num="✓">Confirma. Vira ícone no seu celular.</div>
+    `;
+  } else {
+    titleEl.textContent = '📱 Instalar como app';
+    descEl.textContent = 'Abre no seu celular e procura a opção "Adicionar à tela inicial" no menu do navegador.';
+    stepsEl.innerHTML = `
+      <div data-num="iOS:">Safari → botão Compartilhar → "Adicionar à Tela de Início"</div>
+      <div data-num="Android:">Chrome → menu ⋮ → "Instalar app"</div>
+    `;
+  }
+
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('installModal').classList.remove('show');
+}
+
+// Close modal clicking outside
+document.getElementById('installModal').addEventListener('click', (e) => {
+  if (e.target.id === 'installModal') closeModal();
+});
+
+// Fire PWA setup
+setupPWA();
+
+// Service Worker: cache completo pro app funcionar offline sem precisar "instalar"
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW falhou:', e));
+  });
+}
+
+init();
+document.addEventListener('touchmove', e => { if (e.scale !== 1) e.preventDefault(); }, { passive: false });
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+</script>
+
+</body>
+</html>
