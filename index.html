@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -53,440 +52,1000 @@
     display: flex; flex-direction: column;
   }
 
-.btn {
-background: var(–ink); color: var(–washi);
-border: none; padding: 16px 28px; border-radius: 12px;
-font-size: 16px; font-weight: 600; letter-spacing: 0.5px;
-cursor: pointer; transition: transform 0.1s, box-shadow 0.2s;
-box-shadow: var(–shadow);
-display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-}
-.btn:active { transform: scale(0.96); }
-.btn-primary {
-background: var(–torii); color: var(–paper);
-box-shadow: 0 4px 0 var(–torii-deep), var(–shadow);
-}
-.btn-primary:active { box-shadow: 0 1px 0 var(–torii-deep); transform: translateY(3px); }
-.btn-ghost { background: transparent; color: var(–ink-soft); box-shadow: none; border: 1px solid var(–ink-dim); }
-.btn-boss { background: var(–indigo); color: var(–paper); box-shadow: 0 4px 0 #1c2438, var(–shadow); }
-.btn-boss:active { box-shadow: 0 1px 0 #1c2438; transform: translateY(3px); }
+  .btn {
+    background: var(--ink); color: var(--washi);
+    border: none; padding: 16px 28px; border-radius: 12px;
+    font-size: 16px; font-weight: 600; letter-spacing: 0.5px;
+    cursor: pointer; transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: var(--torii); color: var(--paper);
+    box-shadow: 0 4px 0 var(--torii-deep), var(--shadow);
+  }
+  .btn-primary:active { box-shadow: 0 1px 0 var(--torii-deep); transform: translateY(3px); }
+  .btn-ghost { background: transparent; color: var(--ink-soft); box-shadow: none; border: 1px solid var(--ink-dim); }
+  .btn-boss { background: var(--indigo); color: var(--paper); box-shadow: 0 4px 0 #1c2438, var(--shadow); }
+  .btn-boss:active { box-shadow: 0 1px 0 #1c2438; transform: translateY(3px); }
 
-/* Mascot */
-.mascot { position: relative; display: inline-block; }
-.mascot svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(26,22,18,0.15)); }
-.mascot-speech {
-background: var(–paper); border: 2px solid var(–ink);
-border-radius: 16px; padding: 14px 18px; position: relative;
-font-size: 15px; line-height: 1.45; color: var(–ink);
-box-shadow: 4px 4px 0 var(–ink); max-width: 280px;
-}
-.mascot-speech::after {
-content: “”; position: absolute; left: -10px; top: 24px;
-width: 18px; height: 18px; background: var(–paper);
-border-left: 2px solid var(–ink); border-bottom: 2px solid var(–ink);
-transform: rotate(45deg);
-}
+  /* Mascot */
+  .mascot { position: relative; display: inline-block; }
+  .mascot svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(26,22,18,0.15)); }
+  .mascot-speech {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 16px; padding: 14px 18px; position: relative;
+    font-size: 15px; line-height: 1.45; color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink); max-width: 280px;
+  }
+  .mascot-speech::after {
+    content: ""; position: absolute; left: -10px; top: 24px;
+    width: 18px; height: 18px; background: var(--paper);
+    border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg);
+  }
 
-/* Screens */
-.screen { flex: 1; display: none; flex-direction: column; overflow-y: auto; padding: 20px; animation: fadeUp 0.4s ease; }
-.screen.active { display: flex; }
+  /* Screens */
+  .screen { flex: 1; display: none; flex-direction: column; overflow-y: auto; padding: 20px; animation: fadeUp 0.4s ease; }
+  .screen.active { display: flex; }
 
-#introScreen { justify-content: center; align-items: center; text-align: center; }
-.intro-logo { font-size: 100px; color: var(–torii); line-height: 1; margin-bottom: 8px; text-shadow: 3px 3px 0 var(–ink); }
-.intro-title { font-size: 32px; color: var(–ink); letter-spacing: 3px; margin-bottom: 6px; }
-.intro-sub { font-size: 14px; color: var(–ink-dim); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 36px; }
-.intro-mascot-area { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 40px; }
-.intro-mascot-area .mascot { width: 110px; height: 110px; }
+  #introScreen { justify-content: center; align-items: center; text-align: center; }
+  .intro-logo { font-size: 100px; color: var(--torii); line-height: 1; margin-bottom: 8px; text-shadow: 3px 3px 0 var(--ink); }
+  .intro-title { font-size: 32px; color: var(--ink); letter-spacing: 3px; margin-bottom: 6px; }
+  .intro-sub { font-size: 14px; color: var(--ink-dim); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 36px; }
+  .intro-mascot-area { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 40px; }
+  .intro-mascot-area .mascot { width: 110px; height: 110px; }
 
-/* Map */
-.map-header {
-display: flex; align-items: center; justify-content: space-between;
-padding-bottom: 20px; border-bottom: 1px dashed var(–ink-dim);
-margin-bottom: 16px;
-}
-.map-header h1 { font-size: 22px; letter-spacing: 1px; }
-.map-header .stats { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(–ink-soft); }
-.map-header .stat-box {
-display: flex; align-items: center; gap: 4px; padding: 6px 10px;
-background: var(–paper); border-radius: 8px; border: 1px solid var(–washi-dark);
-}
+  /* Map */
+  .map-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 20px; border-bottom: 1px dashed var(--ink-dim);
+    margin-bottom: 16px;
+  }
+  .map-header h1 { font-size: 22px; letter-spacing: 1px; }
+  .map-header .stats { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-soft); }
+  .map-header .stat-box {
+    display: flex; align-items: center; gap: 4px; padding: 6px 10px;
+    background: var(--paper); border-radius: 8px; border: 1px solid var(--washi-dark);
+  }
 
-.chapter-header {
-font-size: 13px; color: var(–ink-dim); letter-spacing: 3px;
-text-transform: uppercase; margin: 20px 0 10px; padding-left: 4px;
-display: flex; align-items: center; gap: 8px;
-}
-.chapter-header::before, .chapter-header::after {
-content: “”; flex: 1; height: 1px; background: var(–ink-dim); opacity: 0.3;
-}
+  .chapter-header {
+    font-size: 13px; color: var(--ink-dim); letter-spacing: 3px;
+    text-transform: uppercase; margin: 20px 0 10px; padding-left: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chapter-header::before, .chapter-header::after {
+    content: ""; flex: 1; height: 1px; background: var(--ink-dim); opacity: 0.3;
+  }
 
-.lesson-node {
-background: var(–paper); border: 2px solid var(–ink);
-border-radius: 18px; padding: 16px; margin-bottom: 10px;
-display: flex; align-items: center; gap: 14px;
-cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
-box-shadow: 4px 4px 0 var(–ink); position: relative;
-}
-.lesson-node:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(–ink); }
-.lesson-node.locked {
-opacity: 0.45; cursor: not-allowed;
-background: var(–washi-dark);
-box-shadow: 2px 2px 0 var(–ink-dim); border-color: var(–ink-dim);
-}
-.lesson-node.locked:active { transform: none; box-shadow: 2px 2px 0 var(–ink-dim); }
-.lesson-node.completed { background: linear-gradient(135deg, #fff7e0 0%, var(–paper) 100%); }
-.lesson-node.boss {
-background: linear-gradient(135deg, var(–indigo) 0%, #263450 100%);
-color: var(–paper);
-border-color: var(–ink);
-box-shadow: 4px 4px 0 var(–ink);
-}
-.lesson-node.boss.locked { background: var(–washi-dark); color: var(–ink-dim); }
-.lesson-node.boss .lesson-node-kanji { color: var(–gold); }
-.lesson-node.boss .lesson-node-info p { color: rgba(255,255,255,0.7); }
-.lesson-node.boss.locked .lesson-node-kanji { color: var(–ink-dim); }
-.lesson-node.boss.locked .lesson-node-info p { color: var(–ink-dim); }
-.lesson-node-kanji { font-size: 38px; color: var(–torii); line-height: 1; min-width: 52px; text-align: center; }
-.lesson-node.locked .lesson-node-kanji { color: var(–ink-dim); }
-.lesson-node-info { flex: 1; min-width: 0; }
-.lesson-node-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
-.lesson-node-info p { font-size: 12px; color: var(–ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lesson-node-stars { display: flex; gap: 2px; margin-top: 4px; font-size: 12px; color: var(–gold); }
-.lesson-node-status { font-size: 22px; flex-shrink: 0; }
+  .lesson-node {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 18px; padding: 16px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 4px 4px 0 var(--ink); position: relative;
+  }
+  .lesson-node:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .lesson-node.locked {
+    opacity: 0.45; cursor: not-allowed;
+    background: var(--washi-dark);
+    box-shadow: 2px 2px 0 var(--ink-dim); border-color: var(--ink-dim);
+  }
+  .lesson-node.locked:active { transform: none; box-shadow: 2px 2px 0 var(--ink-dim); }
+  .lesson-node.completed { background: linear-gradient(135deg, #fff7e0 0%, var(--paper) 100%); }
+  .lesson-node.boss {
+    background: linear-gradient(135deg, var(--indigo) 0%, #263450 100%);
+    color: var(--paper);
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .lesson-node.boss.locked { background: var(--washi-dark); color: var(--ink-dim); }
+  .lesson-node.boss .lesson-node-kanji { color: var(--gold); }
+  .lesson-node.boss .lesson-node-info p { color: rgba(255,255,255,0.7); }
+  .lesson-node.boss.locked .lesson-node-kanji { color: var(--ink-dim); }
+  .lesson-node.boss.locked .lesson-node-info p { color: var(--ink-dim); }
+  .lesson-node-kanji { font-size: 38px; color: var(--torii); line-height: 1; min-width: 52px; text-align: center; }
+  .lesson-node.locked .lesson-node-kanji { color: var(--ink-dim); }
+  .lesson-node-info { flex: 1; min-width: 0; }
+  .lesson-node-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+  .lesson-node-info p { font-size: 12px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lesson-node-stars { display: flex; gap: 2px; margin-top: 4px; font-size: 12px; color: var(--gold); }
+  .lesson-node-status { font-size: 22px; flex-shrink: 0; }
 
-/* Lesson */
-#lessonScreen { padding: 0; }
-.lesson-top {
-padding: 12px 16px; display: flex; align-items: center; gap: 12px;
-border-bottom: 1px solid var(–washi-dark);
-}
-.lesson-close {
-background: transparent; border: none; font-size: 22px; color: var(–ink-soft);
-cursor: pointer; padding: 4px 8px;
-}
-.lesson-progress {
-flex: 1; height: 10px; background: var(–washi-dark);
-border-radius: 99px; overflow: hidden; border: 1px solid var(–ink);
-}
-.lesson-progress-fill {
-height: 100%; background: linear-gradient(90deg, var(–matcha) 0%, var(–matcha-deep) 100%);
-width: 0%; transition: width 0.5s cubic-bezier(0.33, 1, 0.68, 1);
-}
-.lesson-progress-fill.boss { background: linear-gradient(90deg, var(–indigo) 0%, #1c2438 100%); }
-.lesson-combo { font-size: 13px; font-weight: 700; color: var(–torii); min-width: 50px; text-align: right; }
-.lesson-combo.hide { opacity: 0; }
-.lesson-hearts { display: flex; gap: 2px; font-size: 14px; }
+  /* Lesson */
+  #lessonScreen { padding: 0; }
+  .lesson-top {
+    padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--washi-dark);
+  }
+  .lesson-close {
+    background: transparent; border: none; font-size: 22px; color: var(--ink-soft);
+    cursor: pointer; padding: 4px 8px;
+  }
+  .lesson-progress {
+    flex: 1; height: 10px; background: var(--washi-dark);
+    border-radius: 99px; overflow: hidden; border: 1px solid var(--ink);
+  }
+  .lesson-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--matcha) 0%, var(--matcha-deep) 100%);
+    width: 0%; transition: width 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .lesson-progress-fill.boss { background: linear-gradient(90deg, var(--indigo) 0%, #1c2438 100%); }
+  .lesson-combo { font-size: 13px; font-weight: 700; color: var(--torii); min-width: 50px; text-align: right; }
+  .lesson-combo.hide { opacity: 0; }
+  .lesson-hearts { display: flex; gap: 2px; font-size: 14px; }
 
-.lesson-body { flex: 1; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+  .lesson-body { flex: 1; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
 
-.teach-card {
-background: var(–paper); border: 2px solid var(–ink);
-border-radius: 20px; padding: 20px 18px; text-align: center;
-box-shadow: 6px 6px 0 var(–ink); margin: auto 0;
-animation: cardPop 0.4s ease;
-}
-.teach-hero { font-size: 110px; line-height: 1.1; color: var(–ink); margin-bottom: 8px; }
-.teach-hero.phrase { font-size: 36px; color: var(–torii); margin-bottom: 12px; }
-.teach-hero.small { font-size: 60px; }
-.teach-romaji { font-size: 26px; color: var(–torii); letter-spacing: 2px; font-style: italic; margin-bottom: 8px; }
-.teach-pt { font-size: 17px; color: var(–ink-soft); font-weight: 500; margin-bottom: 16px; }
-.teach-mnemonic {
-background: var(–washi); border: 2px dashed var(–gold);
-border-radius: 12px; padding: 12px 14px; text-align: left; margin-top: 14px;
-}
-.teach-mnemonic-label { font-size: 11px; color: var(–gold); letter-spacing: 2px; font-weight: 700; margin-bottom: 4px; }
-.teach-mnemonic-text { font-size: 13px; line-height: 1.5; color: var(–ink); }
-.teach-audio {
-background: var(–matcha); color: white; border: none;
-padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
-cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-margin-top: 10px; box-shadow: var(–shadow);
-}
-.teach-audio:active { transform: scale(0.95); }
+  .teach-card {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 20px; padding: 20px 18px; text-align: center;
+    box-shadow: 6px 6px 0 var(--ink); margin: auto 0;
+    animation: cardPop 0.4s ease;
+  }
+  .teach-hero { font-size: 110px; line-height: 1.1; color: var(--ink); margin-bottom: 8px; }
+  .teach-hero.phrase { font-size: 36px; color: var(--torii); margin-bottom: 12px; }
+  .teach-hero.small { font-size: 60px; }
+  .teach-romaji { font-size: 26px; color: var(--torii); letter-spacing: 2px; font-style: italic; margin-bottom: 8px; }
+  .teach-pt { font-size: 17px; color: var(--ink-soft); font-weight: 500; margin-bottom: 16px; }
+  .teach-mnemonic {
+    background: var(--washi); border: 2px dashed var(--gold);
+    border-radius: 12px; padding: 12px 14px; text-align: left; margin-top: 14px;
+  }
+  .teach-mnemonic-label { font-size: 11px; color: var(--gold); letter-spacing: 2px; font-weight: 700; margin-bottom: 4px; }
+  .teach-mnemonic-text { font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .teach-audio {
+    background: var(--matcha); color: white; border: none;
+    padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; box-shadow: var(--shadow);
+  }
+  .teach-audio:active { transform: scale(0.95); }
 
-.quiz-prompt { text-align: center; margin: auto 0 20px; }
-.quiz-prompt-label {
-font-size: 12px; letter-spacing: 3px; color: var(–ink-dim);
-text-transform: uppercase; margin-bottom: 10px;
-}
-.quiz-prompt-hero { font-size: 100px; color: var(–ink); line-height: 1.1; }
-.quiz-prompt-hero.small { font-size: 30px; color: var(–torii); padding: 0 8px; line-height: 1.4; }
-.quiz-prompt-hero.romaji { font-size: 42px; color: var(–torii); font-style: italic; letter-spacing: 2px; }
-.quiz-prompt-hero.correct { color: var(–matcha-deep); transition: color 0.3s; }
-.quiz-prompt-hero.wrong { color: var(–torii); animation: shake 0.4s; }
+  .quiz-prompt { text-align: center; margin: auto 0 20px; }
+  .quiz-prompt-label {
+    font-size: 12px; letter-spacing: 3px; color: var(--ink-dim);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .quiz-prompt-hero { font-size: 100px; color: var(--ink); line-height: 1.1; }
+  .quiz-prompt-hero.small { font-size: 30px; color: var(--torii); padding: 0 8px; line-height: 1.4; }
+  .quiz-prompt-hero.romaji { font-size: 42px; color: var(--torii); font-style: italic; letter-spacing: 2px; }
+  .quiz-prompt-hero.correct { color: var(--matcha-deep); transition: color 0.3s; }
+  .quiz-prompt-hero.wrong { color: var(--torii); animation: shake 0.4s; }
 
-.quiz-options { display: grid; gap: 10px; padding-bottom: 14px; }
-.quiz-options.grid2 { grid-template-columns: 1fr 1fr; }
-.quiz-options.grid1 { grid-template-columns: 1fr; }
-.quiz-opt {
-background: var(–paper); border: 2px solid var(–ink);
-color: var(–ink); padding: 16px 12px; border-radius: 14px;
-font-size: 18px; font-weight: 600; cursor: pointer;
-transition: transform 0.1s, background 0.2s;
-box-shadow: 3px 3px 0 var(–ink); min-height: 60px;
-word-break: break-word; line-height: 1.3;
-}
-.quiz-opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(–ink); }
-.quiz-opt.correct { background: var(–matcha); color: white; border-color: var(–matcha-deep); box-shadow: 3px 3px 0 var(–matcha-deep); }
-.quiz-opt.wrong { background: var(–torii); color: white; border-color: var(–torii-deep); box-shadow: 3px 3px 0 var(–torii-deep); }
-.quiz-opt.disabled { pointer-events: none; }
-.quiz-opt.dim { opacity: 0.5; }
+  .quiz-options { display: grid; gap: 10px; padding-bottom: 14px; }
+  .quiz-options.grid2 { grid-template-columns: 1fr 1fr; }
+  .quiz-options.grid1 { grid-template-columns: 1fr; }
+  .quiz-opt {
+    background: var(--paper); border: 2px solid var(--ink);
+    color: var(--ink); padding: 16px 12px; border-radius: 14px;
+    font-size: 18px; font-weight: 600; cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+    box-shadow: 3px 3px 0 var(--ink); min-height: 60px;
+    word-break: break-word; line-height: 1.3;
+  }
+  .quiz-opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .quiz-opt.correct { background: var(--matcha); color: white; border-color: var(--matcha-deep); box-shadow: 3px 3px 0 var(--matcha-deep); }
+  .quiz-opt.wrong { background: var(--torii); color: white; border-color: var(--torii-deep); box-shadow: 3px 3px 0 var(--torii-deep); }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-opt.dim { opacity: 0.5; }
 
-.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0; }
-.match-cell {
-background: var(–paper); border: 2px solid var(–ink);
-border-radius: 12px; padding: 14px 10px; text-align: center;
-font-size: 18px; min-height: 56px;
-display: flex; align-items: center; justify-content: center;
-cursor: pointer; transition: all 0.15s;
-box-shadow: 2px 2px 0 var(–ink);
-}
-.match-cell.jp { font-family: “Hiragino Mincho ProN”, “Yu Mincho”, serif; font-size: 28px; color: var(–torii); }
-.match-cell.selected { background: var(–gold); color: white; }
-.match-cell.matched { background: var(–matcha); color: white; opacity: 0.7; pointer-events: none; }
-.match-cell.wrong-match { background: var(–torii); color: white; }
-.match-cell:active:not(.matched) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(–ink); }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: auto 0; }
+  .match-cell {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 12px; padding: 14px 10px; text-align: center;
+    font-size: 18px; min-height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.15s;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .match-cell.jp { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 28px; color: var(--torii); }
+  .match-cell.selected { background: var(--gold); color: white; }
+  .match-cell.matched { background: var(--matcha); color: white; opacity: 0.7; pointer-events: none; }
+  .match-cell.wrong-match { background: var(--torii); color: white; }
+  .match-cell:active:not(.matched) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
 
-.lesson-mascot-hint {
-padding: 10px 14px; background: var(–washi-dark);
-border-top: 2px dashed var(–ink-dim);
-display: flex; align-items: center; gap: 10px;
-font-size: 13px; color: var(–ink-soft); line-height: 1.4;
-min-height: 56px; animation: fadeUp 0.3s ease;
-}
-.lesson-mascot-hint .mascot { width: 38px; height: 38px; flex-shrink: 0; }
+  .lesson-mascot-hint {
+    padding: 10px 14px; background: var(--washi-dark);
+    border-top: 2px dashed var(--ink-dim);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--ink-soft); line-height: 1.4;
+    min-height: 56px; animation: fadeUp 0.3s ease;
+  }
+  .lesson-mascot-hint .mascot { width: 38px; height: 38px; flex-shrink: 0; }
 
-#completeScreen { justify-content: center; align-items: center; text-align: center; }
-.complete-seal {
-width: 140px; height: 140px; background: var(–torii);
-border-radius: 50%; display: flex; align-items: center; justify-content: center;
-font-size: 70px; color: var(–paper); margin-bottom: 18px;
-box-shadow: var(–shadow-lg);
-animation: sealStamp 0.8s cubic-bezier(0.33, 1.2, 0.68, 1);
-position: relative;
-}
-.complete-seal.boss { background: var(–indigo); }
-.complete-seal::before {
-content: “”; position: absolute; inset: 10px;
-border: 2px dashed rgba(255,255,255,0.5); border-radius: 50%;
-}
-.complete-title { font-size: 26px; letter-spacing: 1px; margin-bottom: 6px; }
-.complete-sub { font-size: 13px; color: var(–ink-dim); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
-.complete-stats { display: flex; gap: 10px; margin-bottom: 24px; width: 100%; max-width: 360px; }
-.complete-stat { flex: 1; background: var(–paper); border: 2px solid var(–ink); border-radius: 12px; padding: 12px 8px; box-shadow: 3px 3px 0 var(–ink); }
-.complete-stat-value { font-size: 24px; font-weight: 700; color: var(–torii); margin-bottom: 2px; }
-.complete-stat-label { font-size: 11px; color: var(–ink-soft); letter-spacing: 1px; text-transform: uppercase; }
-.complete-next {
-background: var(–washi-dark); border: 2px dashed var(–ink-dim);
-border-radius: 12px; padding: 12px 14px; font-size: 13px;
-color: var(–ink-soft); margin-bottom: 18px; max-width: 360px; line-height: 1.4;
-}
+  #completeScreen { justify-content: center; align-items: center; text-align: center; }
+  .complete-seal {
+    width: 140px; height: 140px; background: var(--torii);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 70px; color: var(--paper); margin-bottom: 18px;
+    box-shadow: var(--shadow-lg);
+    animation: sealStamp 0.8s cubic-bezier(0.33, 1.2, 0.68, 1);
+    position: relative;
+  }
+  .complete-seal.boss { background: var(--indigo); }
+  .complete-seal::before {
+    content: ""; position: absolute; inset: 10px;
+    border: 2px dashed rgba(255,255,255,0.5); border-radius: 50%;
+  }
+  .complete-title { font-size: 26px; letter-spacing: 1px; margin-bottom: 6px; }
+  .complete-sub { font-size: 13px; color: var(--ink-dim); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
+  .complete-stats { display: flex; gap: 10px; margin-bottom: 24px; width: 100%; max-width: 360px; }
+  .complete-stat { flex: 1; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 8px; box-shadow: 3px 3px 0 var(--ink); }
+  .complete-stat-value { font-size: 24px; font-weight: 700; color: var(--torii); margin-bottom: 2px; }
+  .complete-stat-label { font-size: 11px; color: var(--ink-soft); letter-spacing: 1px; text-transform: uppercase; }
+  .complete-next {
+    background: var(--washi-dark); border: 2px dashed var(--ink-dim);
+    border-radius: 12px; padding: 12px 14px; font-size: 13px;
+    color: var(--ink-soft); margin-bottom: 18px; max-width: 360px; line-height: 1.4;
+  }
 
-.toast {
-position: fixed; top: 22%; left: 50%;
-transform: translateX(-50%) translateY(-20px);
-background: var(–ink); color: var(–washi);
-padding: 10px 22px; border-radius: 99px;
-font-size: 15px; font-weight: 700;
-opacity: 0; transition: all 0.3s;
-pointer-events: none; z-index: 100;
-box-shadow: var(–shadow-lg);
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.toast.success { background: var(–matcha-deep); }
-.toast.error { background: var(–torii-deep); }
-.toast.boss { background: var(–indigo); }
+  .toast {
+    position: fixed; top: 22%; left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: var(--ink); color: var(--washi);
+    padding: 10px 22px; border-radius: 99px;
+    font-size: 15px; font-weight: 700;
+    opacity: 0; transition: all 0.3s;
+    pointer-events: none; z-index: 100;
+    box-shadow: var(--shadow-lg);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--matcha-deep); }
+  .toast.error { background: var(--torii-deep); }
+  .toast.boss { background: var(--indigo); }
 
-@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes cardPop { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-@keyframes sealStamp { 0% { transform: scale(3) rotate(-15deg); opacity: 0; } 50% { transform: scale(0.9) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-@keyframes bobble { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.mascot-bobble { animation: bobble 2s ease-in-out infinite; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cardPop { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  @keyframes sealStamp { 0% { transform: scale(3) rotate(-15deg); opacity: 0; } 50% { transform: scale(0.9) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+  @keyframes bobble { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .mascot-bobble { animation: bobble 2s ease-in-out infinite; }
 
-@media (max-height: 700px) {
-.teach-hero { font-size: 80px; }
-.quiz-prompt-hero { font-size: 74px; }
-.intro-logo { font-size: 80px; }
-.complete-seal { width: 110px; height: 110px; font-size: 55px; }
-}
+  @media (max-height: 700px) {
+    .teach-hero { font-size: 80px; }
+    .quiz-prompt-hero { font-size: 74px; }
+    .intro-logo { font-size: 80px; }
+    .complete-seal { width: 110px; height: 110px; font-size: 55px; }
+  }
 
-/* Share / Install / Author */
-.author-footer { text-align: center; font-size: 11px; color: var(–ink-dim); letter-spacing: 1.2px; padding: 10px 0 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.author-footer .torii-mini { color: var(–torii); }
-.author-footer a { color: var(–ink-soft); text-decoration: none; font-weight: 600; }
-.intro-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
-.btn-mini { background: transparent; border: 1.5px solid var(–ink-dim); color: var(–ink-soft); padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
-.btn-mini:active { transform: scale(0.95); background: var(–washi-dark); }
-.header-icon-btn { background: transparent; border: none; color: var(–torii); font-size: 20px; cursor: pointer; padding: 4px 8px; line-height: 1; }
-.header-icon-btn:active { transform: scale(0.9); }
-.modal-overlay { position: fixed; inset: 0; background: rgba(26, 22, 18, 0.65); display: none; align-items: center; justify-content: center; z-index: 200; animation: fadeIn 0.2s ease; padding: 20px; }
-.modal-overlay.show { display: flex; }
-.modal-card { background: var(–paper); border: 2px solid var(–ink); border-radius: 18px; padding: 22px 20px; max-width: 360px; width: 100%; box-shadow: 6px 6px 0 var(–ink); animation: cardPop 0.3s ease; }
-.modal-card h3 { font-size: 18px; margin-bottom: 10px; text-align: center; }
-.modal-card p { font-size: 14px; color: var(–ink-soft); line-height: 1.5; margin-bottom: 10px; }
-.modal-steps { background: var(–washi); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
-.modal-steps div { font-size: 13px; color: var(–ink); padding: 4px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
-.modal-steps div::before { content: attr(data-num); font-weight: 700; color: var(–torii); flex-shrink: 0; }
-.modal-close { background: var(–ink); color: var(–washi); border: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
-.modal-close:active { transform: scale(0.97); }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  /* Share / Install / Author */
+  .author-footer { text-align: center; font-size: 11px; color: var(--ink-dim); letter-spacing: 1.2px; padding: 10px 0 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .author-footer .torii-mini { color: var(--torii); }
+  .author-footer a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+  .intro-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-mini { background: transparent; border: 1.5px solid var(--ink-dim); color: var(--ink-soft); padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
+  .btn-mini:active { transform: scale(0.95); background: var(--washi-dark); }
+  .header-icon-btn { background: transparent; border: none; color: var(--torii); font-size: 20px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+  .header-icon-btn:active { transform: scale(0.9); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(26, 22, 18, 0.65); display: none; align-items: center; justify-content: center; z-index: 200; animation: fadeIn 0.2s ease; padding: 20px; }
+  .modal-overlay.show { display: flex; }
+  .modal-card { background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 22px 20px; max-width: 360px; width: 100%; box-shadow: 6px 6px 0 var(--ink); animation: cardPop 0.3s ease; }
+  .modal-card h3 { font-size: 18px; margin-bottom: 10px; text-align: center; }
+  .modal-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 10px; }
+  .modal-steps { background: var(--washi); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .modal-steps div { font-size: 13px; color: var(--ink); padding: 4px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+  .modal-steps div::before { content: attr(data-num); font-weight: 700; color: var(--torii); flex-shrink: 0; }
+  .modal-close { background: var(--ink); color: var(--washi); border: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+  .modal-close:active { transform: scale(0.97); }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* ===== Resources HUD ===== */
-.res-hud { display: flex; gap: 6px; align-items: center; }
-.res-chip {
-display: inline-flex; align-items: center; gap: 4px;
-padding: 5px 10px; border-radius: 99px;
-background: var(–paper); border: 1.5px solid var(–washi-dark);
-font-size: 13px; font-weight: 700; color: var(–ink);
-box-shadow: 1px 1px 0 var(–ink-dim);
-}
-.res-chip.tama { color: var(–gold); }
-.res-chip.hint { color: var(–matcha-deep); }
-.res-chip.xpboost { background: linear-gradient(90deg, #ffd700 0%, #ff6b35 100%); color: white; border-color: var(–torii-deep); }
-.res-chip-icon { font-size: 14px; }
+  /* ===== Resources HUD ===== */
+  .res-hud { display: flex; gap: 6px; align-items: center; }
+  .res-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 99px;
+    background: var(--paper); border: 1.5px solid var(--washi-dark);
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    box-shadow: 1px 1px 0 var(--ink-dim);
+  }
+  .res-chip.tama { color: var(--gold); }
+  .res-chip.hint { color: var(--matcha-deep); }
+  .res-chip.xpboost { background: linear-gradient(90deg, #ffd700 0%, #ff6b35 100%); color: white; border-color: var(--torii-deep); }
+  .res-chip-icon { font-size: 14px; }
 
-/* Intro resources bar */
-.intro-hud {
-display: flex; gap: 8px; justify-content: center;
-margin-bottom: 20px;
-}
+  /* Intro resources bar */
+  .intro-hud {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 20px;
+  }
 
-/* Hint button during quiz */
-.hint-bar { display: flex; justify-content: center; margin-bottom: 12px; }
-.hint-btn {
-background: var(–gold); color: white; border: 2px solid var(–ink);
-padding: 8px 14px; border-radius: 99px;
-font-size: 13px; font-weight: 700;
-cursor: pointer; box-shadow: 2px 2px 0 var(–ink);
-display: inline-flex; align-items: center; gap: 6px;
-}
-.hint-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(–ink); }
-.hint-btn:disabled {
-background: var(–washi-dark); color: var(–ink-dim);
-cursor: not-allowed; box-shadow: 1px 1px 0 var(–ink-dim);
-border-color: var(–ink-dim);
-}
-.hint-btn.used { display: none; }
+  /* Hint button during quiz */
+  .hint-bar { display: flex; justify-content: center; margin-bottom: 12px; }
+  .hint-btn {
+    background: var(--gold); color: white; border: 2px solid var(--ink);
+    padding: 8px 14px; border-radius: 99px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hint-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .hint-btn:disabled {
+    background: var(--washi-dark); color: var(--ink-dim);
+    cursor: not-allowed; box-shadow: 1px 1px 0 var(--ink-dim);
+    border-color: var(--ink-dim);
+  }
+  .hint-btn.used { display: none; }
 
-/* Omikuji button */
-.omikuji-btn {
-background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-color: white; border: 2px solid var(–ink);
-padding: 10px 18px; border-radius: 12px;
-font-size: 13px; font-weight: 700; letter-spacing: 1px;
-cursor: pointer; box-shadow: 3px 3px 0 var(–ink);
-display: inline-flex; align-items: center; gap: 8px;
-}
-.omikuji-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(–ink); }
-.omikuji-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.omikuji-btn .jp { font-size: 18px; }
+  /* Omikuji button */
+  .omikuji-btn {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white; border: 2px solid var(--ink);
+    padding: 10px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .omikuji-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .omikuji-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .omikuji-btn .jp { font-size: 18px; }
 
-/* Omikuji modal */
-.omikuji-box {
-background: linear-gradient(180deg, #c0392b 0%, #8b1e14 100%);
-color: var(–washi); padding: 24px 20px;
-border-radius: 16px; text-align: center;
-border: 3px solid var(–ink);
-box-shadow: 6px 6px 0 var(–ink);
-position: relative;
-}
-.omikuji-box::before {
-content: “おみくじ”; position: absolute; top: 8px; left: 50%;
-transform: translateX(-50%); font-size: 10px; letter-spacing: 4px;
-color: var(–gold); font-family: serif;
-}
-.omikuji-result {
-font-size: 80px; line-height: 1; margin: 20px 0 8px;
-color: var(–gold); text-shadow: 2px 2px 0 var(–ink);
-animation: zoomIn 0.6s ease;
-}
-.omikuji-label { font-size: 14px; letter-spacing: 3px; margin-bottom: 8px; font-weight: 700; }
-.omikuji-reward { font-size: 22px; font-weight: 700; color: var(–gold); }
-.omikuji-detail { font-size: 12px; color: var(–washi); margin-top: 8px; opacity: 0.85; line-height: 1.4; }
+  /* Omikuji modal */
+  .omikuji-box {
+    background: linear-gradient(180deg, #c0392b 0%, #8b1e14 100%);
+    color: var(--washi); padding: 24px 20px;
+    border-radius: 16px; text-align: center;
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    position: relative;
+  }
+  .omikuji-box::before {
+    content: "おみくじ"; position: absolute; top: 8px; left: 50%;
+    transform: translateX(-50%); font-size: 10px; letter-spacing: 4px;
+    color: var(--gold); font-family: serif;
+  }
+  .omikuji-result {
+    font-size: 80px; line-height: 1; margin: 20px 0 8px;
+    color: var(--gold); text-shadow: 2px 2px 0 var(--ink);
+    animation: zoomIn 0.6s ease;
+  }
+  .omikuji-label { font-size: 14px; letter-spacing: 3px; margin-bottom: 8px; font-weight: 700; }
+  .omikuji-reward { font-size: 22px; font-weight: 700; color: var(--gold); }
+  .omikuji-detail { font-size: 12px; color: var(--washi); margin-top: 8px; opacity: 0.85; line-height: 1.4; }
 
-.omikuji-drawing {
-font-size: 60px; animation: shuffle 1.5s ease infinite; margin: 20px 0;
-}
+  .omikuji-drawing {
+    font-size: 60px; animation: shuffle 1.5s ease infinite; margin: 20px 0;
+  }
 
-@keyframes zoomIn {
-0% { transform: scale(0.3); opacity: 0; }
-60% { transform: scale(1.15); }
-100% { transform: scale(1); opacity: 1; }
-}
-@keyframes shuffle {
-0%, 100% { transform: rotate(-8deg) translateY(0); }
-50% { transform: rotate(8deg) translateY(-6px); }
-}
+  @keyframes zoomIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shuffle {
+    0%, 100% { transform: rotate(-8deg) translateY(0); }
+    50% { transform: rotate(8deg) translateY(-6px); }
+  }
 
-/* Perfect badge */
-.perfect-badge {
-display: inline-block; padding: 3px 8px;
-background: var(–gold); color: white;
-border-radius: 4px; font-size: 11px; font-weight: 700;
-letter-spacing: 1px; margin-top: 4px;
-}
+  /* Perfect badge */
+  .perfect-badge {
+    display: inline-block; padding: 3px 8px;
+    background: var(--gold); color: white;
+    border-radius: 4px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; margin-top: 4px;
+  }
 
-/* Scenario card (contextual learning) */
-.scenario-card {
-background: linear-gradient(135deg, #fff7e0 0%, var(–paper) 100%);
-border: 2px solid var(–ink);
-border-radius: 14px; padding: 14px 16px;
-margin-bottom: 14px;
-box-shadow: 3px 3px 0 var(–ink);
-display: flex; gap: 12px; align-items: flex-start;
-animation: cardPop 0.4s ease;
-}
-.scenario-emoji { font-size: 36px; line-height: 1; flex-shrink: 0; }
-.scenario-text {
-font-size: 13px; line-height: 1.5; color: var(–ink);
-padding-top: 2px;
-}
-.scenario-label {
-font-size: 10px; letter-spacing: 2px; color: var(–torii);
-text-transform: uppercase; font-weight: 700; margin-bottom: 4px;
-}
-.scenario-quiz {
-background: var(–paper); border: 2px solid var(–ink);
-border-radius: 14px; padding: 12px 14px;
-margin-bottom: 14px; box-shadow: 2px 2px 0 var(–ink);
-display: flex; gap: 10px; align-items: flex-start;
-}
-.scenario-quiz .scenario-emoji { font-size: 26px; }
-.scenario-quiz-text { font-size: 12px; line-height: 1.4; color: var(–ink-soft); padding-top: 2px; }
+  /* Scenario card (contextual learning) */
+  .scenario-card {
+    background: linear-gradient(135deg, #fff7e0 0%, var(--paper) 100%);
+    border: 2px solid var(--ink);
+    border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex; gap: 12px; align-items: flex-start;
+    animation: cardPop 0.4s ease;
+  }
+  .scenario-emoji { font-size: 36px; line-height: 1; flex-shrink: 0; }
+  .scenario-text {
+    font-size: 13px; line-height: 1.5; color: var(--ink);
+    padding-top: 2px;
+  }
+  .scenario-label {
+    font-size: 10px; letter-spacing: 2px; color: var(--torii);
+    text-transform: uppercase; font-weight: 700; margin-bottom: 4px;
+  }
+  .scenario-quiz {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 14px; padding: 12px 14px;
+    margin-bottom: 14px; box-shadow: 2px 2px 0 var(--ink);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .scenario-quiz .scenario-emoji { font-size: 26px; }
+  .scenario-quiz-text { font-size: 12px; line-height: 1.4; color: var(--ink-soft); padding-top: 2px; }
 
-/* SRS button */
-.srs-button {
-background: linear-gradient(135deg, var(–matcha) 0%, var(–matcha-deep) 100%);
-color: white; border: 2px solid var(–ink);
-padding: 14px 16px; border-radius: 16px;
-margin-bottom: 14px;
-box-shadow: 4px 4px 0 var(–ink);
-display: flex; gap: 12px; align-items: center;
-cursor: pointer; position: relative;
-width: 100%; text-align: left;
-}
-.srs-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(–ink); }
-.srs-button.empty { background: var(–washi-dark); color: var(–ink-dim); cursor: default; }
-.srs-button.empty:active { transform: none; box-shadow: 4px 4px 0 var(–ink); }
-.srs-kanji { font-size: 32px; line-height: 1; min-width: 44px; text-align: center; }
-.srs-body { flex: 1; }
-.srs-title { font-size: 15px; font-weight: 700; }
-.srs-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-.srs-badge {
-background: white; color: var(–matcha-deep);
-font-size: 16px; font-weight: 800;
-padding: 4px 12px; border-radius: 99px;
-border: 2px solid var(–ink);
-}
-.srs-review-info {
-font-size: 11px; color: var(–ink-dim);
-background: var(–washi); padding: 6px 10px;
-border-radius: 8px; margin-top: 8px;
-text-align: center;
-}
+  /* SRS button */
+  .srs-button {
+    background: linear-gradient(135deg, var(--matcha) 0%, var(--matcha-deep) 100%);
+    color: white; border: 2px solid var(--ink);
+    padding: 14px 16px; border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+    display: flex; gap: 12px; align-items: center;
+    cursor: pointer; position: relative;
+    width: 100%; text-align: left;
+  }
+  .srs-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .srs-button.empty { background: var(--washi-dark); color: var(--ink-dim); cursor: default; }
+  .srs-button.empty:active { transform: none; box-shadow: 4px 4px 0 var(--ink); }
+  .srs-kanji { font-size: 32px; line-height: 1; min-width: 44px; text-align: center; }
+  .srs-body { flex: 1; }
+  .srs-title { font-size: 15px; font-weight: 700; }
+  .srs-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+  .srs-badge {
+    background: white; color: var(--matcha-deep);
+    font-size: 16px; font-weight: 800;
+    padding: 4px 12px; border-radius: 99px;
+    border: 2px solid var(--ink);
+  }
+  .srs-review-info {
+    font-size: 11px; color: var(--ink-dim);
+    background: var(--washi); padding: 6px 10px;
+    border-radius: 8px; margin-top: 8px;
+    text-align: center;
+  }
+
+  /* ============ CAMADA 1: VOO DO NEKO ============ */
+  .flight-hub {
+    background: linear-gradient(180deg, #2c3e50 0%, #3498db 50%, #5dade2 100%);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  /* nuvens decorativas */
+  .flight-hub::before {
+    content: "☁ ☁"; position: absolute;
+    top: 10px; right: 20px;
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    letter-spacing: 20px;
+  }
+  .flight-title {
+    color: white; font-size: 13px;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 4px; font-weight: 700;
+  }
+  .flight-subtitle {
+    color: rgba(255,255,255,0.7); font-size: 11px;
+    letter-spacing: 2px; margin-bottom: 14px;
+  }
+
+  .flight-map {
+    position: relative; height: 70px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.1) 0%,
+      rgba(255,255,255,0.05) 60%,
+      rgba(52, 152, 219, 0.3) 100%);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .flight-map::before {
+    content: ""; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: repeating-linear-gradient(90deg,
+      rgba(255,255,255,0.3) 0px, rgba(255,255,255,0.3) 4px,
+      transparent 4px, transparent 12px);
+  }
+  .flight-origin, .flight-dest {
+    position: absolute; bottom: 8px;
+    font-size: 20px; line-height: 1;
+  }
+  .flight-origin { left: 8px; }
+  .flight-dest { right: 8px; }
+  .flight-origin-label, .flight-dest-label {
+    position: absolute; bottom: -4px;
+    font-size: 9px; color: rgba(255,255,255,0.6); letter-spacing: 1px;
+  }
+  .flight-origin-label { left: 8px; }
+  .flight-dest-label { right: 8px; }
+
+  .flight-neko {
+    position: absolute; top: 50%;
+    width: 32px; height: 32px;
+    transform: translate(-50%, -50%);
+    transition: left 1s cubic-bezier(0.33, 1, 0.68, 1), top 1s ease;
+    z-index: 5;
+  }
+  .flight-neko svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+  .flight-trail {
+    position: absolute; top: 50%; left: 0;
+    height: 2px; background: linear-gradient(90deg, transparent, #ffd700, #ffd700);
+    transform: translateY(-50%);
+    transition: width 1s cubic-bezier(0.33, 1, 0.68, 1);
+    border-radius: 99px; opacity: 0.6;
+  }
+
+  .flight-stats {
+    display: flex; justify-content: space-between;
+    color: white; font-size: 12px;
+    margin-bottom: 14px; gap: 8px;
+  }
+  .flight-stat {
+    flex: 1; background: rgba(255,255,255,0.1);
+    padding: 8px 10px; border-radius: 8px;
+    backdrop-filter: blur(4px);
+  }
+  .flight-stat-label { font-size: 9px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+  .flight-stat-value { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .flight-stat-value .small { font-size: 10px; opacity: 0.7; }
+
+  .flight-actions { display: flex; gap: 8px; }
+  .btn-takeoff {
+    flex: 2; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white; border: 2px solid var(--ink);
+    padding: 14px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; letter-spacing: 1px;
+    cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-takeoff:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn-hangar {
+    flex: 1; background: rgba(255,255,255,0.15); color: white;
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 14px 8px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    backdrop-filter: blur(4px);
+  }
+  .btn-hangar:active { transform: translate(1px, 1px); }
+
+  /* Altímetro durante o voo */
+  .flight-altimeter {
+    background: linear-gradient(180deg, rgba(44, 62, 80, 0.95) 0%, rgba(52, 152, 219, 0.9) 100%);
+    color: white; padding: 10px 16px 14px;
+    display: none;
+    border-bottom: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+  .flight-altimeter.show { display: block; }
+  .alt-row1 {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0.8; margin-bottom: 6px;
+  }
+  .alt-km { font-size: 18px; font-weight: 800; letter-spacing: 0; color: #ffd700; }
+  .alt-bar {
+    height: 6px; background: rgba(0,0,0,0.3);
+    border-radius: 99px; overflow: hidden; position: relative;
+  }
+  .alt-bar-fill {
+    height: 100%; background: linear-gradient(90deg, #ffd700, #e67e22);
+    border-radius: 99px; width: 0%;
+    transition: width 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  }
+
+  /* Hangar (loja de upgrades) */
+  .hangar-screen { padding: 0 !important; }
+  .hangar-top {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white; padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hangar-title { font-size: 18px; font-weight: 800; letter-spacing: 2px; flex: 1; }
+  .hangar-sub { font-size: 11px; opacity: 0.7; letter-spacing: 1.5px; }
+
+  .upgrade-card {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 14px; padding: 14px; margin: 10px 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .upgrade-card.maxed { background: linear-gradient(135deg, #fff7e0 0%, var(--paper) 100%); }
+  .upgrade-icon { font-size: 34px; line-height: 1; min-width: 44px; text-align: center; }
+  .upgrade-body { flex: 1; min-width: 0; }
+  .upgrade-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .upgrade-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.3; }
+  .upgrade-level {
+    display: flex; gap: 3px; margin-top: 4px;
+  }
+  .upgrade-level-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--washi-dark); border: 1px solid var(--ink-dim);
+  }
+  .upgrade-level-dot.filled { background: var(--gold); border-color: var(--gold); }
+  .upgrade-buy {
+    background: var(--torii); color: white;
+    border: 2px solid var(--ink); padding: 8px 12px;
+    border-radius: 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    white-space: nowrap; min-width: 80px;
+  }
+  .upgrade-buy:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .upgrade-buy:disabled {
+    background: var(--washi-dark); color: var(--ink-dim);
+    border-color: var(--ink-dim); box-shadow: 1px 1px 0 var(--ink-dim);
+    cursor: not-allowed;
+  }
+  .upgrade-buy.maxed { background: var(--matcha); border-color: var(--matcha-deep); }
+
+  .flight-toggle {
+    display: flex; background: var(--washi-dark);
+    border-radius: 10px; padding: 3px; margin-bottom: 14px;
+  }
+  .flight-toggle button {
+    flex: 1; background: transparent; border: none;
+    padding: 8px; font-size: 12px; font-weight: 700;
+    color: var(--ink-soft); cursor: pointer;
+    letter-spacing: 1px; border-radius: 8px;
+  }
+  .flight-toggle button.active {
+    background: var(--paper); color: var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  @keyframes flyBob {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
+    50% { transform: translate(-50%, -55%) rotate(5deg); }
+  }
+  .flight-neko.flying { animation: flyBob 0.8s ease-in-out infinite; }
+
+  /* ============ CAMADA 2: MARCOS + PASSAPORTE ============ */
+
+  /* Marcos no mapa de voo */
+  .flight-milestone {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    font-size: 14px; z-index: 3;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+    cursor: default;
+  }
+  .flight-milestone.reached {
+    filter: drop-shadow(0 0 4px #ffd700);
+    animation: milestoneShine 2s ease-in-out infinite;
+  }
+  .flight-milestone.locked { opacity: 0.4; filter: grayscale(0.8); }
+  @keyframes milestoneShine {
+    0%, 100% { filter: drop-shadow(0 0 4px #ffd700); }
+    50% { filter: drop-shadow(0 0 10px #ffd700) brightness(1.2); }
+  }
+
+  /* Link Passaporte no hub */
+  .btn-passport {
+    flex: 1; background: rgba(255, 215, 0, 0.2);
+    color: white; border: 2px solid rgba(255, 215, 0, 0.6);
+    padding: 14px 8px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    backdrop-filter: blur(4px); position: relative;
+  }
+  .btn-passport:active { transform: translate(1px, 1px); }
+  .btn-passport .new-dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ff4757; animation: pulseDot 1.4s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+    50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(255, 71, 87, 0); }
+  }
+
+  /* Tela do Passaporte */
+  .passport-screen { padding: 0 !important; }
+  .passport-cover {
+    background: linear-gradient(135deg, #8b1e14 0%, #c0392b 100%);
+    color: var(--gold); padding: 20px 18px;
+    border-bottom: 3px solid var(--ink);
+    position: relative;
+  }
+  .passport-cover::before {
+    content: ""; position: absolute; inset: 10px;
+    border: 1.5px solid rgba(212, 168, 74, 0.4);
+    border-radius: 6px; pointer-events: none;
+  }
+  .passport-seal-emblem {
+    text-align: center; font-size: 48px;
+    line-height: 1; margin-bottom: 6px;
+    color: var(--gold);
+    font-family: "Hiragino Mincho ProN", serif;
+  }
+  .passport-title {
+    text-align: center; font-size: 15px;
+    letter-spacing: 6px; font-weight: 700;
+    color: var(--gold);
+  }
+  .passport-sub {
+    text-align: center; font-size: 10px;
+    letter-spacing: 3px; opacity: 0.7;
+    margin-top: 4px;
+  }
+  .passport-owner {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 6px;
+    display: flex; justify-content: space-between;
+    font-size: 11px;
+  }
+  .passport-owner .lbl { opacity: 0.6; letter-spacing: 2px; }
+  .passport-owner .val { font-weight: 700; color: var(--gold); }
+
+  .passport-stamps {
+    padding: 14px; display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stamp-card {
+    background: var(--paper); border: 2px solid var(--ink);
+    border-radius: 14px; padding: 14px 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+    text-align: center; position: relative;
+    min-height: 150px;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+  }
+  .stamp-card.locked {
+    opacity: 0.4; background: var(--washi-dark);
+    border-color: var(--ink-dim); box-shadow: 2px 2px 0 var(--ink-dim);
+  }
+  .stamp-card.collected {
+    background: linear-gradient(135deg, #fff7e0 0%, var(--paper) 100%);
+  }
+  .stamp-emoji { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+  .stamp-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .stamp-km { font-size: 10px; color: var(--ink-dim); letter-spacing: 1.5px; }
+  .stamp-sealed {
+    position: absolute; top: 8px; right: 8px;
+    width: 36px; height: 36px;
+    background: var(--torii);
+    border: 2px solid var(--torii-deep);
+    border-radius: 50%;
+    color: var(--paper); font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Hiragino Mincho ProN", serif;
+    transform: rotate(-15deg);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+  .stamp-boss-btn {
+    margin-top: 8px;
+    background: var(--indigo); color: white;
+    border: 2px solid var(--ink); padding: 6px 10px;
+    border-radius: 8px; font-size: 11px; font-weight: 700;
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    letter-spacing: 0.5px;
+  }
+  .stamp-boss-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .stamp-boss-btn.done {
+    background: var(--matcha); border-color: var(--matcha-deep);
+  }
+
+  /* Milestone banner (aparece durante voo ao passar marco) */
+  .milestone-banner {
+    position: fixed; top: 70px;
+    left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #ffd700 0%, #e67e22 100%);
+    color: var(--ink); padding: 12px 20px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    font-weight: 800; font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    z-index: 1000; opacity: 0;
+    transition: all 0.5s cubic-bezier(0.33, 1.3, 0.68, 1);
+    max-width: 280px; text-align: center;
+  }
+  .milestone-banner.show {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+  .milestone-banner .em {
+    font-size: 28px; display: block; margin-bottom: 2px;
+  }
+
+  /* Cerimônia de selo (modal) */
+  .ceremony-modal {
+    position: fixed; inset: 0;
+    background: rgba(139, 30, 20, 0.92);
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 1000; padding: 20px;
+    animation: fadeIn 0.4s ease;
+  }
+  .ceremony-modal.show { display: flex; }
+  .ceremony-big-emoji {
+    font-size: 100px; line-height: 1;
+    margin-bottom: 16px;
+    animation: ceremonyPop 0.8s cubic-bezier(0.33, 1.3, 0.68, 1);
+  }
+  .ceremony-seal {
+    width: 140px; height: 140px;
+    background: var(--torii); color: var(--paper);
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 58px; margin-bottom: 20px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    animation: sealStamp 1s cubic-bezier(0.33, 1.3, 0.68, 1);
+    position: relative;
+  }
+  .ceremony-seal::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 2px dashed rgba(212, 168, 74, 0.6);
+    border-radius: 50%;
+  }
+  .ceremony-title {
+    color: var(--gold); font-size: 24px;
+    font-weight: 800; letter-spacing: 2px;
+    margin-bottom: 6px; text-align: center;
+  }
+  .ceremony-sub {
+    color: var(--washi); font-size: 13px;
+    letter-spacing: 3px; opacity: 0.85;
+    margin-bottom: 20px; text-align: center;
+  }
+  .ceremony-reward {
+    background: rgba(0,0,0,0.3); color: var(--washi);
+    padding: 12px 18px; border-radius: 10px;
+    border: 1px solid var(--gold);
+    font-size: 14px; margin-bottom: 22px;
+    text-align: center; line-height: 1.5;
+  }
+  .ceremony-reward b { color: var(--gold); }
+  .ceremony-btn {
+    background: var(--gold); color: var(--ink);
+    border: 2px solid var(--ink); padding: 14px 32px;
+    border-radius: 12px; font-size: 14px; font-weight: 800;
+    letter-spacing: 2px; cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .ceremony-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  @keyframes ceremonyPop {
+    0% { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+    70% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  /* Random events durante voo */
+  .event-popup {
+    position: fixed; top: 80px;
+    left: 50%; transform: translateX(-50%) translateY(-120px);
+    background: var(--paper); color: var(--ink);
+    padding: 12px 16px; border: 2px solid var(--ink);
+    border-radius: 12px; max-width: 300px;
+    box-shadow: 4px 4px 0 var(--ink);
+    z-index: 200; opacity: 0;
+    transition: all 0.5s cubic-bezier(0.33, 1.3, 0.68, 1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .event-popup.show {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+  .event-popup .em { font-size: 30px; line-height: 1; flex-shrink: 0; }
+  .event-popup .txt { font-size: 12px; line-height: 1.35; }
+  .event-popup .txt b { display: block; font-size: 13px; margin-bottom: 2px; color: var(--torii); }
+
+  /* ============ PACK RETENÇÃO ============ */
+
+  /* Streak chip no header */
+  .streak-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 99px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white; font-size: 13px; font-weight: 800;
+    border: 1.5px solid var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .streak-chip.cold {
+    background: var(--washi-dark); color: var(--ink-dim);
+    border-color: var(--ink-dim);
+  }
+  .streak-chip.danger {
+    animation: streakPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes streakPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.3); }
+  }
+
+  /* Onboarding overlay */
+  .onboarding {
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.96) 0%, rgba(139, 30, 20, 0.94) 100%);
+    z-index: 500; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; animation: fadeIn 0.4s ease;
+  }
+  .onboarding.show { display: flex; }
+  .ob-step {
+    background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 20px; padding: 24px 22px;
+    max-width: 360px; width: 100%;
+    box-shadow: 6px 6px 0 var(--ink);
+    animation: cardPop 0.4s ease;
+    text-align: center;
+  }
+  .ob-emoji { font-size: 60px; line-height: 1; margin-bottom: 12px; }
+  .ob-title {
+    font-size: 22px; font-weight: 800;
+    color: var(--torii); margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .ob-text {
+    font-size: 14px; line-height: 1.55;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .ob-text b { color: var(--torii-deep); }
+  .ob-progress {
+    display: flex; gap: 6px; justify-content: center;
+    margin: 16px 0 8px;
+  }
+  .ob-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--washi-dark); border: 1px solid var(--ink-dim);
+  }
+  .ob-dot.active { background: var(--torii); border-color: var(--torii-deep); transform: scale(1.3); }
+  .ob-actions {
+    display: flex; gap: 8px; margin-top: 16px;
+  }
+  .ob-actions button { flex: 1; }
+
+  /* Modo Treino Relâmpago */
+  .blitz-banner {
+    background: linear-gradient(135deg, #f7931e 0%, #c0392b 100%);
+    color: white; padding: 14px 16px;
+    border: 2px solid var(--ink); border-radius: 14px;
+    margin: 14px 0;
+    box-shadow: 4px 4px 0 var(--ink);
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .blitz-banner:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .blitz-banner-icon { font-size: 30px; line-height: 1; }
+  .blitz-banner-body { flex: 1; }
+  .blitz-banner-title { font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+  .blitz-banner-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+  .blitz-banner-arrow { font-size: 18px; opacity: 0.8; }
+
+  /* Timer do blitz dentro da lição */
+  .blitz-timer {
+    background: linear-gradient(180deg, #c0392b 0%, #8b1e14 100%);
+    color: white; padding: 10px 16px;
+    text-align: center; flex-shrink: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .blitz-timer-bar {
+    height: 8px; background: rgba(0,0,0,0.3);
+    border-radius: 99px; overflow: hidden; margin-top: 6px;
+  }
+  .blitz-timer-fill {
+    height: 100%; background: linear-gradient(90deg, #ffd700, #ff6b35);
+    width: 100%; transition: width 0.5s linear;
+    border-radius: 99px;
+  }
+  .blitz-timer-fill.warning { background: linear-gradient(90deg, #ff4757, #c0392b); }
+  .blitz-stats {
+    display: flex; justify-content: space-around;
+    font-size: 12px; letter-spacing: 1px;
+  }
+  .blitz-stats b { font-size: 16px; }
+
+  /* "Sente sua falta" - modal de retorno */
+  .miss-you-modal {
+    position: fixed; inset: 0;
+    background: rgba(10, 10, 10, 0.85);
+    z-index: 400; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; animation: fadeIn 0.3s ease;
+  }
+  .miss-you-modal.show { display: flex; }
+  .miss-you-card {
+    background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 20px; padding: 22px;
+    max-width: 340px; box-shadow: 6px 6px 0 var(--ink);
+    text-align: center; animation: cardPop 0.4s ease;
+  }
+  .miss-you-mascot {
+    width: 90px; height: 90px; margin: 0 auto 12px;
+  }
+  .miss-you-text {
+    font-size: 14px; color: var(--ink); line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .miss-you-text b { color: var(--torii); }
 </style>
-
 </head>
 <body>
 
@@ -504,8 +1063,6 @@ text-align: center;
     </div>
     <div class="intro-hud" id="introHud"></div>
     <button class="btn btn-primary" onclick="goToMap()">COMEÇAR JORNADA →</button>
-    <div style="height: 10px"></div>
-    <button class="omikuji-btn" onclick="tryOmikuji()"><span class="jp">御神籤</span> OMIKUJI · 80 <span class="jp">玉</span></button>
     <div class="intro-actions">
       <button class="btn-mini" onclick="shareApp()">↗ Compartilhar</button>
       <button class="btn-mini" onclick="showInstallModal()">⬇ Instalar como app</button>
@@ -527,12 +1084,60 @@ text-align: center;
         <div style="font-size: 12px; color: var(--ink-dim); letter-spacing: 2px; margin-top: 2px;">道 · MICHI</div>
       </div>
       <div class="stats">
+        <div class="streak-chip cold" id="streakChip" onclick="showStreakInfo()">🔥 <span id="streakCount">0</span></div>
         <div class="res-chip tama"><span class="res-chip-icon jp">玉</span><span id="statTamas">0</span></div>
         <div class="res-chip hint"><span class="res-chip-icon">💡</span><span id="statHints">3</span></div>
         <button class="header-icon-btn" onclick="shareApp()" title="Compartilhar">↗</button>
       </div>
     </div>
+
+    <div class="flight-hub" id="flightHub">
+      <div class="flight-title">🐱✈️ Voo do Neko-sensei</div>
+      <div class="flight-subtitle" id="flightSub">🇧🇷 Brasil → 🇯🇵 Japão · <span id="flightKm">0</span> / 16.000 km</div>
+      <div class="flight-map">
+        <span class="flight-origin">🇧🇷</span>
+        <span class="flight-dest">🇯🇵</span>
+        <div class="flight-trail" id="flightTrail" style="width: 0%"></div>
+        <div class="flight-neko" id="flightNeko" style="left: 5%;"></div>
+        <div id="flightMilestones"></div>
+      </div>
+      <div class="flight-stats">
+        <div class="flight-stat">
+          <div class="flight-stat-label">Distância</div>
+          <div class="flight-stat-value"><span id="flightDistance">0</span> <span class="small">km</span></div>
+        </div>
+        <div class="flight-stat">
+          <div class="flight-stat-label">Melhor Run</div>
+          <div class="flight-stat-value"><span id="flightBest">0</span> <span class="small">km</span></div>
+        </div>
+        <div class="flight-stat">
+          <div class="flight-stat-label">Voos</div>
+          <div class="flight-stat-value"><span id="flightRuns">0</span></div>
+        </div>
+      </div>
+      <div class="flight-actions">
+        <button class="btn-takeoff" onclick="startFlightRun()">🚀 DECOLAR</button>
+        <button class="btn-hangar" onclick="openHangar()">🛠 Hangar</button>
+        <button class="btn-passport" onclick="openPassport()">📖 <span id="passportNew" style="display:none" class="new-dot"></span></button>
+      </div>
+    </div>
+
+    <div class="flight-toggle">
+      <button class="active" id="tabFlight" onclick="switchTab('flight')">✈️ VOO</button>
+      <button id="tabPath" onclick="switchTab('path')">📚 ESTUDO LINEAR</button>
+    </div>
+
     <div id="lessonList"></div>
+
+    <div class="blitz-banner" id="blitzBanner" onclick="startBlitz()" style="display:none">
+      <div class="blitz-banner-icon">⚡</div>
+      <div class="blitz-banner-body">
+        <div class="blitz-banner-title">TREINO RELÂMPAGO</div>
+        <div class="blitz-banner-sub">60 segundos · quantos você acerta?</div>
+      </div>
+      <div class="blitz-banner-arrow">→</div>
+    </div>
+
     <div style="text-align: center; margin: 20px 0 10px;">
       <button class="omikuji-btn" onclick="tryOmikuji()"><span class="jp">御神籤</span> OMIKUJI · 80 <span class="jp">玉</span></button>
     </div>
@@ -553,12 +1158,67 @@ text-align: center;
     </div>
   </div>
 
+  <div class="screen hangar-screen" id="hangarScreen">
+    <div class="hangar-top">
+      <button class="lesson-close" onclick="goToMap()" style="color: white; font-size: 24px;">←</button>
+      <div style="flex: 1;">
+        <div class="hangar-title">🛠 HANGAR</div>
+        <div class="hangar-sub">upgrades permanentes</div>
+      </div>
+      <div class="res-chip tama"><span class="res-chip-icon jp">玉</span><span id="hangarTamas">0</span></div>
+    </div>
+    <div style="overflow-y: auto; flex: 1; padding: 14px 0;" id="hangarList"></div>
+  </div>
+
+  <div class="screen passport-screen" id="passportScreen">
+    <div class="passport-cover">
+      <button class="lesson-close" onclick="goToMap()" style="color: var(--gold); font-size: 24px; position: absolute; left: 10px; top: 10px; z-index: 2;">←</button>
+      <div class="passport-seal-emblem jp">旅</div>
+      <div class="passport-title">PASSAPORTE</div>
+      <div class="passport-sub">JOURNAL OF THE NEKO-SENSEI</div>
+      <div class="passport-owner">
+        <span><span class="lbl">NOME</span> <span class="val" id="passportOwner">@adv.brunomelo</span></span>
+        <span><span class="lbl">SELOS</span> <span class="val" id="passportCount">0/4</span></span>
+      </div>
+    </div>
+    <div class="passport-stamps" id="passportStamps"></div>
+    <div class="author-footer" style="margin: 20px 0;">
+      <span>旅よ、頑張って</span>
+    </div>
+  </div>
+
+  <div class="ceremony-modal" id="ceremonyModal">
+    <div class="ceremony-big-emoji" id="ceremonyEmoji">🗿</div>
+    <div class="ceremony-seal jp" id="ceremonySeal">印</div>
+    <div class="ceremony-title" id="ceremonyTitle">MARCO ATINGIDO</div>
+    <div class="ceremony-sub" id="ceremonySub">SELO ADICIONADO AO PASSAPORTE</div>
+    <div class="ceremony-reward" id="ceremonyReward"></div>
+    <button class="ceremony-btn" onclick="closeCeremony()">CONTINUAR →</button>
+  </div>
+
+  <div class="event-popup" id="eventPopup"></div>
+
   <div class="screen" id="lessonScreen">
     <div class="lesson-top">
       <button class="lesson-close" onclick="exitLesson()">×</button>
       <div class="lesson-progress"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
       <span class="lesson-hearts" id="lessonHearts" style="display:none"></span>
       <span class="lesson-combo hide" id="lessonCombo">×1</span>
+    </div>
+    <div class="flight-altimeter" id="flightAltimeter">
+      <div class="alt-row1">
+        <span>🐱✈️ VOANDO</span>
+        <span class="alt-km"><span id="altKm">0</span> km</span>
+      </div>
+      <div class="alt-bar"><div class="alt-bar-fill" id="altBarFill"></div></div>
+    </div>
+    <div class="blitz-timer" id="blitzTimer" style="display:none">
+      <div class="blitz-stats">
+        <span>⏱ <b id="blitzSeconds">60</b>s</span>
+        <span>✓ <b id="blitzCorrect">0</b></span>
+        <span>⚡ <b id="blitzScore">0</b> XP</span>
+      </div>
+      <div class="blitz-timer-bar"><div class="blitz-timer-fill" id="blitzTimerFill"></div></div>
     </div>
     <div class="lesson-body" id="lessonBody"></div>
     <div class="lesson-mascot-hint" id="lessonHint" style="display:none">
@@ -616,6 +1276,27 @@ text-align: center;
       <div id="shareActions" style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0;"></div>
       <textarea id="shareText" readonly style="width: 100%; min-height: 80px; padding: 10px; font-size: 13px; border: 1.5px solid var(--ink-dim); border-radius: 10px; background: var(--washi); color: var(--ink); font-family: inherit; resize: none; display: none;"></textarea>
       <button class="modal-close" onclick="closeShareModal()">FECHAR</button>
+    </div>
+  </div>
+
+  <div class="onboarding" id="onboarding">
+    <div class="ob-step" id="obStep">
+      <div class="ob-emoji" id="obEmoji">🐱</div>
+      <div class="ob-title" id="obTitle">Bem-vindo!</div>
+      <div class="ob-text" id="obText">Texto</div>
+      <div class="ob-progress" id="obProgress"></div>
+      <div class="ob-actions">
+        <button class="btn btn-ghost" id="obSkip" onclick="skipOnboarding()">Pular</button>
+        <button class="btn btn-primary" id="obNext" onclick="nextOnboarding()">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="miss-you-modal" id="missYouModal">
+    <div class="miss-you-card">
+      <div class="mascot miss-you-mascot" id="missYouMascot"></div>
+      <div class="miss-you-text" id="missYouText"></div>
+      <button class="btn btn-primary" onclick="closeMissYou()" style="width: 100%;">VAMOS LÁ!</button>
     </div>
   </div>
 </div>
@@ -1003,6 +1684,12 @@ const store = {
 
 let state = {
   screen: 'intro', xp: 0, tamas: 30, hints: 3, perfects: 0, xpBoost: 0, progress: {}, srs: {},
+  flight: { totalKm: 0, bestRun: 0, runs: 0, upgrades: {}, milestones: {}, events: {} },
+  streak: { count: 0, lastDay: null, longest: 0 },
+  onboarded: false,
+  lastSeen: null,
+  blitzBest: 0,
+  tab: 'flight',
   lesson: null, phaseIndex: 0, phases: [],
   session: { correct: 0, total: 0, combo: 0, maxCombo: 0, xpGained: 0, tamasGained: 0, hearts: 3, isBoss: false, hintUsed: false, allCorrect: true }
 };
@@ -1017,6 +1704,15 @@ function loadState() {
     state.xpBoost = saved.xpBoost || 0;
     state.progress = saved.progress || {};
     state.srs = saved.srs || {};
+    if (saved.flight) {
+      state.flight = { ...state.flight, ...saved.flight };
+      if (!state.flight.milestones) state.flight.milestones = {};
+      if (!state.flight.events) state.flight.events = {};
+    }
+    if (saved.streak) state.streak = { ...state.streak, ...saved.streak };
+    state.onboarded = !!saved.onboarded;
+    state.lastSeen = saved.lastSeen || null;
+    state.blitzBest = saved.blitzBest || 0;
   }
   // migrate v3 data if exists
   const oldV3 = store.get('tabi_state_v3');
@@ -1029,14 +1725,25 @@ function saveState() {
   store.set('tabi_state_v5', {
     xp: state.xp, tamas: state.tamas, hints: state.hints,
     perfects: state.perfects, xpBoost: state.xpBoost,
-    progress: state.progress, srs: state.srs
+    progress: state.progress, srs: state.srs,
+    flight: state.flight,
+    streak: state.streak,
+    onboarded: state.onboarded,
+    lastSeen: state.lastSeen,
+    blitzBest: state.blitzBest
   });
 }
 function resetProgress() {
   if (confirm('Apagar todo progresso? Não dá pra desfazer.')) {
     store.del('tabi_state_v5');
     store.del('tabi_state_v3');
-    state.xp = 0; state.tamas = 30; state.hints = 3; state.perfects = 0; state.xpBoost = 0; state.progress = {}; state.srs = {};
+    state.xp = 0; state.tamas = 30; state.hints = 3; state.perfects = 0; state.xpBoost = 0;
+    state.progress = {}; state.srs = {};
+    state.flight = { totalKm: 0, bestRun: 0, runs: 0, upgrades: {}, milestones: {}, events: {} };
+    state.streak = { count: 0, lastDay: null, longest: 0 };
+    state.onboarded = false;
+    state.lastSeen = null;
+    state.blitzBest = 0;
     toast('Progresso apagado', 'error');
     if (state.screen === 'map') renderMap();
     renderIntroHud();
@@ -1065,13 +1772,20 @@ const SRS_INTERVALS_MS = [
   30 * 24 * 3600 * 1000  // nível 6 → 30 dias (dominado)
 ];
 
-function srsItemKey(item) { return item.jp; }
+function srsItemKey(item) {
+  // FIX #4: chave inclui lição pra evitar colisões entre lições diferentes
+  // (ex: "に" em hiragana vs "に" em números)
+  return (item._lessonId || 'x') + ':' + item.jp;
+}
 
-// Constrói mapa de jp → item completo (pra reconstruir items durante SRS)
+// Constrói mapa de key (lessonId:jp) → item completo (pra reconstruir items durante SRS)
 function srsBuildItemMap() {
   const map = {};
   LESSONS.forEach(l => {
-    if (l.items) l.items.forEach(it => { map[it.jp] = { ...it, _lessonId: l.id, _lessonType: l.type }; });
+    if (l.items) l.items.forEach(it => {
+      const enriched = { ...it, _lessonId: l.id, _lessonType: l.type };
+      map[srsItemKey(enriched)] = enriched;
+    });
   });
   return map;
 }
@@ -1156,11 +1870,750 @@ function showScreen(id) {
 function init() {
   loadState();
   setMascot(document.getElementById('introMascot'), 'happy');
+
+  // Pack Retenção: checar streak, miss-you, marcar lastSeen
+  checkStreakOnLoad();
+  const wasAway = checkMissYou();
+
+  state.lastSeen = Date.now();
+  saveState();
+
   renderIntroHud();
   showScreen('introScreen');
+
+  // Mostra miss-you se voltou após muito tempo (não na primeira vez)
+  if (wasAway) {
+    setTimeout(() => showMissYou(wasAway), 800);
+  }
 }
 
-function goToMap() { renderMap(); showScreen('mapScreen'); }
+function goToMap() {
+  renderMap();
+  showScreen('mapScreen');
+  // Onboarding na primeira vez que entra no mapa
+  if (!state.onboarded) {
+    setTimeout(() => startOnboarding(), 400);
+  }
+}
+
+// ============ STREAK DIÁRIO ============
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+function daysBetween(d1, d2) {
+  // Retorna diferença em dias entre duas chaves YYYY-M-D
+  const a = new Date(d1.split('-').map((x,i)=>i===1?+x-1:+x));
+  const b = new Date(d2.split('-').map((x,i)=>i===1?+x-1:+x));
+  return Math.round((b - a) / 86400000);
+}
+
+function checkStreakOnLoad() {
+  const today = todayKey();
+  if (!state.streak.lastDay) {
+    // Primeira vez - streak não inicia até completar uma lição
+    return;
+  }
+  const diff = daysBetween(state.streak.lastDay, today);
+  if (diff >= 2) {
+    // Quebrou
+    if (state.streak.count > 0) {
+      state.streakBroken = state.streak.count;
+    }
+    state.streak.count = 0;
+    saveState();
+  }
+  // diff 0 ou 1 = streak intacto, será incrementado quando completar lição hoje
+}
+
+// Chamada DEPOIS de qualquer lição/blitz/SRS bem-sucedido
+function bumpStreak() {
+  const today = todayKey();
+  if (state.streak.lastDay === today) return; // já contou hoje
+  if (!state.streak.lastDay) {
+    state.streak.count = 1;
+  } else {
+    const diff = daysBetween(state.streak.lastDay, today);
+    if (diff === 1) {
+      state.streak.count++;
+    } else if (diff >= 2) {
+      state.streak.count = 1;
+    }
+    // diff 0 não deveria acontecer (já chegou no return acima)
+  }
+  state.streak.lastDay = today;
+  if (state.streak.count > state.streak.longest) state.streak.longest = state.streak.count;
+  saveState();
+  renderStreakChip();
+  if (state.streak.count > 1) {
+    setTimeout(() => toast(`🔥 Streak ${state.streak.count} dias!`, 'success'), 600);
+  }
+}
+
+function renderStreakChip() {
+  const chip = document.getElementById('streakChip');
+  const count = document.getElementById('streakCount');
+  if (!chip || !count) return;
+  count.textContent = state.streak.count;
+  const today = todayKey();
+  const isToday = state.streak.lastDay === today;
+  chip.classList.toggle('cold', state.streak.count === 0 || !isToday);
+  // danger: ainda tem streak mas não jogou hoje (vai quebrar amanhã)
+  const inDanger = state.streak.count > 0 && !isToday;
+  chip.classList.toggle('danger', inDanger);
+}
+
+function showStreakInfo() {
+  const today = todayKey();
+  const isToday = state.streak.lastDay === today;
+  let msg;
+  if (state.streak.count === 0) {
+    msg = `🔥 Sem streak ainda.\n\nComplete uma lição hoje pra começar! Streak motiva o cérebro a treinar todo dia (que é o que ENSINA de verdade — Ebbinghaus já provou).`;
+  } else if (isToday) {
+    msg = `🔥 ${state.streak.count} dias seguidos!\n\nMaior streak: ${state.streak.longest} dias.\nVolta amanhã pra não perder.`;
+  } else {
+    msg = `🔥 ${state.streak.count} dias seguidos — MAS você ainda não jogou hoje!\n\nFaça pelo menos UMA lição antes de meia-noite ou perde o streak.`;
+  }
+  alert(msg);
+}
+
+// ============ MISS-YOU (volta após tempo) ============
+function checkMissYou() {
+  if (!state.lastSeen) return null;
+  const hoursAway = (Date.now() - state.lastSeen) / 3600000;
+  if (hoursAway >= 12) {
+    return Math.round(hoursAway);
+  }
+  return null;
+}
+
+function showMissYou(hours) {
+  setMascot(document.getElementById('missYouMascot'), 'thinking');
+  const days = Math.floor(hours / 24);
+  let msg;
+  if (days >= 7) {
+    msg = `<b>${days} dias!</b> Achei que você não voltava mais 🥲<br><br>O Neko-sensei te esperou treinando sozinho. Bora retomar de onde parou.`;
+  } else if (days >= 1) {
+    msg = `<b>${days} ${days===1?'dia':'dias'} sem você</b>! 🐱<br><br>Tenho ${srsDueItems().length} cartas SRS prontas pra revisar. Bora?`;
+  } else {
+    msg = `<b>${hours} horas</b> sem você! 🐱<br><br>Senti sua falta. Vamos retomar?`;
+  }
+  document.getElementById('missYouText').innerHTML = msg;
+  document.getElementById('missYouModal').classList.add('show');
+}
+function closeMissYou() {
+  document.getElementById('missYouModal').classList.remove('show');
+}
+
+// ============ ONBOARDING ============
+const ONBOARDING_STEPS = [
+  {
+    emoji: '🐱',
+    title: 'Olá! Sou o Neko-sensei',
+    text: 'Vou te ensinar japonês essencial pra <b>sobreviver no Japão</b>. Sem chatice. Em 10 horas você sai daqui sabendo se virar.'
+  },
+  {
+    emoji: '🚀',
+    title: 'Como funciona?',
+    text: 'Você toca <b>DECOLAR</b> e estuda. Cada acerto = km voados. Objetivo: chegar em <b>Tóquio (16.000 km)</b> pelo Pacífico, passando por marcos como Ilha de Páscoa e Havaí.'
+  },
+  {
+    emoji: '🧠',
+    title: 'Aprende DE VERDADE',
+    text: 'Cada caractere tem um <b>macete em português</b> (mnemônico). Depois entra na <b>Revisão Inteligente (SRS)</b> que mostra ele quando seu cérebro tá quase esquecendo. É ciência cognitiva pesada.'
+  },
+  {
+    emoji: '🔥',
+    title: 'Volte todo dia',
+    text: 'O <b>streak diário</b> (canto direito) conta os dias seguidos jogando. Mesmo 2 minutos contam. Aprender japonês é maratona, não tiro — e seu cérebro pede consistência.'
+  }
+];
+let _obStep = 0;
+
+function startOnboarding() {
+  _obStep = 0;
+  renderOnboardingStep();
+  document.getElementById('onboarding').classList.add('show');
+}
+
+function renderOnboardingStep() {
+  const step = ONBOARDING_STEPS[_obStep];
+  document.getElementById('obEmoji').textContent = step.emoji;
+  document.getElementById('obTitle').textContent = step.title;
+  document.getElementById('obText').innerHTML = step.text;
+  // Progress dots
+  const prog = document.getElementById('obProgress');
+  prog.innerHTML = '';
+  ONBOARDING_STEPS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'ob-dot' + (i === _obStep ? ' active' : '');
+    prog.appendChild(d);
+  });
+  // Botão final
+  const btn = document.getElementById('obNext');
+  btn.textContent = _obStep === ONBOARDING_STEPS.length - 1 ? 'BORA! 🎌' : 'Próximo →';
+}
+
+function nextOnboarding() {
+  if (_obStep < ONBOARDING_STEPS.length - 1) {
+    _obStep++;
+    renderOnboardingStep();
+  } else {
+    finishOnboarding();
+  }
+}
+function skipOnboarding() { finishOnboarding(); }
+function finishOnboarding() {
+  state.onboarded = true;
+  saveState();
+  document.getElementById('onboarding').classList.remove('show');
+}
+
+// ============ TREINO RELÂMPAGO (BLITZ) ============
+const BLITZ_DURATION = 60; // segundos
+let _blitzTimerId = null;
+let _blitzEndAt = 0;
+
+function startBlitz() {
+  // Pool: items que o usuário JÁ VIU (em SRS)
+  const itemMap = srsBuildItemMap();
+  const pool = Object.keys(state.srs).map(k => itemMap[k]).filter(Boolean);
+  if (pool.length < 4) {
+    toast('Complete pelo menos 1 lição primeiro', 'error');
+    return;
+  }
+
+  state.lesson = {
+    id: 'blitz',
+    type: 'blitz',
+    title: '⚡ Treino Relâmpago',
+    items: pool,
+    _blitzPool: pool
+  };
+  state.phaseIndex = 0;
+  state.session = {
+    correct: 0, total: 0, combo: 0, maxCombo: 0,
+    xpGained: 0, tamasGained: 0, hearts: 99,
+    isBoss: false, isBlitz: true,
+    hintUsed: false, allCorrect: true
+  };
+  state.phases = []; // não usa fases tradicionais; renderiza on-the-fly
+
+  document.getElementById('lessonProgressFill').className = 'lesson-progress-fill';
+  document.getElementById('lessonProgressFill').style.width = '0%';
+  document.getElementById('blitzTimer').style.display = 'block';
+  document.getElementById('blitzCorrect').textContent = '0';
+  document.getElementById('blitzScore').textContent = '0';
+  document.getElementById('blitzSeconds').textContent = BLITZ_DURATION;
+  document.getElementById('blitzTimerFill').style.width = '100%';
+  document.getElementById('blitzTimerFill').classList.remove('warning');
+
+  showScreen('lessonScreen');
+  updateHearts();
+
+  _blitzEndAt = Date.now() + BLITZ_DURATION * 1000;
+  _blitzTimerId = setInterval(updateBlitzTimer, 200);
+  renderBlitzQuestion();
+}
+
+function updateBlitzTimer() {
+  if (!_blitzTimerId) return; // já finalizado
+  const left = Math.max(0, Math.ceil((_blitzEndAt - Date.now()) / 1000));
+  document.getElementById('blitzSeconds').textContent = left;
+  const pct = (left / BLITZ_DURATION) * 100;
+  document.getElementById('blitzTimerFill').style.width = pct + '%';
+  if (left <= 10) document.getElementById('blitzTimerFill').classList.add('warning');
+  if (left === 0) {
+    clearInterval(_blitzTimerId);
+    _blitzTimerId = null;
+    finishBlitz();
+  }
+}
+
+function renderBlitzQuestion() {
+  if (!state.session?.isBlitz) return;
+  const pool = state.lesson._blitzPool;
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const mode = Math.random() < 0.6 ? 'recognize' : 'recall';
+
+  // Reusa renderQuizPhase
+  const body = document.getElementById('lessonBody');
+  body.innerHTML = '';
+  hideMascotHint();
+  renderQuizPhase(body, item, mode);
+}
+
+function finishBlitz() {
+  if (_blitzTimerId) { clearInterval(_blitzTimerId); _blitzTimerId = null; }
+  document.getElementById('blitzTimer').style.display = 'none';
+
+  const correct = state.session.correct;
+  const xp = state.session.xpGained;
+  const newBest = correct > state.blitzBest;
+  if (newBest) state.blitzBest = correct;
+  bumpStreak();
+  saveState();
+
+  // Tela de resultados
+  document.getElementById('completeXP').textContent = '+' + xp;
+  document.getElementById('completeAcc').textContent = correct;
+  document.getElementById('completeStars').textContent = newBest ? '🏆 NOVO RECORDE' : `★ Recorde: ${state.blitzBest}`;
+  document.getElementById('completeTitle').textContent = '⚡ Relâmpago!';
+  const seal = document.getElementById('completeSeal');
+  seal.className = 'complete-seal jp';
+  seal.textContent = '電'; // raio em kanji
+  document.getElementById('completeSub').textContent = '60 SEGUNDOS · ' + correct + ' ACERTOS';
+  document.getElementById('completeNext').innerHTML = `
+    <div style="margin: 12px 0; padding: 10px 14px; background: var(--washi-dark); border-radius: 10px; font-size: 13px; line-height: 1.6;">
+      <div><span class="jp" style="color: var(--gold); font-weight: 700;">玉</span> +${state.session.tamasGained} tamas</div>
+      ${newBest ? '<div style="color: var(--torii); font-weight: 700;">🏆 NOVO RECORDE PESSOAL!</div>' : '<div>Recorde pessoal: ' + state.blitzBest + '</div>'}
+    </div>
+    <div>O treino relâmpago é seu canivete suíço pra revisar quando só tem 1 minuto.</div>
+  `;
+  showScreen('completeScreen');
+}
+
+// =================== CAMADA 1: SISTEMA DE VOO ===================
+const TOTAL_JOURNEY_KM = 16000; // Brasil → Japão
+
+// Definição dos upgrades do Hangar
+const UPGRADES = [
+  {
+    id: 'wing', icon: '🪂', name: 'Asa de Bambu',
+    desc: '+20% km por acerto (por nível)',
+    maxLevel: 5,
+    cost: (lvl) => Math.round(50 * Math.pow(1.8, lvl)),
+    effect: (lvl) => 1 + 0.2 * lvl
+  },
+  {
+    id: 'engine', icon: '🔥', name: 'Motor de Ramen',
+    desc: '+15% tamas por acerto (por nível)',
+    maxLevel: 5,
+    cost: (lvl) => Math.round(80 * Math.pow(1.9, lvl)),
+    effect: (lvl) => 1 + 0.15 * lvl
+  },
+  {
+    id: 'kamikaze', icon: '⭐', name: 'Vento Kamikaze',
+    desc: '1ª resposta correta da run vale 3× km',
+    maxLevel: 1,
+    cost: () => 300,
+    effect: (lvl) => lvl > 0
+  },
+  {
+    id: 'mnemonic', icon: '🧠', name: 'Mnemônico Brilhante',
+    desc: '+1 dica grátis no início de cada run',
+    maxLevel: 3,
+    cost: (lvl) => Math.round(200 * Math.pow(2, lvl)),
+    effect: (lvl) => lvl
+  }
+];
+
+function upgLevel(id) { return state.flight.upgrades[id] || 0; }
+function upgEffect(id) {
+  const u = UPGRADES.find(x => x.id === id);
+  return u ? u.effect(upgLevel(id)) : 0;
+}
+
+// Calcula km ganhos por acerto, aplicando upgrades
+function calcKmPerHit(isFirstCorrect) {
+  // FIX #5: boss questions valem 2× (maior dificuldade = maior recompensa)
+  const baseKm = state.session?.isBoss ? 100 : 50;
+  let km = baseKm * upgEffect('wing');
+  if (isFirstCorrect && upgEffect('kamikaze')) {
+    km *= 3;
+  }
+  return Math.round(km);
+}
+
+// Calcula multiplicador de tamas
+function calcTamasMult() { return upgEffect('engine'); }
+
+function renderFlightHub() {
+  document.getElementById('flightKm').textContent = Math.floor(state.flight.totalKm).toLocaleString('pt-BR');
+  document.getElementById('flightDistance').textContent = Math.floor(state.flight.totalKm).toLocaleString('pt-BR');
+  document.getElementById('flightBest').textContent = Math.floor(state.flight.bestRun).toLocaleString('pt-BR');
+  document.getElementById('flightRuns').textContent = state.flight.runs;
+
+  // Neko position: 5% a 95% baseado em progresso (capado)
+  const pct = Math.min(100, (state.flight.totalKm / TOTAL_JOURNEY_KM) * 100);
+  const leftPct = 5 + (pct * 0.9); // de 5% a 95%
+  const neko = document.getElementById('flightNeko');
+  neko.style.left = leftPct + '%';
+  // Altura varia ligeiramente pra dar vida
+  neko.style.top = (40 + Math.sin(state.flight.runs * 0.7) * 10) + '%';
+  document.getElementById('flightTrail').style.width = leftPct + '%';
+
+  // Icone: avião se voando, Neko se parado
+  neko.innerHTML = state.flight.totalKm >= TOTAL_JOURNEY_KM
+    ? '<div style="font-size: 24px; line-height: 1;">🏯</div>'
+    : '<div style="font-size: 24px; line-height: 1;">🐱</div>';
+
+  if (state.flight.totalKm >= TOTAL_JOURNEY_KM) {
+    document.getElementById('flightSub').innerHTML = '🎌 <b>CHEGOU NO JAPÃO!</b> 🎌';
+  } else {
+    document.getElementById('flightSub').innerHTML = `🇧🇷 Brasil → 🇯🇵 Japão · <span>${Math.floor(state.flight.totalKm).toLocaleString('pt-BR')}</span> / 16.000 km`;
+  }
+
+  renderMilestoneMarkers();
+
+  // Indica selo novo pendente (passaporte)
+  const hasUnseen = MILESTONES.some(m => milestoneReached(m.id) && !state.flight.milestones[m.id]?.seen);
+  const dot = document.getElementById('passportNew');
+  if (dot) dot.style.display = hasUnseen ? 'block' : 'none';
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.getElementById('tabFlight').classList.toggle('active', tab === 'flight');
+  document.getElementById('tabPath').classList.toggle('active', tab === 'path');
+  document.getElementById('flightHub').style.display = tab === 'flight' ? 'block' : 'none';
+  document.getElementById('lessonList').style.display = tab === 'path' ? 'block' : 'none';
+}
+
+// ===== FLIGHT RUN =====
+// Uma "run" é uma lição ou revisão SRS, mas com overlay do altímetro
+function startFlightRun() {
+  if (state.flight.totalKm >= TOTAL_JOURNEY_KM) {
+    // FIX #10: antes só toastava mas seguia — agora dá escolha: continuar ou não
+    if (!confirm('🎌 Você já chegou em Tóquio! Quer continuar voando pra acumular km extras mesmo assim?')) {
+      return;
+    }
+  }
+
+  // Escolhe o que a run vai ser:
+  // 1) Se tem SRS due, prioriza (revisão)
+  // 2) Senão pega próxima lição não completada
+  // 3) Senão pega uma lição aleatória já feita (replay)
+  const due = srsDueItems();
+  if (due.length >= 5) {
+    // SRS session
+    startSrsSession();
+    state.session.isFlightRun = true;
+  } else {
+    // Próxima lição não completada
+    const nextLesson = LESSONS.find(l => !state.progress[l.id]?.completed && l.type !== 'boss');
+    if (nextLesson) {
+      startLesson(nextLesson.id);
+      state.session.isFlightRun = true;
+    } else {
+      // Replay de uma lição já feita
+      const completed = LESSONS.filter(l => state.progress[l.id]?.completed && l.type !== 'boss');
+      if (completed.length === 0) {
+        toast('Comece uma lição primeiro!', 'error');
+        return;
+      }
+      const pick = completed[Math.floor(Math.random() * completed.length)];
+      startLesson(pick.id);
+      state.session.isFlightRun = true;
+    }
+  }
+
+  // Reset run-specific state
+  state.session.flightKm = 0;
+  state.session.flightFirstCorrect = false;
+
+  // Aplicar upgrade Mnemônico Brilhante: dicas grátis no início
+  const bonusHints = upgEffect('mnemonic');
+  if (bonusHints > 0) {
+    state.hints += bonusHints;
+    toast(`+${bonusHints} 💡 (Mnemônico)`, 'success');
+  }
+
+  // Mostrar altímetro
+  document.getElementById('flightAltimeter').classList.add('show');
+  updateAltimeter();
+}
+
+function updateAltimeter() {
+  if (!state.session?.isFlightRun) return;
+  document.getElementById('altKm').textContent = Math.floor(state.session.flightKm).toLocaleString('pt-BR');
+  const pct = Math.min(100, ((state.flight.totalKm + state.session.flightKm) / TOTAL_JOURNEY_KM) * 100);
+  document.getElementById('altBarFill').style.width = pct + '%';
+}
+
+function finishFlightRun() {
+  if (!state.session?.isFlightRun) return;
+  const earnedKm = state.session.flightKm;
+  state.flight.totalKm += earnedKm;
+  state.flight.runs++;
+  if (earnedKm > state.flight.bestRun) state.flight.bestRun = earnedKm;
+
+  // Check chegada no Japão
+  if (state.flight.totalKm >= TOTAL_JOURNEY_KM && !state.flight.arrivedShown) {
+    state.flight.arrivedShown = true;
+    setTimeout(() => toast('🎌 CHEGOU EM TÓQUIO! 🎌', 'boss'), 1500);
+  }
+
+  document.getElementById('flightAltimeter').classList.remove('show');
+  saveState();
+
+  // Check milestones atingidos - aciona cerimônia pro primeiro novo
+  setTimeout(() => checkMilestonesAfterFlight(), 600);
+}
+
+// ===== HANGAR =====
+function openHangar() {
+  renderHangar();
+  showScreen('hangarScreen');
+}
+
+function renderHangar() {
+  document.getElementById('hangarTamas').textContent = state.tamas;
+  const list = document.getElementById('hangarList');
+  list.innerHTML = '';
+  UPGRADES.forEach(u => {
+    const lvl = upgLevel(u.id);
+    const maxed = lvl >= u.maxLevel;
+    const cost = u.cost(lvl);
+    const canAfford = state.tamas >= cost;
+    const card = document.createElement('div');
+    card.className = 'upgrade-card' + (maxed ? ' maxed' : '');
+
+    // Level dots
+    let dots = '';
+    for (let i = 0; i < u.maxLevel; i++) {
+      dots += `<div class="upgrade-level-dot ${i < lvl ? 'filled' : ''}"></div>`;
+    }
+
+    card.innerHTML = `
+      <div class="upgrade-icon">${u.icon}</div>
+      <div class="upgrade-body">
+        <div class="upgrade-name">${u.name}</div>
+        <div class="upgrade-desc">${u.desc}</div>
+        <div class="upgrade-level">${dots}</div>
+      </div>
+      <button class="upgrade-buy ${maxed ? 'maxed' : ''}" ${(maxed || !canAfford) ? 'disabled' : ''} data-upg="${u.id}">
+        ${maxed ? '✓ MAX' : `<span class="jp">玉</span> ${cost}`}
+      </button>
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('.upgrade-buy').forEach(btn => {
+    btn.addEventListener('click', () => buyUpgrade(btn.dataset.upg));
+  });
+}
+
+function buyUpgrade(id) {
+  const u = UPGRADES.find(x => x.id === id);
+  if (!u) return;
+  const lvl = upgLevel(id);
+  if (lvl >= u.maxLevel) return;
+  const cost = u.cost(lvl);
+  if (state.tamas < cost) {
+    toast(`Faltam ${cost - state.tamas} 玉`, 'error');
+    return;
+  }
+  state.tamas -= cost;
+  state.flight.upgrades[id] = lvl + 1;
+  toast(`${u.icon} ${u.name} ${lvl + 1}/${u.maxLevel}!`, 'success');
+  saveState();
+  renderHangar();
+}
+
+// Definição dos marcos geográficos
+const MILESTONES = [
+  {
+    id: 'easter', km: 3000, emoji: '🗿', name: 'Ilha de Páscoa',
+    kanji: '島', // ilha
+    description: 'Primeira parada: terra dos moais gigantes. O Neko descansa e aprende com a sabedoria ancestral.',
+    rewardTamas: 100, rewardHints: 2,
+    bossPool: [1, 2, 3, 4, 5, 6], bossCount: 12, bossTitle: 'Guardião dos Moais',
+    bossIntro: '🗿 Os moais te desafiam: antes de passar, prove seu domínio da Sobrevivência japonesa. 12 questões, 3 vidas.'
+  },
+  {
+    id: 'hawaii', km: 7500, emoji: '🏝️', name: 'Havaí',
+    kanji: '南',  // sul
+    description: 'Meio do Pacífico. Praias, vulcões e surfistas japoneses que vão testar seu hiragana.',
+    rewardTamas: 200, rewardHints: 3,
+    bossPool: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16], bossCount: 15, bossTitle: 'Espírito do Havaí',
+    bossIntro: '🏝️ Um xamã havaiano fluente em japonês aparece. "Aloha! Mostre-me que domina os 46 hiragana." 15 questões, 3 vidas.'
+  },
+  {
+    id: 'tsunami', km: 12000, emoji: '🌊', name: 'Tsunami do Pacífico',
+    kanji: '波',  // onda
+    description: 'Reta final. Uma onda gigante ameaça o voo. Só katakana dominado vai te dar velocidade pra escapar!',
+    rewardTamas: 300, rewardHints: 3,
+    bossPool: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33], bossCount: 15, bossTitle: 'Deus do Mar',
+    bossIntro: '🌊 RYŪJIN (龍神), o dragão do mar, emerge: "Prove seu katakana ou afunde!" 15 questões, 3 vidas.'
+  },
+  {
+    id: 'japan', km: 16000, emoji: '🗾', name: 'Chegada ao Japão',
+    kanji: '祝',  // celebração
+    description: 'Você conseguiu! Tóquio te recebe com braços abertos. 東京へようこそ!',
+    rewardTamas: 500, rewardHints: 5,
+    bossPool: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36],
+    bossCount: 20, bossTitle: 'Imperador da Viagem',
+    bossIntro: '🗾 O último desafio: TUDO misturado. 20 questões. Se passar, você é oficialmente um viajante do Japão.'
+  }
+];
+
+function getMilestone(id) { return MILESTONES.find(m => m.id === id); }
+function milestonePassed(id) { return state.flight.totalKm >= getMilestone(id).km; }
+function milestoneReached(id) { return !!state.flight.milestones[id]?.reached; }
+function milestoneBossDone(id) { return !!state.flight.milestones[id]?.bossDone; }
+
+// Eventos aleatórios durante o voo (só texto + pequeno efeito)
+const FLIGHT_EVENTS = [
+  { id: 'tailwind', emoji: '💨', name: 'Vento de Cauda', effect: 'Próxima resposta certa vale 2× km!', apply: (s) => { s.eventBoost = 2; } },
+  { id: 'turbulence', emoji: '🌪️', name: 'Turbulência', effect: 'Agarra firme! Próximo erro não conta arrasto.', apply: (s) => { s.eventSoften = true; } },
+  { id: 'whale', emoji: '🐋', name: 'Encontro com Baleia', effect: 'Inspiração! +15 玉 pra você.', apply: (s) => { state.tamas += 15; } },
+  { id: 'rainbow', emoji: '🌈', name: 'Arco-íris Duplo', effect: 'Próximo acerto dá +1 💡 grátis!', apply: (s) => { s.eventHint = true; } },
+  { id: 'star', emoji: '⭐', name: 'Estrela Cadente', effect: 'Faça um pedido! +50 玉.', apply: (s) => { state.tamas += 50; } }
+];
+
+function triggerRandomEvent() {
+  if (!state.session?.isFlightRun) return;
+  if (Math.random() > 0.35) return; // 35% de chance por pergunta
+  const ev = FLIGHT_EVENTS[Math.floor(Math.random() * FLIGHT_EVENTS.length)];
+  ev.apply(state.session);
+  showEventPopup(ev);
+}
+
+function showEventPopup(ev) {
+  const el = document.getElementById('eventPopup');
+  el.innerHTML = `<div class="em">${ev.emoji}</div><div class="txt"><b>${ev.name}</b>${ev.effect}</div>`;
+  el.classList.add('show');
+  clearTimeout(window._evT);
+  window._evT = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function renderMilestoneMarkers() {
+  const container = document.getElementById('flightMilestones');
+  if (!container) return;
+  container.innerHTML = '';
+  MILESTONES.forEach(m => {
+    if (m.id === 'japan') return; // Japão já é o 🇯🇵 no destino
+    const leftPct = 5 + (m.km / TOTAL_JOURNEY_KM) * 90;
+    const passed = milestonePassed(m.id);
+    const reached = milestoneReached(m.id);
+    const node = document.createElement('span');
+    node.className = 'flight-milestone' + (passed ? (reached ? ' reached' : ' reached') : ' locked');
+    node.style.left = leftPct + '%';
+    node.textContent = m.emoji;
+    node.title = m.name;
+    container.appendChild(node);
+  });
+}
+
+// Verifica se algum marco foi cruzado APÓS a run, e dispara cerimônia
+function checkMilestonesAfterFlight() {
+  for (const m of MILESTONES) {
+    if (milestonePassed(m.id) && !milestoneReached(m.id)) {
+      state.flight.milestones[m.id] = { reached: true, reachedAt: Date.now(), bossDone: false };
+      saveState();
+      showCeremony(m);
+      return; // Só uma cerimônia por vez
+    }
+  }
+}
+
+function showCeremony(m) {
+  document.getElementById('ceremonyEmoji').textContent = m.emoji;
+  document.getElementById('ceremonySeal').textContent = m.kanji;
+  document.getElementById('ceremonyTitle').textContent = m.name.toUpperCase();
+  document.getElementById('ceremonySub').textContent = 'SELO ADICIONADO · ' + m.km.toLocaleString('pt-BR') + ' KM';
+  document.getElementById('ceremonyReward').innerHTML = `
+    <div>${m.description}</div>
+    <div style="margin-top: 10px;">🎁 Recompensa: <b>+${m.rewardTamas} 玉</b> e <b>+${m.rewardHints} 💡</b></div>
+    <div style="margin-top: 6px; font-size: 12px; opacity: 0.85;">Chegou ao marco — toque no passaporte pra desafiar o <b>${m.bossTitle}</b>.</div>
+  `;
+  state.tamas += m.rewardTamas;
+  state.hints += m.rewardHints;
+  saveState();
+  document.getElementById('ceremonyModal').classList.add('show');
+}
+
+function closeCeremony() {
+  document.getElementById('ceremonyModal').classList.remove('show');
+  renderFlightHub();
+  // Indica novo selo no botão do passaporte
+  document.getElementById('passportNew').style.display = 'block';
+}
+
+// ===== PASSAPORTE =====
+function openPassport() {
+  document.getElementById('passportNew').style.display = 'none';
+  renderPassport();
+  showScreen('passportScreen');
+}
+
+function renderPassport() {
+  const collectedCount = MILESTONES.filter(m => milestoneReached(m.id)).length;
+  document.getElementById('passportCount').textContent = collectedCount + '/' + MILESTONES.length;
+
+  const grid = document.getElementById('passportStamps');
+  grid.innerHTML = '';
+  MILESTONES.forEach(m => {
+    const passed = milestonePassed(m.id);
+    const reached = milestoneReached(m.id);
+    const bossDone = milestoneBossDone(m.id);
+
+    const card = document.createElement('div');
+    card.className = 'stamp-card' + (!passed ? ' locked' : (reached ? ' collected' : ''));
+
+    let bossBtn = '';
+    if (reached) {
+      if (bossDone) {
+        bossBtn = `<button class="stamp-boss-btn done" disabled>✓ Vencido</button>`;
+      } else {
+        bossBtn = `<button class="stamp-boss-btn" data-mid="${m.id}">⚔ ${m.bossTitle}</button>`;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="stamp-emoji">${passed ? m.emoji : '🔒'}</div>
+      <div class="stamp-name">${m.name}</div>
+      <div class="stamp-km">${m.km.toLocaleString('pt-BR')} KM</div>
+      ${reached ? `<div class="stamp-sealed jp">${m.kanji}</div>` : ''}
+      ${bossBtn}
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.stamp-boss-btn').forEach(btn => {
+    btn.addEventListener('click', () => startMilestoneBoss(btn.dataset.mid));
+  });
+}
+
+function startMilestoneBoss(milestoneId) {
+  const m = getMilestone(milestoneId);
+  if (!m) return;
+  // Monta uma lição boss virtual
+  state.lesson = {
+    id: 'milestone_' + m.id,
+    kanji: m.kanji,
+    title: m.bossTitle,
+    subtitle: m.name + ' · ' + m.bossCount + ' questões',
+    type: 'boss',
+    intro: m.bossIntro,
+    bossPool: m.bossPool,
+    bossCount: m.bossCount,
+    milestoneId: m.id
+  };
+  state.phaseIndex = 0;
+  state.session = {
+    correct: 0, total: 0, combo: 0, maxCombo: 0, xpGained: 0, tamasGained: 0,
+    hearts: 3, isBoss: true, isMilestoneBoss: true,
+    hintUsed: false, allCorrect: true
+  };
+
+  const phases = [{ type: 'boss-intro' }];
+  const pool = [];
+  m.bossPool.forEach(lid => {
+    const l = LESSONS.find(x => x.id === lid);
+    if (l && l.items) pool.push(...l.items);
+  });
+  for (let i = 0; i < m.bossCount; i++) {
+    const item = pool[Math.floor(Math.random() * pool.length)];
+    const mode = Math.random() < 0.6 ? 'recognize' : 'recall';
+    phases.push({ type: 'quiz', item, mode });
+  }
+  state.phases = phases;
+
+  document.getElementById('lessonProgressFill').className = 'lesson-progress-fill boss';
+  showScreen('lessonScreen');
+  updateHearts();
+  renderPhase();
+}
 
 function renderMap() {
   document.getElementById('statXP').textContent = state.xp;
@@ -1169,6 +2622,14 @@ function renderMap() {
   document.getElementById('statPerfects').textContent = state.perfects;
   const stamps = Object.values(state.progress).filter(p => p.completed).length;
   document.getElementById('statStamps').textContent = stamps;
+
+  renderStreakChip();
+  renderFlightHub();
+  switchTab(state.tab || 'flight');
+
+  // Banner blitz só aparece se já tem itens no SRS
+  const blitzBanner = document.getElementById('blitzBanner');
+  blitzBanner.style.display = Object.keys(state.srs).length >= 4 ? 'flex' : 'none';
 
   const list = document.getElementById('lessonList');
   list.innerHTML = '';
@@ -1242,6 +2703,11 @@ function renderMap() {
 
 // ============ LESSON ENGINE ============
 function startLesson(lessonId) {
+  // Cleanup defensivo: se algum timer/altímetro de outra sessão ficou ligado
+  if (_blitzTimerId) { clearInterval(_blitzTimerId); _blitzTimerId = null; }
+  document.getElementById('blitzTimer').style.display = 'none';
+  document.getElementById('flightAltimeter').classList.remove('show');
+
   const lesson = LESSONS.find(l => l.id === lessonId);
   const isReview = state.progress[lessonId]?.completed && lesson.type !== 'boss';
   state.lesson = lesson;
@@ -1574,10 +3040,31 @@ function handleAnswer(btn, isCorrect, correctAnswer, item) {
     }
     state.session.xpGained += gained;
     state.xp += gained;
-    // Tamas: 2 por acerto + combo extras
-    const tamasGained = 2 + (mult - 1);
+    // Tamas: 2 por acerto + combo extras, com multiplicador de upgrade
+    let tamasGained = Math.round((2 + (mult - 1)) * calcTamasMult());
     state.tamas += tamasGained;
     state.session.tamasGained += tamasGained;
+    // Flight run: ganhar km
+    if (state.session.isFlightRun) {
+      const isFirst = !state.session.flightFirstCorrect;
+      state.session.flightFirstCorrect = true;
+      let kmGained = calcKmPerHit(isFirst);
+      // Event: vento de cauda (próximo acerto ×2)
+      if (state.session.eventBoost) {
+        kmGained *= state.session.eventBoost;
+        state.session.eventBoost = 0;
+      }
+      // Event: arco-íris (próximo acerto dá dica)
+      if (state.session.eventHint) {
+        state.hints++;
+        state.session.eventHint = false;
+        toast('+1 💡 (arco-íris!)', 'success');
+      }
+      state.session.flightKm = (state.session.flightKm || 0) + kmGained;
+      updateAltimeter();
+      // Trigger de novo evento aleatório depois do acerto
+      setTimeout(() => triggerRandomEvent(), 600);
+    }
     // SRS: promover o item se estamos em sessão SRS
     let srsFeedback = '';
     if (state.session.isSrs && item) {
@@ -1595,23 +3082,37 @@ function handleAnswer(btn, isCorrect, correctAnswer, item) {
     const praises = ['素晴らしい!', 'Sugoi!', 'よし!', 'Excelente!', 'いいね!'];
     const mascotMsg = praises[Math.floor(Math.random() * praises.length)] + srsFeedback;
     showMascotHint(mascotMsg, 'happy');
-    setTimeout(nextPhase, state.session.isSrs ? 1100 : 800);
+    if (state.session.isBlitz) {
+      document.getElementById('blitzCorrect').textContent = state.session.correct;
+      document.getElementById('blitzScore').textContent = state.session.xpGained;
+      setTimeout(() => { if (state.session?.isBlitz) renderBlitzQuestion(); }, 500);
+    } else {
+      setTimeout(nextPhase, state.session.isSrs ? 1100 : 800);
+    }
   } else {
     btn.classList.add('wrong');
     state.session.combo = 0;
     state.session.allCorrect = false;
-    if (state.session.isBoss) {
+    // Event: turbulência (não conta como erro pro boss)
+    let softenBoss = false;
+    if (state.session.eventSoften) {
+      state.session.eventSoften = false;
+      softenBoss = true;
+    }
+    if (state.session.isBoss && !softenBoss) {
       state.session.hearts--;
       updateHearts();
       if (state.session.hearts <= 0) {
         hero.classList.add('wrong');
         showMascotHint('Você perdeu todas as vidas! Respira e tenta de novo — você vai conseguir.', 'thinking');
+        // FIX #8: esconder altímetro se estava em flight run
+        document.getElementById('flightAltimeter').classList.remove('show');
         setTimeout(() => { exitLessonNoConfirm(); toast('Boss: derrotado 💀', 'error'); }, 2400);
         return;
       }
     }
-    // SRS: demover o item
-    if (state.session.isSrs && item) {
+    // SRS: demover o item (mas não em blitz)
+    if (state.session.isSrs && item && !state.session.isBlitz) {
       srsDemote(item);
     }
     hero.classList.add('wrong');
@@ -1619,7 +3120,11 @@ function handleAnswer(btn, isCorrect, correctAnswer, item) {
       ? `Você ainda não sabe essa — era <b>${correctAnswer}</b>.<br><span style="font-size:12px; color: var(--ink-dim);">💡 ${item.mnemonic.split('.')[0]}.</span>`
       : `Era <b>${correctAnswer}</b>. Seu cérebro tá forjando conexão agora.`;
     showMascotHint(hint, 'thinking');
-    setTimeout(nextPhase, 2500);
+    if (state.session.isBlitz) {
+      setTimeout(() => { if (state.session?.isBlitz) renderBlitzQuestion(); }, 1500);
+    } else {
+      setTimeout(nextPhase, 2500);
+    }
   }
   saveState();
 }
@@ -1682,11 +3187,26 @@ function handleMatchTap(el) {
 }
 
 function finishLesson() {
+  // BLITZ tem fluxo próprio (finishBlitz)
+  if (state.session?.isBlitz) {
+    finishBlitz();
+    return;
+  }
   const l = state.lesson;
   const accuracy = state.session.total > 0 ? Math.round((state.session.correct / state.session.total) * 100) : 100;
   const stars = accuracy >= 90 ? 3 : accuracy >= 70 ? 2 : 1;
   const isPerfect = state.session.allCorrect && !state.session.hintUsed && state.session.total > 0 && !state.session.isReview && !state.session.isSrs;
   const isSrs = state.session.isSrs;
+  const isFlight = state.session.isFlightRun;
+  const flightKmEarned = state.session.flightKm || 0;
+
+  // STREAK: completar qualquer coisa conta
+  bumpStreak();
+
+  // Finalizar run de voo antes de tudo
+  if (isFlight) {
+    finishFlightRun();
+  }
 
   // Bônus de conclusão
   let bonusTamas = 0;
@@ -1718,7 +3238,7 @@ function finishLesson() {
 
   // Adicionar items ao SRS quando lição normal completa (não boss, não review, não SRS)
   if (!state.session.isReview && !isSrs && l.type !== 'boss' && l.items) {
-    l.items.forEach(item => srsAddItem(item, 1));
+    l.items.forEach(item => srsAddItem({ ...item, _lessonId: l.id }, 1));
   }
 
   // Salvar progress apenas pra lições normais (não SRS)
@@ -1731,6 +3251,18 @@ function finishLesson() {
       isBoss: l.type === 'boss',
       perfects: (prev.perfects || 0) + (perfectAwarded ? 1 : 0)
     };
+    // Se era um milestone boss, marca como done
+    if (state.session.isMilestoneBoss && l.milestoneId) {
+      if (!state.flight.milestones[l.milestoneId]) state.flight.milestones[l.milestoneId] = { reached: true };
+      state.flight.milestones[l.milestoneId].bossDone = true;
+      // Bônus extra por vencer o boss
+      const m = getMilestone(l.milestoneId);
+      if (m) {
+        const bossBonus = m.rewardTamas; // dobra a recompensa
+        state.tamas += bossBonus;
+        state.session.tamasGained += bossBonus;
+      }
+    }
   }
   saveState();
 
@@ -1745,6 +3277,9 @@ function finishLesson() {
 
   // Bônus detalhados
   let bonusHtml = `<div style="margin: 12px 0; padding: 10px 14px; background: var(--washi-dark); border-radius: 10px; font-size: 13px; line-height: 1.8;">`;
+  if (isFlight && flightKmEarned > 0) {
+    bonusHtml += `<div style="color: #3498db; font-weight: 700;">🐱✈️ +${flightKmEarned.toLocaleString('pt-BR')} km voados!</div>`;
+  }
   if (isSrs) {
     // Stats SRS
     const dueRemaining = srsDueItems().length;
@@ -1774,9 +3309,43 @@ function finishLesson() {
 }
 
 function exitLesson() {
-  if (confirm('Sair? Progresso desta sessão será perdido.')) exitLessonNoConfirm();
+  if (state.session?.isFlightRun && state.session.flightKm > 0) {
+    if (!confirm(`Sair? Seus ${state.session.flightKm.toLocaleString('pt-BR')} km voados SERÃO salvos, mas você perde o bônus de completar a lição.`)) return;
+  } else {
+    if (!confirm('Sair? Progresso desta sessão será perdido.')) return;
+  }
+  exitLessonNoConfirm();
 }
-function exitLessonNoConfirm() { goToMap(); }
+function exitLessonNoConfirm() {
+  // BLITZ: limpar timer se estava rolando
+  if (_blitzTimerId) { clearInterval(_blitzTimerId); _blitzTimerId = null; }
+  document.getElementById('blitzTimer').style.display = 'none';
+
+  // FIX #2: se estava em flight run, SALVAR os km parciais antes de zerar
+  if (state.session?.isFlightRun) {
+    const partial = state.session.flightKm || 0;
+    if (partial > 0) {
+      state.flight.totalKm += partial;
+      state.flight.runs++;
+      if (partial > state.flight.bestRun) state.flight.bestRun = partial;
+      saveState();
+      setTimeout(() => toast(`+${partial.toLocaleString('pt-BR')} km salvos 🐱✈️`, 'success'), 200);
+      // Disparar cerimônia se atravessou marco
+      setTimeout(() => checkMilestonesAfterFlight(), 800);
+    }
+  }
+  // FIX #3: esconder altímetro e resetar TODAS as flags de sessão
+  document.getElementById('flightAltimeter').classList.remove('show');
+  if (state.session) {
+    state.session.isFlightRun = false;
+    state.session.isSrs = false;
+    state.session.isBoss = false;
+    state.session.isMilestoneBoss = false;
+    state.session.isReview = false;
+    state.session.isBlitz = false;
+  }
+  goToMap();
+}
 
 // ============ PWA / SHARE / INSTALL ============
 
@@ -2120,6 +3689,5 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 </script>
-
 </body>
 </html>
